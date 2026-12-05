@@ -25,10 +25,10 @@ You need [uv](https://docs.astral.sh/uv/getting-started/installation/). It fetch
 
 ```bash
 # try it: no install, no key
-uvx --from git+https://github.com/Atipico1/freescraperapi fsa social bluesky posts bsky.app --limit 3
+uvx freescraperapi social bluesky posts bsky.app --limit 3
 
 # install, then add a few free keys (search needs at least one)
-uv tool install git+https://github.com/Atipico1/freescraperapi        # or: pipx install git+https://github.com/Atipico1/freescraperapi
+uv tool install freescraperapi        # or: pipx install freescraperapi
 fsa init
 
 # if `fsa` is not found: uv tool update-shell
@@ -40,7 +40,7 @@ claude mcp add --scope user freescraperapi -- fsa mcp
 For Cursor and other MCP clients, add this to the client's MCP config (`~/.cursor/mcp.json` in Cursor). It needs no prior install:
 
 ```json
-{ "mcpServers": { "freescraperapi": { "command": "uvx", "args": ["--from", "git+https://github.com/Atipico1/freescraperapi", "fsa", "mcp"] } } }
+{ "mcpServers": { "freescraperapi": { "command": "uvx", "args": ["freescraperapi", "mcp"] } } }
 ```
 
 <img src="https://raw.githubusercontent.com/Atipico1/freescraperapi/main/docs/assets/demo.gif" alt="Terminal demo: keyless extract, search routed to a provider, the dry-run ranking and the MCP one-liner" width="100%">
@@ -99,13 +99,13 @@ FSA_SERVER_TOKEN=$(openssl rand -hex 16) fsa serve --host 0.0.0.0
 Four tools: `web_extract`, `web_search`, `social_fetch`, `provider_quota`. They use the same keys and ledger as the CLI.
 
 ```bash
-claude mcp add --scope user freescraperapi -- uvx --from git+https://github.com/Atipico1/freescraperapi fsa mcp
+claude mcp add --scope user freescraperapi -- uvx freescraperapi mcp
 ```
 
 ### Python SDK
 
 ```bash
-uv add git+https://github.com/Atipico1/freescraperapi      # or: pip install git+https://github.com/Atipico1/freescraperapi
+uv add freescraperapi      # or: pip install freescraperapi
 ```
 
 ```python

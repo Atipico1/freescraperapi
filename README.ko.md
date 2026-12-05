@@ -41,10 +41,10 @@
 
 ```bash
 # 설치 없이, 키 없이 써 보기
-uvx --from git+https://github.com/Atipico1/freescraperapi fsa social bluesky posts bsky.app --limit 3
+uvx freescraperapi social bluesky posts bsky.app --limit 3
 
 # 설치하고 무료 키 몇 개 넣기 (검색은 키가 하나 이상 필요합니다)
-uv tool install git+https://github.com/Atipico1/freescraperapi        # 또는: pipx install git+https://github.com/Atipico1/freescraperapi
+uv tool install freescraperapi        # 또는: pipx install freescraperapi
 fsa init
 
 # fsa를 못 찾으면: uv tool update-shell
@@ -56,7 +56,7 @@ claude mcp add --scope user freescraperapi -- fsa mcp
 Cursor 같은 다른 MCP 클라이언트는 설정 파일(Cursor는 `~/.cursor/mcp.json`)에 아래를 넣습니다. 미리 설치하지 않아도 됩니다.
 
 ```json
-{ "mcpServers": { "freescraperapi": { "command": "uvx", "args": ["--from", "git+https://github.com/Atipico1/freescraperapi", "fsa", "mcp"] } } }
+{ "mcpServers": { "freescraperapi": { "command": "uvx", "args": ["freescraperapi", "mcp"] } } }
 ```
 
 <img src="docs/assets/demo.gif" alt="터미널 데모: 키 없는 추출, 검색 라우팅, 순위 미리 보기, MCP 연결 한 줄" width="100%">
@@ -212,7 +212,7 @@ curl -X POST localhost:8787/v1/search -H 'content-type: application/json' \
 ## MCP
 
 ```bash
-claude mcp add --scope user freescraperapi -- uvx --from git+https://github.com/Atipico1/freescraperapi fsa mcp
+claude mcp add --scope user freescraperapi -- uvx freescraperapi mcp
 ```
 
 도구는 `web_extract`, `web_search`, `social_fetch`, `provider_quota` 네 개입니다. Claude Code, Cursor 같은 MCP 클라이언트가 같은 원장을 씁니다.
@@ -220,7 +220,7 @@ claude mcp add --scope user freescraperapi -- uvx --from git+https://github.com/
 ## Python SDK
 
 ```bash
-uv add git+https://github.com/Atipico1/freescraperapi      # 또는: pip install git+https://github.com/Atipico1/freescraperapi
+uv add freescraperapi      # 또는: pip install freescraperapi
 ```
 
 ```python

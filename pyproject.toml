@@ -28,6 +28,7 @@ dependencies = [
 ]
 
 [project.urls]
+Homepage = "https://atipico1.github.io/freescraperapi/"
 Repository = "https://github.com/Atipico1/freescraperapi"
 Issues = "https://github.com/Atipico1/freescraperapi/issues"
 

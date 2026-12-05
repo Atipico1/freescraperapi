@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "site" / "public"
 ASSETS = ROOT / "docs" / "assets"
 GITHUB = "https://github.com/Atipico1/freescraperapi"
-PACKAGE = "git+" + GITHUB
+PACKAGE = "freescraperapi"
 
 
 def readme_free_tiers() -> dict[str, str]:

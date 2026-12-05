@@ -19,10 +19,12 @@ from freescraperapi.sdk import AsyncClient
 from freescraperapi.types import RoutePolicy
 
 
-INSTALL = "git+https://github.com/Atipico1/freescraperapi"
-MCP_COMMAND = f"claude mcp add --scope user freescraperapi -- uvx --from {INSTALL} fsa mcp"
+INSTALL = "freescraperapi"
+MCP_COMMAND = f"claude mcp add --scope user freescraperapi -- uvx {INSTALL} mcp"
 STARTERS = ("tavily", "firecrawl", "keenable", "linkup", "supadata")  # free monthly allowance, so usable by default
 GUIDE = """FreeScraperAPI: one router for the free tiers of web extract, search and social data APIs.
+
+Running through uvx? Install the short `fsa` command first:  uv tool install freescraperapi
 
 Works now, without a key:
   fsa extract https://peps.python.org/pep-0020/
@@ -278,7 +280,8 @@ Try it:
   fsa serve --open                      # dashboard and HTTP API on http://127.0.0.1:8787
 Claude Code:
   {MCP_COMMAND}
-Every other provider: fsa keys setup""")
+Every other provider: fsa keys setup
+No `fsa` command (you ran this through uvx)? uv tool install {INSTALL}""")
     return 0
 
 
