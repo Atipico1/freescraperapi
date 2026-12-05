@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1200px; height: 580px; background: #071a1f; color: #e7f4f4; font-family: "IBM Plex Sans", "IBM Plex Sans KR", sans-serif; }
+  .wrap { padding: 48px; }
+  h1 { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.01em; }
+  .sub { margin: 10px 0 0; font-size: 16px; color: #8fb0b4; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 36px; }
+  .step { background: #0d262c; border: 1.5px solid #1d434a; border-radius: 12px; padding: 18px 18px 20px; }
+  .step b { display: block; font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+  .step p { margin: 0 0 16px; font-size: 14px; line-height: 1.5; color: #a9c6c9; word-break: keep-all; min-height: 63px; }
+  .bar { height: 12px; border-radius: 4px; background: #1a4d52; display: flex; overflow: hidden; }
+  .bar i { display: block; height: 100%; }
+  .used { background: #e7f4f4; }
+  .held { background: repeating-linear-gradient(135deg, #8fb0b4 0 3px, transparent 3px 6px); }
+  .unc { background: #f2b544; }
+  .fig { display: flex; justify-content: space-between; margin-top: 8px; font-size: 13px; font-variant-numeric: tabular-nums; color: #8fb0b4; }
+  .fig span:last-child { color: #5fe0d0; }
+  .forks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+  .fork { border-radius: 12px; padding: 16px 18px; background: #0b2328; border: 1.5px solid #1d434a; font-size: 14px; color: #a9c6c9; line-height: 1.5; word-break: keep-all; }
+  .fork b { color: #e7f4f4; font-weight: 600; font-size: 15px; display: block; margin-bottom: 4px; }
+  .fork.ok { border-color: #2bb3a6; } .fork.warn { border-color: #a77a24; }
+  .key { margin-top: 28px; display: flex; gap: 28px; align-items: center; font-size: 13px; color: #8fb0b4; }
+  .key i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .key code { font-family: inherit; color: #e7f4f4; background: #0d262c; padding: 2px 6px; border-radius: 4px; }
+  .windows { margin-left: auto; }
+</style></head>
+<body><div class="wrap">
+  <h1>무료 한도는 원장의 칸 하나하나로 관리합니다</h1>
+  <p class="sub">칸 = (공급자, 한도, 기간). 월 크레딧, 일 유닛, 분당 요청 수, 이번 달 실제 결제 상한이 모두 같은 방식으로 움직입니다.</p>
+
+  <div class="steps">
+    <div class="step"><b>1 · 예약</b><p>부르기 전에 이 요청이 건드리는 모든 칸에 최대 예상량을 한 트랜잭션으로 잡습니다. 하나라도 모자라면 아무것도 안 잡습니다.</p>
+      <div class="bar"><i class="used" style="width:30%"></i><i class="held" style="width:10%"></i></div><div class="fig"><span>쓴 양 30 · 예약 10</span><span>남음 60</span></div></div>
+    <div class="step"><b>2 · 호출</b><p>CLI, 서버, MCP가 동시에 불러도 SQLite 잠금 덕분에 같은 무료분을 두 번 쓰지 않습니다. 프로세스 8개로 시험했습니다.</p>
+      <div class="bar"><i class="used" style="width:30%"></i><i class="held" style="width:10%"></i></div><div class="fig"><span>호출 중 · 예약 유지</span><span>남음 60</span></div></div>
+    <div class="step"><b>3 · 정산</b><p>응답이 알려 준 실제 사용량으로 바꿉니다. 10을 잡았는데 6만 썼다면 4를 돌려줍니다.</p>
+      <div class="bar"><i class="used" style="width:36%"></i></div><div class="fig"><span>쓴 양 36</span><span>남음 64</span></div></div>
+    <div class="step"><b>4 · 동기화</b><p><code style="font:13px 'IBM Plex Mono'">fsa quota --sync</code>로 공급자가 직접 알려 주는 잔량을 받아 원장을 덮어씁니다. 리셋 날짜도 가입일 기준으로 맞춥니다.</p>
+      <div class="bar"><i class="used" style="width:38%"></i></div><div class="fig"><span>공급자가 알려 준 값</span><span>남음 62</span></div></div>
+  </div>
+
+  <div class="forks">
+    <div class="fork ok"><b>실패했고 과금 안 됨</b>연결 오류처럼 공급자에 닿지 않은 실패는 예약을 그대로 반납합니다.</div>
+    <div class="fork warn"><b>과금됐는지 모름</b>시간 초과나 중간 취소는 쓴 것으로 남겨 둡니다(불확실). 한도를 넘는 쪽보다 덜 쓰는 쪽으로 틀립니다.</div>
+    <div class="fork"><b>멈춘 예약</b>15분 넘게 닫히지 않은 예약은 불확실로 바꾸고, 나중에 정산이 오면 그 값으로 고칩니다.</div>
+  </div>
+
+  <div class="key">
+    <span><i style="background:#e7f4f4"></i>쓴 양</span>
+    <span><i style="background:repeating-linear-gradient(135deg,#8fb0b4 0 3px,transparent 3px 6px)"></i>예약 중</span>
+    <span><i style="background:#1a4d52"></i>남은 양</span>
+    <span class="windows">기간: <code>월(1일)</code> <code>월(가입일 기준)</code> <code>일(태평양 시간)</code> <code>분</code> <code>시간</code> <code>1회성 크레딧</code></span>
+  </div>
+</div></body></html>

@@ -1,0 +1,50 @@
+[project]
+name = "freescraperapi"
+version = "0.0.1"
+description = "Route web extract/search requests across your own API keys within each provider's free tier."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Seongil Park" }]
+keywords = ["scraping", "web-search", "social-media", "api-router", "free-tier", "mcp"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Topic :: Internet :: WWW/HTTP",
+]
+dependencies = [
+  "pydantic>=2.7",
+  "httpx>=0.27",
+  "anyio>=4.16.0",
+  "keyring>=25.7.0",
+  "fastapi>=0.165.0",
+  "uvicorn>=0.55.0",
+  "mcp>=2.3.0",
+]
+
+[project.urls]
+Repository = "https://github.com/Atipico1/freescraperapi"
+Issues = "https://github.com/Atipico1/freescraperapi/issues"
+
+[project.scripts]
+fsa = "freescraperapi.cli:main"
+freescraperapi = "freescraperapi.cli:main"
+
+[dependency-groups]
+dev = [
+    "anyio>=4.16.0",
+    "pytest>=8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/freescraperapi"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

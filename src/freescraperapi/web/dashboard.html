@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreeScraperAPI</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b6c80'/%3E%3Cpath d='M8 10h16M8 16h11M8 22h6' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Framed sheet: one tinted L-frame (sidebar + 48px top bar), the work on a white sheet inset 8px right and bottom.
+   Grid: sheet content is one column with 24px padding; panels use one 24px gap both ways. */
+:root {
+  color-scheme: light;
+  --ground: #f3f7f8;   /* frame tinted one low-chroma step toward the teal mark */
+  --surface: #ffffff;
+  --raised: #f4f6f8;
+  --active: #e4eaec;
+  --border: #e8eaec;
+  --rule: #f0f1f2;
+  --control: #cdced1;
+  --text: #131416;
+  --muted: #5d5f60;
+  --accent: #1b6c80;
+  --accent-pale: #dcecf0;
+  --positive: #1e7b4f;
+  --negative: #c4242a;
+  --warning: #92400e;
+  --pill-positive-bg: #dcfae5; --pill-positive-ink: #04250e;
+  --pill-negative-bg: #ffedea; --pill-negative-ink: #831c1e;
+  --pill-warning-bg: #fffbeb; --pill-warning-ink: #92400e;
+  --pill-neutral-bg: #ebedee; --pill-neutral-ink: #353736;
+  --radius-card: 8px; --radius-control: 6px; --radius-sheet: 16px; --sheet-inset: 8px;
+  --row-height: 48px; --sidebar-width: 228px; --gap: 24px; --pad: 24px; --control-height: 32px;
+  --fs-title: 22px; --fs-section: 16px; --fs-kpi: 28px; --fs-body: 14px; --fs-small: 12px;
+  --font: "IBM Plex Sans", "IBM Plex Sans KR", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--ground); color: var(--text); font: 400 var(--fs-body)/1.5 var(--font); -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--mono); font-size: 13px; }
+.muted { color: var(--muted); }
+.dash { color: var(--muted); }
+
+/* shell */
+.app { display: grid; grid-template-columns: var(--sidebar-width) 1fr; grid-template-rows: 48px 1fr; height: 100vh; }
+.side { grid-row: 1 / 3; padding: 14px 12px; display: flex; flex-direction: column; gap: 20px; }
+.brand { display: flex; align-items: center; gap: 10px; padding: 2px 8px; }
+.brand svg { flex: none; }
+.brand b { display: block; font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
+.brand span { display: block; font-size: var(--fs-small); color: var(--muted); }
+.nav { display: flex; flex-direction: column; gap: 2px; }
+.nav button { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border: 0; background: none; border-radius: var(--radius-control); cursor: pointer; text-align: left; color: var(--muted); }
+.nav button svg { width: 16px; height: 16px; flex: none; }
+.nav button:hover { background: var(--active); color: var(--text); }
+.nav button[aria-current="page"] { background: var(--active); color: var(--text); font-weight: 500; }
+.nav .count { margin-left: auto; font-size: var(--fs-small); color: var(--muted); }
+.side-foot { margin-top: auto; padding: 0 10px; font-size: var(--fs-small); color: var(--muted); display: grid; gap: 6px; }
+.top { display: flex; align-items: center; gap: 12px; padding: 0 calc(var(--sheet-inset) + 16px) 0 0; }
+.search { position: relative; width: min(420px, 100%); margin: 0 auto; }
+.search input { width: 100%; height: 32px; border: 1px solid var(--control); border-radius: var(--radius-control); background: var(--surface); padding: 0 10px 0 32px; }
+.search svg { position: absolute; left: 10px; top: 9px; width: 14px; height: 14px; color: var(--muted); }
+.search kbd { position: absolute; right: 8px; top: 7px; font: 500 11px var(--mono); color: var(--muted); border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; background: var(--raised); }
+.server { display: flex; align-items: center; gap: 6px; font-size: var(--fs-small); color: var(--muted); white-space: nowrap; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--positive); display: inline-block; }
+.dot.off { background: var(--negative); }
+.btn.menu-btn { display: none; }
+.sheet { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sheet); margin: 0 var(--sheet-inset) var(--sheet-inset) 0; overflow: auto; }
+.page { padding: var(--pad); max-width: 1320px; display: none; }
+.page.on { display: block; }
+
+/* title row and sections */
+.title-row { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+h1, .ttl { font-size: var(--fs-title); font-weight: 600; letter-spacing: -0.015em; margin: 0; }
+h2 { font-size: 18px; font-weight: 500; margin: 0; letter-spacing: -0.01em; }
+.title-row .sub { color: var(--muted); }
+.title-row .right { margin-left: auto; display: flex; gap: 8px; }
+section + section { margin-top: 40px; }
+.sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+.sec-head .sub { color: var(--muted); }
+.sec-head .right { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+
+/* controls */
+.btn { height: var(--control-height); padding: 0 12px; border-radius: var(--radius-control); border: 1px solid var(--control); background: var(--surface); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.btn:hover { background: var(--raised); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--text); border-color: var(--text); color: #fff; }
+.btn.primary:hover { background: #2a2c2f; }
+.btn.link { border: 0; background: none; color: var(--accent); padding: 0 4px; }
+.btn.link:hover { text-decoration: underline; background: none; }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn.danger { color: var(--negative); }
+.field { display: grid; gap: 6px; }
+.field label { font-size: var(--fs-small); color: var(--muted); font-weight: 500; }
+.field input, .field select, .field textarea { height: var(--control-height); border: 1px solid var(--control); border-radius: var(--radius-control); background: var(--surface); padding: 0 10px; }
+.field textarea { height: auto; padding: 8px 10px; resize: vertical; }
+.seg { display: inline-flex; background: var(--raised); border-radius: var(--radius-control); padding: 2px; gap: 2px; }
+.seg button { height: 28px; padding: 0 12px; border: 0; background: none; border-radius: 5px; cursor: pointer; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--text); font-weight: 500; box-shadow: 0 0 0 1px var(--border); }
+.tabs { display: flex; gap: 20px; border-bottom: 1px solid var(--border); margin-bottom: 20px; overflow-x: auto; }
+.tabs button { border: 0; background: none; padding: 0 0 10px; cursor: pointer; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+.tabs button[aria-selected="true"] { color: var(--text); font-weight: 600; border-color: var(--text); }
+.tabs .n { color: var(--muted); font-weight: 400; margin-left: 4px; }
+.toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+.toolbar input[type=search] { width: 280px; height: 32px; border: 1px solid var(--control); border-radius: var(--radius-control); padding: 0 10px; }
+.toolbar .right { margin-left: auto; color: var(--muted); }
+
+/* panels */
+.panel { border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); }
+.tray { background: var(--raised); border-radius: 12px; padding: 6px; }
+
+/* getting started strip */
+.start { display: grid; grid-template-columns: repeat(4, 1fr); }
+.start > div { padding: 16px 18px; position: relative; }
+.start > div + div { border-left: 1px solid var(--border); }
+.start b { display: block; font-weight: 500; font-size: 15px; margin-bottom: 4px; }
+.start p { margin: 0; color: var(--muted); }
+.start code { font-family: var(--mono); font-size: 12px; background: var(--raised); padding: 1px 5px; border-radius: 4px; }
+.start .done { position: absolute; top: 16px; right: 16px; font-size: var(--fs-small); color: var(--positive); }
+
+/* KPI strip */
+.kpis { display: grid; grid-template-columns: repeat(5, 1fr); background: var(--surface); border-radius: var(--radius-card); border: 1px solid var(--border); }
+.kpi { padding: 16px 18px; }
+.kpi + .kpi { border-left: 1px solid var(--border); }
+.kpi .label { font-weight: 500; color: var(--muted); }
+.kpi .value { font-size: var(--fs-kpi); font-weight: 400; letter-spacing: -0.02em; margin-top: 4px; line-height: 1.2; }
+.kpi .value small { font-size: 14px; color: var(--muted); letter-spacing: 0; margin-left: 2px; }
+.kpi .note { font-size: var(--fs-small); color: var(--muted); margin-top: 4px; }
+
+/* the ledger: one row per free bucket */
+.ledger { margin-top: 6px; padding: 8px 18px 14px; }
+.ledger-head { display: flex; gap: 16px; align-items: center; padding: 10px 0 6px; flex-wrap: wrap; }
+.legend { display: flex; gap: 14px; font-size: var(--fs-small); color: var(--muted); margin-left: auto; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.lrow { display: grid; grid-template-columns: minmax(150px, 1.1fr) 120px minmax(200px, 3fr) 160px 180px; gap: 16px; align-items: center; min-height: 44px; border-top: 1px solid var(--rule); }
+.lrow:first-of-type { border-top: 0; }
+.lrow .who b { font-weight: 500; }
+.lrow .who span { display: block; font-size: var(--fs-small); color: var(--muted); }
+.bar { height: 10px; border-radius: 3px; background: var(--accent-pale); position: relative; overflow: hidden; display: flex; }
+.bar .used { background: var(--text); }
+.bar .held { background: repeating-linear-gradient( /* taste-skill-ignore: hatch mark for reserved units */135deg, var(--muted) 0 2px, transparent 2px 4px); }
+.bar.low { background: var(--pill-warning-bg); }
+.bar.empty { background: var(--pill-negative-bg); }
+.bar.inf { background: repeating-linear-gradient( /* taste-skill-ignore: dashed mark for no cap */90deg, var(--accent-pale) 0 6px, transparent 6px 9px); }
+.fig { text-align: right; }
+.fig small { color: var(--muted); }
+.reset { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.reset.soon { color: var(--text); font-weight: 500; }
+
+/* tables */
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-weight: 500; font-size: var(--fs-small); color: var(--muted); padding: 8px 12px; white-space: nowrap; }
+td { padding: 0 12px; height: var(--row-height); border-top: 1px solid var(--rule); vertical-align: middle; }
+th.num, td.num { text-align: right; }
+tbody tr.click { cursor: pointer; }
+tbody tr.click:hover td { background: var(--raised); }
+th:first-child, td:first-child { padding-left: 8px; }
+.pid b { font-weight: 500; }
+.pid .mono { color: var(--muted); margin-left: 6px; font-size: 12px; }
+.pill { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 4px; font-size: var(--fs-small); background: var(--pill-neutral-bg); color: var(--pill-neutral-ink); white-space: nowrap; }
+.pill.ok { background: var(--pill-positive-bg); color: var(--pill-positive-ink); }
+.pill.bad { background: var(--pill-negative-bg); color: var(--pill-negative-ink); }
+.pill.warn { background: var(--pill-warning-bg); color: var(--pill-warning-ink); }
+.pill.accent { background: var(--accent-pale); color: #0e3e4a; }
+.pills { display: flex; gap: 4px; flex-wrap: wrap; }
+.mini { display: grid; grid-template-columns: 90px auto; gap: 10px; align-items: center; justify-content: end; }
+.mini .bar { height: 6px; }
+.chain { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; font-size: 13px; }
+.chain .x { color: var(--negative); text-decoration: line-through; text-decoration-thickness: 1px; }
+.chain .arrow { color: var(--muted); }
+.target { max-width: 360px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+tr.detail td { height: auto; padding: 12px 12px 16px 8px; background: var(--raised); }
+.attempts { display: grid; gap: 6px; }
+.attempts div { display: grid; grid-template-columns: 24px 140px 120px 70px 1fr; gap: 10px; font-size: 13px; }
+
+/* empty / error states */
+.empty { padding: 32px 20px; text-align: center; color: var(--muted); }
+.empty b { display: block; color: var(--text); font-weight: 500; margin-bottom: 4px; }
+.notice { border: 1px solid #fde68a; background: var(--pill-warning-bg); color: var(--pill-warning-ink); border-radius: var(--radius-card); padding: 10px 14px; margin-bottom: 16px; }
+
+/* route test */
+.route { display: grid; grid-template-columns: 360px 1fr; gap: var(--gap); align-items: start; }
+.form { display: grid; gap: 14px; padding: 18px; }
+#rfields { display: grid; gap: 14px; }
+.form .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.form .hint { font-size: var(--fs-small); color: var(--muted); margin: -4px 0 0; }
+.rank { padding: 6px 18px 14px; }
+.rank-row { display: grid; grid-template-columns: 28px minmax(140px, 1fr) minmax(160px, 2fr) 70px 90px; gap: 14px; align-items: center; min-height: 44px; border-top: 1px solid var(--rule); }
+.rank-row:first-child { border-top: 0; }
+.rank-row .score { height: 8px; border-radius: 3px; background: var(--accent); }
+.rank-row.first .score { background: var(--accent); }
+.rank-row:not(.first) .score { background: #8fb7c1; }
+details.out { margin-top: 10px; border-top: 1px solid var(--rule); padding-top: 10px; }
+details.out summary { cursor: pointer; color: var(--muted); }
+.outlist { display: grid; gap: 4px; margin-top: 8px; font-size: 13px; }
+.outlist div { display: grid; grid-template-columns: 150px 1fr; gap: 10px; }
+pre.result { margin: 0; padding: 14px 18px; font: 12px/1.55 var(--mono); white-space: pre-wrap; word-break: break-word; max-height: 460px; overflow: auto; }
+
+/* drawer */
+dialog { border: 0; padding: 0; border-radius: 12px; width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px); box-shadow: 0 18px 50px rgba(0,0,0,.18); color: var(--text); }
+dialog::backdrop { background: rgba(19,20,22,.28); }
+.dlg-head { display: flex; align-items: flex-start; gap: 12px; padding: 20px 22px 12px; }
+.dlg-head h2 { font-size: 20px; font-weight: 600; }
+.dlg-head .x { margin-left: auto; }
+.dlg-body { padding: 0 22px 22px; display: grid; gap: 20px; }
+.kv { display: grid; grid-template-columns: 110px 1fr; gap: 8px 12px; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; }
+.keyform { display: flex; gap: 8px; }
+.keyform input { flex: 1; height: 32px; border: 1px solid var(--control); border-radius: var(--radius-control); padding: 0 10px; font-family: var(--mono); font-size: 13px; }
+.toast { position: fixed; right: 20px; bottom: 20px; background: var(--text); color: #fff; padding: 10px 14px; border-radius: 8px; max-width: 420px; box-shadow: 0 8px 30px rgba(0,0,0,.2); opacity: 0; transform: translateY(8px); transition: opacity .2s, transform .2s; pointer-events: none; z-index: 10; }
+.toast.on { opacity: 1; transform: none; }
+.skeleton { color: transparent !important; background: var(--raised); border-radius: 4px; }
+
+@media (max-width: 1100px) {
+  .kpis { grid-template-columns: repeat(3, 1fr); }
+  .kpi:nth-child(4) { border-left: 0; }
+  .kpi:nth-child(n+4) { border-top: 1px solid var(--border); }
+  .start { grid-template-columns: 1fr 1fr; }
+  .start > div:nth-child(3) { border-left: 0; }
+  .start > div:nth-child(n+3) { border-top: 1px solid var(--border); }
+  .lrow { grid-template-columns: minmax(130px, 1fr) minmax(160px, 2fr) 130px; }
+  .lrow .tasks, .lrow .reset { display: none; }
+  .route { grid-template-columns: 1fr; }
+  .hide-md { display: none; }
+}
+@media (max-width: 760px) {
+  .app { grid-template-columns: 1fr; grid-template-rows: 48px 1fr; }
+  .side { position: fixed; inset: 0 30% 0 0; z-index: 5; background: var(--ground); transform: translateX(-100%); transition: transform .2s; visibility: hidden; }
+  .side.open { transform: none; visibility: visible; box-shadow: 0 0 40px rgba(0,0,0,.2); }
+  .btn.menu-btn { display: inline-flex; margin-left: 16px; }
+  .top { padding: 0 16px 0 0; }
+  .search { display: none; }
+  .server { margin-left: auto; }
+  .sheet { margin: 0; border-radius: 0; border-width: 1px 0 0; }
+  .page { padding: 16px; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .kpi { border-left: 0 !important; border-top: 1px solid var(--border); }
+  .kpi:nth-child(-n+2) { border-top: 0; }
+  .kpi:nth-child(even) { border-left: 1px solid var(--border) !important; }
+  .start { grid-template-columns: 1fr; }
+  .start > div { border-left: 0 !important; border-top: 1px solid var(--border); }
+  .start > div:first-child { border-top: 0; }
+  .lrow { grid-template-columns: 1fr auto; gap: 4px 12px; padding: 8px 0; }
+  .lrow .bar-cell { grid-column: 1 / 3; grid-row: 2; }
+  .hide-sm { display: none; }
+  .toolbar input[type=search] { width: 100%; }
+  .title-row { flex-wrap: wrap; }
+  .rank-row { grid-template-columns: 22px 1fr 60px; }
+  .rank-row .score-cell, .rank-row .cost { display: none; }
+  .attempts div { grid-template-columns: 20px 1fr 90px; }
+  .attempts div span:nth-child(4), .attempts div span:nth-child(5) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1b6c80"/><path d="M8 10h16M8 16h11M8 22h6" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+      <div><b>FreeScraperAPI</b><span id="scope">로컬 라우터</span></div>
+    </div>
+    <nav class="nav" aria-label="화면">
+      <button data-go="overview" aria-current="page"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 13.5h12M3.5 11V7M7 11V4M10.5 11V6M14 11V2.5"/></svg>잔량 개요</button>
+      <button data-go="providers"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2.5" width="12" height="4" rx="1"/><rect x="2" y="9.5" width="12" height="4" rx="1"/><path d="M4.5 4.5h.01M4.5 11.5h.01"/></svg>공급자<span class="count num" id="nav-providers"></span></button>
+      <button data-go="activity"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 8h3l2-5 3 10 2-5h3"/></svg>요청 기록</button>
+      <button data-go="route"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="3.5" cy="8" r="1.8"/><circle cx="12.5" cy="3.5" r="1.8"/><circle cx="12.5" cy="12.5" r="1.8"/><path d="M5.2 7.2l5.6-2.8M5.2 8.8l5.6 2.8"/></svg>라우팅 시험</button>
+    </nav>
+    <div class="side-foot">
+      <a href="/docs" target="_blank" rel="noopener">HTTP API 문서</a>
+      <span>CLI <span class="mono">fsa --help</span></span>
+      <span id="version">v0.1</span>
+    </div>
+  </aside>
+
+  <header class="top">
+    <button class="btn menu-btn" id="menu" aria-label="메뉴 열기">메뉴</button>
+    <div class="search">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
+      <input id="q" type="search" placeholder="공급자 찾기: 이름, 작업, 플랫폼" aria-label="공급자 찾기">
+      <kbd>/</kbd>
+    </div>
+    <span class="server"><span class="dot" id="srv-dot"></span><span id="srv">연결 중</span></span>
+  </header>
+
+  <main class="sheet" id="sheet">
+    <!-- overview -->
+    <div class="page on" id="page-overview">
+      <div class="title-row">
+        <h2 class="ttl">무료 잔량</h2>
+        <span class="sub" id="fresh"></span>
+        <div class="right">
+          <button class="btn" id="sync" title="공급자가 알려 주는 실제 잔량으로 원장을 맞춥니다">잔량 맞추기</button>
+          <button class="btn" data-refresh>새로 고침</button>
+        </div>
+      </div>
+      <div id="token-box"></div>
+      <section id="start-sec" hidden>
+        <div class="panel start" id="start"></div>
+      </section>
+      <section>
+        <div class="tray">
+          <div class="kpis" id="kpis"></div>
+          <div class="panel ledger">
+            <div class="ledger-head">
+              <h2>원장</h2>
+              <span class="muted">다음 요청이 가져갈 수 있는 무료분. 리셋이 가까운 순, 라우터도 이 순서로 먼저 씁니다.</span>
+              <div class="legend"><span><i style="background:var(--text)"></i>쓴 양</span><span><i style="background:repeating-linear-gradient(135deg,var(--muted) 0 2px,transparent 2px 4px)"></i>예약 중</span><span><i style="background:var(--accent-pale)"></i>남은 양</span></div>
+            </div>
+            <div id="ledger"></div>
+          </div>
+        </div>
+      </section>
+      <section>
+        <div class="sec-head"><h2>최근 요청</h2><span class="sub" id="recent-sub"></span><div class="right"><button class="btn link" data-go="activity">전체 보기</button></div></div>
+        <div id="recent"></div>
+      </section>
+    </div>
+
+    <!-- providers -->
+    <div class="page" id="page-providers">
+      <div class="title-row"><h2 class="ttl">공급자</h2><span class="sub" id="prov-sub"></span>
+        <div class="right"><button class="btn" data-refresh>새로 고침</button></div></div>
+      <div class="tabs" role="tablist" id="ptabs"></div>
+      <div class="toolbar">
+        <input type="search" id="pq" placeholder="이름 또는 id" aria-label="공급자 검색">
+        <div class="seg" id="ptask">
+          <button aria-pressed="true" data-t="">전체</button><button aria-pressed="false" data-t="extract">추출</button><button aria-pressed="false" data-t="search">검색</button><button aria-pressed="false" data-t="social">소셜</button>
+        </div>
+        <span class="right num" id="pcount"></span>
+      </div>
+      <div id="ptable"></div>
+    </div>
+
+    <!-- activity -->
+    <div class="page" id="page-activity">
+      <div class="title-row"><h2 class="ttl">요청 기록</h2><span class="sub">이 컴퓨터에서 보낸 최근 요청. 행을 누르면 공급자별 시도와 사용량이 보입니다.</span>
+        <div class="right"><button class="btn" data-refresh>새로 고침</button></div></div>
+      <div id="atable"></div>
+    </div>
+
+    <!-- route test -->
+    <div class="page" id="page-route">
+      <div class="title-row"><h2 class="ttl">라우팅 시험</h2><span class="sub">요청 하나를 넣고 라우터가 어느 공급자를 어떤 순서로 고르는지 봅니다.</span></div>
+      <div class="route">
+        <form class="panel form" id="rform">
+          <div class="seg" id="rtask"><button type="button" aria-pressed="true" data-t="search">검색</button><button type="button" aria-pressed="false" data-t="extract">추출</button><button type="button" aria-pressed="false" data-t="social">소셜</button></div>
+          <div id="rfields"></div>
+          <div class="row2">
+            <div class="field"><label for="rstrategy">전략</label><select id="rstrategy"><option value="balanced">균형</option><option value="cheapest">최저 비용</option><option value="quality">품질</option><option value="fastest">속도</option></select></div>
+            <div class="field"><label for="rspend">지출 허용</label><select id="rspend"><option value="free_only">무료분만</option><option value="allow_signup_credit">가입 크레딧까지</option><option value="allow_paid">실제 결제까지</option></select></div>
+          </div>
+          <div class="actions">
+            <button class="btn primary" type="submit">순위 보기</button>
+            <button class="btn" type="button" id="rrun">실제로 실행</button>
+          </div>
+          <p class="hint">순위 보기는 공급자를 부르지 않습니다. 실제로 실행은 고른 공급자의 무료분을 씁니다.</p>
+        </form>
+        <div>
+          <div class="panel rank" id="rank"><div class="empty"><b>아직 순위가 없습니다</b>왼쪽에서 요청을 넣고 순위 보기를 누르세요.</div></div>
+          <div class="panel" id="rresult" style="margin-top:var(--gap)" hidden></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TASK = {extract: "추출", search: "검색", social: "소셜"};
+const UNIT = {request: "회", credit: "크레딧", usd: "달러", record: "건", second: "초", unit: "유닛"};
+const PERIOD = {month: "월", day: "일", once: "1회성", minute: "분", hour: "시간"};
+const SPEND = {free: "무료", signup_credit: "가입 크레딧", paid: "유료"};
+const OUTCOME = {ok: "성공", quota_exhausted: "한도 소진", rate_limited: "속도 제한", transient: "일시 오류", empty: "빈 결과",
+  not_found: "대상 없음", invalid: "잘못된 입력", auth: "키 거부", uncertain: "과금 불확실", skipped: "예약 거절"};
+const CODE = {invalid_input: "잘못된 입력", blocked_target: "차단된 주소", not_found: "대상 없음", no_route: "고를 공급자 없음",
+  all_failed: "모두 실패", deadline: "시간 초과", auth: "키 거부"};
+const RATE = new Set(["minute", "hour"]);
+const REASONS = [
+  [/^no API key$/, "키 없음"], [/^(\S+) not offered$/, "$1 미지원"], [/^not the requested provider$/, "요청에서 고른 공급자가 아님"], [/^not in allow list$/, "허용 목록에 없음"],
+  [/^denied by policy$/, "요청에서 제외함"], [/^disabled in config$/, "설정에서 꺼짐"], [/^cooling down: (.*)$/, "쉬는 중: $1"],
+  [/^(\S+) is (\S+), policy (\S+)$/, "$1 한도가 $2라 지출 허용($3) 밖"], [/^(free|signup_credit|paid) (\S+): (\S+) left, needs (\S+)$/, "$2 잔량 $3, 이번 요청에 $4 필요"],
+  [/^costs \$(\S+), max \$(\S+)$/, "비용 $$$1, 요청 상한 $$$2"], [/^costs \$(\S+), paid budget left \$(\S+)$/, "비용 $$$1, 이번 달 결제 상한 남은 $$$2"],
+];
+const WORDS = {free_only: "무료분만", allow_signup_credit: "가입 크레딧까지", allow_paid: "실제 결제까지", signup_credit: "가입 크레딧", paid: "유료", free: "무료",
+  search: "검색", extract: "추출", social: "소셜", credits: "크레딧"};
+const reasonKo = r => { r = r || ""; for (const [re, ko] of REASONS) if (re.test(r)) { r = r.replace(re, ko); break; }
+  return r.replace(/\b(free_only|allow_signup_credit|allow_paid|signup_credit|paid|free|search|extract|social|credits)\b/g, w => WORDS[w]); };
+const state = {providers: [], quota: [], requests: [], ptab: "all", ptask: "", pq: "", open: null, rtask: "search", ok: true};
+
+/* ---------- API ---------- */
+function token() { try { return localStorage.getItem("fsa-token") || ""; } catch { return ""; } }
+async function api(path, opts = {}) {
+  const headers = {"content-type": "application/json", ...(opts.headers || {})};
+  if (token()) headers.authorization = "Bearer " + token();
+  const res = await fetch(path, {...opts, headers});
+  if (res.status === 401) { showToken(); throw new Error("토큰이 필요합니다"); }
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok && !("ok" in body)) throw new Error(body.detail || res.statusText);
+  return body;
+}
+function showToken() {
+  $("#token-box").innerHTML = `<div class="notice">이 서버는 토큰을 요구합니다.
+    <form id="tokf" style="display:flex;gap:8px;margin-top:8px"><input class="mono" id="tok" type="password" placeholder="FSA_SERVER_TOKEN" style="flex:1;height:32px;border:1px solid var(--control);border-radius:6px;padding:0 10px">
+    <button class="btn primary">저장</button></form></div>`;
+  $("#tokf").onsubmit = e => { e.preventDefault(); try { localStorage.setItem("fsa-token", $("#tok").value.trim()); } catch {} $("#token-box").innerHTML = ""; load(); };
+}
+
+/* ---------- formatting ---------- */
+function n(v, digits) {
+  if (v === null || v === undefined) return "∞";
+  const x = Number(v);
+  if (digits !== undefined) return x.toLocaleString("ko-KR", {minimumFractionDigits: digits, maximumFractionDigits: digits});
+  return x.toLocaleString("ko-KR", {maximumFractionDigits: x < 10 && x % 1 ? 2 : 0});
+}
+function amount(v, unit) { return unit === "usd" ? "$" + n(v, 2) : n(v); }
+function rel(iso) {
+  if (!iso) return "";
+  const ms = new Date(iso) - Date.now(), abs = Math.abs(ms), m = 60e3, h = 60 * m, d = 24 * h;
+  const t = abs < h ? Math.max(1, Math.round(abs / m)) + "분" : abs < 2 * d ? Math.round(abs / h) + "시간" : Math.round(abs / d) + "일";
+  return ms >= 0 ? t + " 뒤" : t + " 전";
+}
+function day(iso) { const d = new Date(iso); return `${d.getMonth() + 1}월 ${d.getDate()}일`; }
+function clock(iso) { const d = new Date(iso); const hms = [d.getHours(), d.getMinutes(), d.getSeconds()].map(x => String(x).padStart(2, "0")).join(":"); if (d.toDateString() === new Date().toDateString()) return hms; return `${d.getMonth() + 1}/${d.getDate()} ${hms}`; return d.toLocaleString("ko-KR", {month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false}); }
+const pname = id => (state.providers.find(p => p.id === id) || {}).name || id;
+
+/* the bucket a person cares about: the free/credit allowance, not the per-minute rate limit */
+function mainLimit(p) {
+  const pool = p.limits.filter(l => !RATE.has(l.period));
+  return pool.find(l => l.spend === "free") || pool[0] || null;
+}
+function rateLimit(p) { return p.limits.find(l => RATE.has(l.period)) || null; }
+function usable(p) { return p.enabled && (!p.needs_key || p.key) && !p.cooldown; }
+function barHTML(l) {
+  if (!l || l.cap === null) return `<div class="bar inf" title="한도 없음"></div>`;
+  const cap = Number(l.cap) || 1, used = Math.min(100, Number(l.used) / cap * 100), held = Math.min(100 - used, Number(l.reserved) / cap * 100);
+  const left = Number(l.remaining) / cap;
+  const cls = left <= 0 ? "empty" : left < 0.15 ? "low" : "";
+  return `<div class="bar ${cls}" role="img" aria-label="${n(l.remaining)} / ${n(l.cap)} 남음"><span class="used" style="width:${used}%"></span><span class="held" style="width:${held}%"></span></div>`;
+}
+
+/* ---------- load ---------- */
+async function load() {
+  try {
+    const [providers, quota, requests] = await Promise.all([api("/v1/providers"), api("/v1/quota"), api("/v1/requests?limit=200")]);
+    Object.assign(state, {providers, quota, requests, ok: true});
+    $("#srv").textContent = location.host; $("#srv-dot").classList.remove("off");
+    $("#fresh").textContent = "방금 갱신";
+  } catch (e) {
+    state.ok = false; $("#srv").textContent = "연결 안 됨"; $("#srv-dot").classList.add("off");
+    $("#fresh").textContent = e.message;
+  }
+  render();
+}
+function render() {
+  if ($("#page-route").classList.contains("on") && !state.ranked && state.providers.length) { state.ranked = true; routeDry(); }
+  renderOverview(); renderProviders(); renderActivity(); $("#nav-providers").textContent = state.providers.length || ""; $("#scope").textContent = location.host; }
+
+/* ---------- overview ---------- */
+function renderOverview() {
+  const P = state.providers;
+  if (!P.length) { $("#kpis").innerHTML = ""; $("#ledger").innerHTML = `<div class="empty"><b>공급자 정보를 못 읽었습니다</b>서버가 켜져 있는지 확인하세요: <span class="mono">fsa serve</span></div>`; return; }
+  const keyed = P.filter(p => p.needs_key && p.key).length;
+  const live = P.filter(usable);
+  const byTask = t => live.filter(p => p.tasks.includes(t)).length;
+  const today = new Date().toDateString();
+  const todays = state.requests.filter(r => new Date(r.at).toDateString() === today);
+  const last = state.requests.slice(0, 100), okRate = last.length ? last.filter(r => r.ok).length / last.length : null;
+  const budget = state.quota.find(q => q.provider === "budget");
+  const cooling = P.filter(p => p.cooldown);
+  $("#kpis").innerHTML = [
+    ["지금 쓸 수 있는 공급자", `${live.length}<small>/ ${P.length}곳</small>`, `추출 ${byTask("extract")} · 검색 ${byTask("search")} · 소셜 ${byTask("social")}`],
+    ["넣은 키", `${keyed}<small>개</small>`, `키 없이 되는 곳 ${P.filter(p => !p.needs_key).length}곳`],
+    ["오늘 요청", `${todays.length}<small>건</small>`, todays.length ? `캐시 ${todays.filter(r => r.cached).length}건 포함` : "오늘 보낸 요청 없음"],
+    ["최근 성공률", okRate === null ? `<span class="dash">—</span>` : `${Math.round(okRate * 100)}<small>%</small>`, last.length ? `최근 ${last.length}건 기준` : "기록 없음"],
+    ["이번 달 실제 결제", budget ? `$${n(budget.used, 2)}<small>/ $${n(budget.cap, 2)}</small>` : `<span class="dash">—</span>`, cooling.length ? `쉬는 중 ${cooling.length}곳` : "결제 상한은 config.toml"],
+  ].map(([l, v, note]) => `<div class="kpi"><div class="label">${l}</div><div class="value num">${v}</div><div class="note">${note}</div></div>`).join("");
+
+  // the ledger
+  const rows = live.map(p => ({p, l: mainLimit(p), r: rateLimit(p)}))
+    .sort((a, b) => (a.l && a.l.resets_at ? new Date(a.l.resets_at) : Infinity) - (b.l && b.l.resets_at ? new Date(b.l.resets_at) : Infinity) || a.p.name.localeCompare(b.p.name));
+  $("#ledger").innerHTML = rows.length ? rows.map(({p, l, r}) => {
+    const soon = l && l.resets_at && new Date(l.resets_at) - Date.now() < 7 * 864e5 && Number(l.remaining) > 0;
+    const fig = !l || l.cap === null
+      ? `<span class="muted">한도 없음${r ? ` · ${PERIOD[r.period]}당 ${n(r.cap)}회` : ""}</span>`
+      : `<span class="num">${amount(l.remaining, l.unit)}</span> <small class="num">/ ${amount(l.cap, l.unit)} ${l.unit === "usd" ? "" : UNIT[l.unit]}</small>`;
+    const reset = !l ? "" : l.period === "once" ? "리셋 없음" : `${rel(l.resets_at)} 리셋 · ${day(l.resets_at)}`;
+    return `<div class="lrow click" data-p="${esc(p.id)}" role="button" tabindex="0">
+      <div class="who"><b>${esc(p.name)}</b><span>${l ? `${SPEND[l.spend]} · ${PERIOD[l.period]} 한도` : "키 없이 사용"}${l && l.observed_at ? " · 동기화됨" : ""}</span></div>
+      <div class="tasks pills">${p.tasks.map(t => `<span class="pill">${TASK[t]}</span>`).join("")}</div>
+      <div class="bar-cell">${barHTML(l)}</div>
+      <div class="fig">${fig}</div>
+      <div class="reset ${soon ? "soon" : ""}">${reset}</div></div>`;
+  }).join("") : `<div class="empty"><b>지금 쓸 수 있는 공급자가 없습니다</b>공급자 화면에서 키를 넣으세요.</div>`;
+  $$("#ledger .lrow").forEach(el => { el.onclick = () => openProvider(el.dataset.p); el.onkeydown = e => e.key === "Enter" && openProvider(el.dataset.p); });
+
+  // getting started, until the router has a few keyed providers
+  const hasReq = state.requests.length > 0, synced = state.quota.some(q => q.observed_at);
+  $("#start-sec").hidden = keyed >= 4 && hasReq;
+  $("#start").innerHTML = [
+    ["키 넣기", `무료 한도가 큰 곳부터. 공급자 화면이나 <code>fsa keys setup</code>`, keyed >= 4, `${keyed}개 넣음`],
+    ["잔량 맞추기", `공급자가 알려 주는 실제 잔량으로 원장을 맞춥니다. 위 버튼이나 <code>fsa quota --sync</code>`, synced, "동기화됨"],
+    ["첫 요청", `라우팅 시험 화면이나 <code>fsa search "질문"</code>`, hasReq, `${state.requests.length}건`],
+    ["에이전트에 연결", `MCP 서버 <code>fsa mcp</code>, SDK <code>from freescraperapi import Client</code>`, false, ""],
+  ].map(([t, d, done, note]) => `<div><b>${t}</b><p>${d}</p>${done ? `<span class="done">${note}</span>` : ""}</div>`).join("");
+
+  // recent requests
+  $("#recent-sub").textContent = state.requests.length ? `모두 ${n(state.requests.length)}건 중 5건` : "";
+  $("#recent").innerHTML = requestTable(state.requests.slice(0, 5), false);
+  bindRequestRows($("#recent"));
+}
+
+/* ---------- providers ---------- */
+function renderProviders() {
+  const P = state.providers;
+  const groups = {all: ["전체", P], live: ["사용 가능", P.filter(usable)], need: ["키 필요", P.filter(p => p.needs_key && !p.key)], cool: ["쉬는 중", P.filter(p => p.cooldown)]};
+  $("#ptabs").innerHTML = Object.entries(groups).map(([k, [label, list]]) =>
+    `<button role="tab" aria-selected="${state.ptab === k}" data-k="${k}">${label}<span class="n num">${list.length}</span></button>`).join("");
+  $$("#ptabs button").forEach(b => b.onclick = () => { state.ptab = b.dataset.k; renderProviders(); });
+  const q = state.pq.toLowerCase();
+  const list = groups[state.ptab][1].filter(p =>
+    (!state.ptask || p.tasks.includes(state.ptask)) &&
+    (!q || p.name.toLowerCase().includes(q) || p.id.includes(q) || p.social.some(s => s.includes(q)) || p.tasks.some(t => TASK[t].includes(q) || t.includes(q))));
+  $("#pcount").textContent = `${list.length}곳`;
+  $("#prov-sub").textContent = `${P.length}곳 중 ${P.filter(usable).length}곳 사용 가능`;
+  if (!list.length) { $("#ptable").innerHTML = `<div class="empty"><b>맞는 공급자가 없습니다</b>검색어나 작업 필터를 바꿔 보세요.</div>`; return; }
+  $("#ptable").innerHTML = `<table><thead><tr><th>공급자</th><th>작업</th><th>키</th><th class="num">무료 잔량</th><th class="hide-md">리셋</th><th class="num hide-sm">성공률</th><th class="num hide-sm">응답</th></tr></thead><tbody>${
+    list.map(p => {
+      const l = mainLimit(p);
+      const key = !p.needs_key ? `<span class="muted">필요 없음</span>` : p.key ? `<span class="pill ok">${p.key === "keychain" ? "키체인" : "환경 변수"}</span>` : `<button class="btn link" data-key="${esc(p.id)}">키 넣기</button>`;
+      const status = !p.enabled ? `<span class="pill">꺼짐</span>` : p.cooldown ? `<span class="pill warn" title="${esc(p.cooldown)}">쉬는 중</span>` : "";
+      const left = !l ? `<span class="muted">한도 없음</span>` : l.cap === null ? `<span class="muted">한도 없음</span>`
+        : `<div class="mini">${barHTML(l)}<span class="num">${amount(l.remaining, l.unit)} <small class="muted">/ ${amount(l.cap, l.unit)}${l.unit === "usd" ? "" : " " + UNIT[l.unit]}</small></span></div>`;
+      const reset = !l ? `<span class="dash">—</span>` : l.period === "once" ? `<span class="muted">가입 크레딧</span>` : `<span class="muted">${rel(l.resets_at)}</span>`;
+      const seen = p.latency_ms !== null || p.health < 1;
+      return `<tr class="click" data-p="${esc(p.id)}">
+        <td class="pid"><b>${esc(p.name)}</b><span class="mono">${esc(p.id)}</span> ${p.verified ? `<span class="pill accent" title="실제 키로 호출해 확인함">검증됨</span>` : ""} ${status}</td>
+        <td><div class="pills">${p.tasks.map(t => `<span class="pill">${TASK[t]}</span>`).join("")}</div></td>
+        <td>${key}</td><td class="num">${left}</td><td class="hide-md">${reset}</td>
+        <td class="num hide-sm">${seen ? Math.round(p.health * 100) + "%" : `<span class="dash">—</span>`}</td>
+        <td class="num hide-sm">${p.latency_ms !== null ? n(p.latency_ms) + "<small class='muted'> ms</small>" : `<span class="dash">—</span>`}</td></tr>`;
+    }).join("")}</tbody></table>`;
+  $$("#ptable tr.click").forEach(tr => tr.onclick = e => { if (!e.target.closest("[data-key]")) openProvider(tr.dataset.p); });
+  $$("#ptable [data-key]").forEach(b => b.onclick = () => openProvider(b.dataset.key, true));
+}
+
+function openProvider(id, focusKey) {
+  const p = state.providers.find(x => x.id === id); if (!p) return;
+  const limits = p.limits.map(l => `<tr><td>${PERIOD[l.period]} · ${SPEND[l.spend]}<span class="mono muted"> ${esc(l.limit_id)}</span></td>
+    <td class="num">${l.cap === null ? "∞" : amount(l.remaining, l.unit) + ` <small class="muted">/ ${amount(l.cap, l.unit)}</small>`}</td>
+    <td class="num">${n(l.reserved)}</td><td>${l.period === "once" ? `<span class="muted">없음</span>` : `<span class="muted">${rel(l.resets_at)}</span>`}</td></tr>`).join("");
+  const links = [["가입", p.signup_url], ["키 발급", p.key_url]].filter(x => x[1]).map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t} ↗</a>`).join(" · ");
+  $("#dlg").innerHTML = `<div class="dlg-head"><div><h2>${esc(p.name)}</h2><div class="muted"><span class="mono">${esc(p.id)}</span> · ${p.verified ? "실제 키로 확인함" : "문서 기준 구현, 실제 호출 확인 전"}</div></div>
+      <button class="btn x" id="dlgx" aria-label="닫기">닫기</button></div>
+    <div class="dlg-body">
+      <dl class="kv">
+        <dt>작업</dt><dd>${p.tasks.map(t => `${TASK[t]} <span class="muted">품질 ${Math.round((p.quality[t] || 0) * 100)}</span>`).join(" · ")}</dd>
+        ${p.social.length ? `<dt>소셜</dt><dd>${p.social.map(esc).join(", ")}</dd>` : ""}
+        <dt>상태</dt><dd>${!p.enabled ? "설정에서 꺼짐" : p.cooldown ? "쉬는 중 · " + esc(p.cooldown) : usable(p) ? "사용 가능" : "키 필요"}</dd>
+        ${links ? `<dt>링크</dt><dd>${links}</dd>` : ""}
+      </dl>
+      <div><h2 style="font-size:15px;margin-bottom:6px">한도</h2>
+        <table><thead><tr><th>버킷</th><th class="num">남음</th><th class="num">예약</th><th>리셋</th></tr></thead><tbody>${limits || `<tr><td colspan="4" class="muted">한도 없음</td></tr>`}</tbody></table></div>
+      ${p.needs_key ? `<div><h2 style="font-size:15px;margin-bottom:6px">API 키</h2>
+        <p class="muted" style="margin:0 0 8px">${p.key ? (p.key === "keychain" ? "OS 키체인에 저장돼 있습니다. 새 키를 넣으면 바꿉니다." : `환경 변수(${esc(p.key.replace("env:", ""))})로 들어와 있습니다.`) : "OS 키체인에 저장하고, 무료 잔량 조회가 되는 공급자는 바로 확인합니다."}</p>
+        <form class="keyform" id="keyf"><input id="keyv" type="password" autocomplete="off" placeholder="키 붙여 넣기" aria-label="${esc(p.name)} API 키"><button class="btn primary">저장</button>
+        ${p.key === "keychain" ? `<button type="button" class="btn danger" id="keydel">지우기</button>` : ""}</form>
+        <p class="muted" id="keymsg" style="margin:8px 0 0"></p></div>` : ""}
+    </div>`;
+  const dlg = $("#dlg"); dlg.showModal(); state.open = id;
+  $("#dlgx").onclick = () => dlg.close();
+  if (focusKey && $("#keyv")) $("#keyv").focus();
+  if ($("#keyf")) $("#keyf").onsubmit = async e => {
+    e.preventDefault(); const v = $("#keyv").value.trim(); if (!v) return;
+    $("#keymsg").textContent = "저장하고 확인하는 중…";
+    try { const r = await api(`/v1/keys/${id}`, {method: "PUT", body: JSON.stringify({key: v})}); $("#keyv").value = "";
+      $("#keymsg").textContent = `${r.key} 저장함 · ${r.check.startsWith("error") ? "확인 실패: " + r.check : r.check.startsWith("stored") ? "무료 잔량 조회가 없는 공급자" : "잔량 " + r.check}`;
+      await load();
+    } catch (err) { $("#keymsg").textContent = "실패: " + err.message; }
+  };
+  if ($("#keydel")) $("#keydel").onclick = async () => {
+    if (!confirm(`${p.name} 키를 키체인에서 지울까요?`)) return;
+    const r = await api(`/v1/keys/${id}`, {method: "DELETE"}); toast(r.still_set_by ? `키체인에서 지웠지만 ${r.still_set_by}에 남아 있습니다` : "지웠습니다"); dlg.close(); load();
+  };
+}
+
+/* ---------- activity ---------- */
+function requestTable(rows, full) {
+  if (!rows.length) return `<div class="empty"><b>아직 요청이 없습니다</b>라우팅 시험 화면에서 하나 보내 보거나 <span class="mono">fsa search "질문"</span>을 실행하세요.</div>`;
+  return `<table><thead><tr><th>시각</th><th>작업</th><th>대상</th><th>처리</th><th class="hide-sm">결과</th><th class="num hide-sm">사용량</th><th class="num">시간</th></tr></thead><tbody>${
+    rows.map(r => {
+      const tries = r.attempts.map(a => a.outcome === "ok" ? `<b>${esc(pname(a.provider))}</b>` : `<span class="${a.outcome === "empty" ? "muted" : "x"}" title="${esc(OUTCOME[a.outcome] || a.outcome)}">${esc(pname(a.provider))}</span>`);
+      const chain = r.cached ? `<span class="muted">캐시 · ${esc(pname(r.provider))}</span>` : tries.length ? tries.join(`<span class="arrow">→</span>`) : `<span class="dash">—</span>`;
+      const used = r.usage.filter(u => Number(u.amount) > 0).map(u => `${amount(u.amount, u.unit)}${u.unit === "usd" ? "" : " " + UNIT[u.unit]}`).join(", ");
+      const res = r.ok ? `<span class="pill ok">성공</span>` : `<span class="pill bad">${esc(CODE[r.code] || r.code)}</span>`;
+      return `<tr class="click" data-r="${esc(r.id)}"><td class="num muted">${clock(r.at)}</td><td>${TASK[r.task]}</td><td class="target" title="${esc(r.target)}">${esc(r.target)}</td>
+        <td><div class="chain">${chain}</div></td><td class="hide-sm">${res}</td><td class="num hide-sm">${used || `<span class="dash">—</span>`}</td><td class="num">${n(r.ms)}<small class="muted"> ms</small></td></tr>`;
+    }).join("")}</tbody></table>`;
+}
+function bindRequestRows(root) {
+  $$("tr.click[data-r]", root).forEach(tr => tr.onclick = () => {
+    const next = tr.nextElementSibling;
+    if (next && next.classList.contains("detail")) { next.remove(); return; }
+    const r = state.requests.find(x => x.id === tr.dataset.r); if (!r) return;
+    const at = r.attempts.map((a, i) => `<div><span class="num muted">${i + 1}.</span><span>${esc(pname(a.provider))}</span><span>${esc(OUTCOME[a.outcome] || a.outcome)}</span><span class="num">${n(a.ms)} ms</span><span class="muted">${esc(a.detail || "")}</span></div>`).join("");
+    const us = r.usage.map(u => `${esc(pname(u.provider))} ${esc(u.limit_id)} ${amount(u.amount, u.unit)} (${SPEND[u.spend]})`).join(" · ");
+    const row = document.createElement("tr"); row.className = "detail";
+    row.innerHTML = `<td colspan="7"><div class="attempts">${at || `<div><span></span><span class="muted">공급자를 부르지 않음${r.cached ? " (캐시)" : ""}</span></div>`}</div>
+      <p class="muted" style="margin:10px 0 0">요청 <span class="mono">${esc(r.id)}</span>${us ? " · 사용량 " + us : ""}${Number(r.cost_usd) > 0 ? " · 실제 결제 $" + n(r.cost_usd, 4) : ""}</p></td>`;
+    tr.after(row);
+  });
+}
+function renderActivity() { $("#atable").innerHTML = requestTable(state.requests, true); bindRequestRows($("#atable")); }
+
+/* ---------- route test ---------- */
+const FIELDS = {
+  search: `<div class="field"><label for="f-query">검색어</label><input id="f-query" required value="open source web scraping api"></div>
+    <div class="row2"><div class="field"><label for="f-limit">결과 수</label><input id="f-limit" type="number" min="1" max="50" value="5"></div>
+    <div class="field"><label for="f-country">국가 (선택)</label><input id="f-country" maxlength="2" placeholder="kr"></div></div>`,
+  extract: `<div class="field"><label for="f-url">주소</label><input id="f-url" type="url" required value="https://www.python.org/about/"></div>
+    <div class="row2"><div class="field"><label for="f-format">형식</label><select id="f-format"><option value="markdown">마크다운</option><option value="text">텍스트</option><option value="html">HTML</option></select></div>
+    <div class="field"><label for="f-js">자바스크립트</label><select id="f-js"><option value="false">렌더 안 함</option><option value="true">렌더함</option></select></div></div>`,
+  social: `<div class="row2"><div class="field"><label for="f-platform">플랫폼</label><select id="f-platform">${["bluesky","youtube","instagram","tiktok","x","threads","reddit","linkedin","facebook","google_maps"].map(p => `<option>${p}</option>`).join("")}</select></div>
+    <div class="field"><label for="f-op">작업</label><select id="f-op">${["profile","posts","post","comments","search","transcript"].map(o => `<option>${o}</option>`).join("")}</select></div></div>
+    <div class="field"><label for="f-target">대상 (핸들, 주소, 검색어)</label><input id="f-target" required value="bsky.app"></div>`,
+};
+function setTask(t) {
+  state.rtask = t; $$("#rtask button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === t)); $("#rfields").innerHTML = FIELDS[t];
+}
+function routeBody() {
+  const t = state.rtask, v = id => ($("#" + id) || {}).value;
+  const request = t === "search" ? {task: t, query: v("f-query"), limit: Number(v("f-limit") || 5), ...(v("f-country") ? {country: v("f-country").toLowerCase()} : {})}
+    : t === "extract" ? {task: t, url: v("f-url"), format: v("f-format"), render_js: v("f-js") === "true"}
+    : {task: t, platform: v("f-platform"), operation: v("f-op"), target: v("f-target"), limit: 10};
+  return {request, policy: {strategy: $("#rstrategy").value, spend: $("#rspend").value, explain: true}};
+}
+function renderRank(cands, chosen) {
+  const ok = cands.filter(c => c.eligible), out = cands.filter(c => !c.eligible);
+  const top = Math.max(...ok.map(c => c.score || 0), 0.0001);
+  $("#rank").innerHTML = `<div class="ledger-head"><h2>순위</h2><span class="muted">${ok.length}곳이 후보, ${out.length}곳 제외. 위에서부터 차례로 시도합니다.</span></div>
+    ${ok.length ? `<div>${ok.map((c, i) => `<div class="rank-row ${i === 0 ? "first" : ""}"><span class="num muted">${i + 1}</span>
+      <span><b style="font-weight:500">${esc(pname(c.provider))}</b>${chosen === c.provider ? ` <span class="pill ok">응답함</span>` : ""}</span>
+      <span class="score-cell"><div class="score" style="width:${Math.max(4, (c.score || 0) / top * 100)}%"></div></span>
+      <span class="num">${(c.score ?? 0).toFixed(2)}</span><span class="num muted cost">${Number(c.cost_usd) > 0 ? "$" + n(c.cost_usd, 4) : "무료분"}</span></div>`).join("")}</div>`
+      : `<div class="empty"><b>고를 수 있는 공급자가 없습니다</b>아래 제외 이유를 보고 키를 넣거나 지출 허용을 넓히세요.</div>`}
+    ${out.length ? `<details class="out" open><summary>제외된 공급자 ${out.length}곳과 이유</summary><div class="outlist">${out.map(c => `<div><span>${esc(pname(c.provider))}</span><span class="muted">${esc(reasonKo(c.reason))}</span></div>`).join("")}</div></details>` : ""}`;
+}
+async function routeDry(e) {
+  e && e.preventDefault();
+  try { renderRank(await api("/v1/route", {method: "POST", body: JSON.stringify(routeBody())})); $("#rresult").hidden = true; }
+  catch (err) { $("#rank").innerHTML = `<div class="empty"><b>순위를 못 받았습니다</b>${esc(err.message)}</div>`; }
+}
+async function routeRun() {
+  const b = $("#rrun"); b.disabled = true; b.textContent = "실행 중…";
+  try {
+    const body = routeBody(); const env = await api("/v1/run", {method: "POST", body: JSON.stringify(body)});
+    if (env.meta && env.meta.plan) renderRank(env.meta.plan, env.meta.provider);
+    const box = $("#rresult"); box.hidden = false;
+    const head = env.ok ? `<span class="pill ok">성공</span> ${esc(pname(env.meta.provider))}${env.meta.cached ? " · 캐시" : ""}` : `<span class="pill bad">${esc(CODE[env.error.code] || env.error.code)}</span> ${esc(env.error.message)}`;
+    box.innerHTML = `<div class="ledger-head" style="padding:14px 18px 6px"><h2>결과</h2><span>${head}</span></div><pre class="result">${esc(JSON.stringify(env.data ?? env.error, null, 2).slice(0, 20000))}</pre>`;
+    load();
+  } catch (err) { toast(err.message); }
+  b.disabled = false; b.textContent = "실제로 실행";
+}
+
+/* ---------- chrome ---------- */
+function go(name) {
+  $$(".page").forEach(p => p.classList.toggle("on", p.id === "page-" + name));
+  $$(".nav button").forEach(b => b.dataset.go === name ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  // exactly one h1: the title of the screen on show
+  $$(".ttl").forEach(el => {
+    const want = el.closest(".page").id === "page-" + name ? "H1" : "H2";
+    if (el.tagName !== want) { const t = document.createElement(want); t.className = "ttl"; t.textContent = el.textContent; el.replaceWith(t); }
+  });
+  if (name === "route" && !state.ranked && state.providers.length) { state.ranked = true; routeDry(); }
+  $("#side").classList.remove("open"); $("#sheet").scrollTop = 0;
+  if (location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
+}
+let toastTimer;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("on"), 4200); }
+document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (g) go(g.dataset.go); if (e.target.closest("[data-refresh]")) load(); });
+$("#menu").onclick = () => $("#side").classList.toggle("open");
+$("#q").oninput = e => { state.pq = e.target.value; $("#pq").value = state.pq; state.ptab = "all"; go("providers"); renderProviders(); };
+$("#pq").oninput = e => { state.pq = e.target.value; renderProviders(); };
+$$("#ptask button").forEach(b => b.onclick = () => { state.ptask = b.dataset.t; $$("#ptask button").forEach(x => x.setAttribute("aria-pressed", x === b)); renderProviders(); });
+$$("#rtask button").forEach(b => b.onclick = () => setTask(b.dataset.t));
+$("#rform").onsubmit = routeDry; $("#rrun").onclick = routeRun;
+$("#sync").onclick = async () => {
+  const b = $("#sync"); b.disabled = true; b.textContent = "맞추는 중…";
+  try { const r = await api("/v1/quota/sync", {method: "POST"}); const k = Object.keys(r);
+    toast(k.length ? k.map(id => `${pname(id)}: ${r[id]}`).join(" · ") : "잔량을 알려 주는 공급자가 아직 없습니다"); await load(); }
+  catch (err) { toast(err.message); }
+  b.disabled = false; b.textContent = "잔량 맞추기";
+};
+document.addEventListener("keydown", e => { if (e.key === "/" && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); $("#q").focus(); } });
+{ const u = new URL(location.href), t = u.searchParams.get("token");
+  if (t) { try { localStorage.setItem("fsa-token", t); } catch {} u.searchParams.delete("token"); history.replaceState(null, "", u.pathname + u.search + u.hash); } }
+setTask("search");
+go((location.hash || "#overview").slice(1).replace(/[^a-z]/g, "") || "overview");
+if (!$(".page.on")) go("overview");
+load();
+setInterval(() => { if (!document.hidden && !$("#dlg").open) load(); }, 15000);
+</script>
+</body>
+</html>
