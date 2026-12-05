@@ -100,6 +100,7 @@ class Scrapely(ActorProvider):
         signup_url="https://scrape.ly/signup",
         key_url="https://scrape.ly/dashboard/settings/api",
         docs_url="https://scrape.ly/docs/api",
+        verified=True,
     )
     base = API
     sync_wait_s = 90

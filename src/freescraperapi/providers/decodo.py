@@ -22,6 +22,7 @@ class Decodo(Provider):
         signup_url="https://dashboard.decodo.com/register?planId=922406",
         key_url="https://dashboard.decodo.com/web-data/playground",
         docs_url="https://help.decodo.com/docs/web-data-api-introduction",
+        verified=True,
     )
 
     def estimate(self, req: Request) -> list[Cost]:

@@ -23,7 +23,7 @@ class Scrapingdog(Provider):
         signup_url="https://api.scrapingdog.com/register",
         key_url="https://api.scrapingdog.com/dashboard",
         docs_url="https://docs.scrapingdog.com",
-        verified=False,
+        verified=True,
     )
 
     def estimate(self, req: Request) -> list[Cost]:

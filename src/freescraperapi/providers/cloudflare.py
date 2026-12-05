@@ -31,7 +31,7 @@ class Cloudflare(Provider):
         signup_url="https://dash.cloudflare.com/sign-up",
         key_url="https://dash.cloudflare.com/profile/api-tokens",
         docs_url="https://developers.cloudflare.com/browser-run/quick-actions/markdown-endpoint/",
-        verified=False,
+        verified=True,
     )
 
     def estimate(self, req: Request) -> list[Cost]:

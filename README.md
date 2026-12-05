@@ -117,43 +117,43 @@ FSA_SERVER_TOKEN=$(openssl rand -hex 16) uv run fsa serve --host 0.0.0.0
 | Brave Search API | `brave` | 검색 | 월 1,000회 | 필요 |  |
 | Bright Data | `brightdata` | 추출, 검색 | 월 5,000회 | 필요 | ✓ |
 | Browserbase | `browserbase` | 추출, 검색 | 월 1,000회 · 분당 300회 | 필요 | ✓ |
-| cloro | `cloro` | 검색 | 월 500 크레딧 | 필요 |  |
-| Cloudflare Browser Rendering | `cloudflare` | 추출 | 일 600초 · 분당 6회 | 필요 |  |
+| cloro | `cloro` | 검색 | 월 500 크레딧 | 필요 | ✓ |
+| Cloudflare Browser Rendering | `cloudflare` | 추출 | 일 600초 · 분당 6회 | 필요 | ✓ |
 | DataForSEO | `dataforseo` | 검색 | 가입 크레딧 $1 | 필요 |  |
-| Decodo Web Data API | `decodo` | 추출, 검색 | 월 10,000회 | 필요 |  |
+| Decodo Web Data API | `decodo` | 추출, 검색 | 월 10,000회 | 필요 | ✓ |
 | EnsembleData | `ensembledata` | 소셜 (tiktok, x) | 일 50 유닛 | 필요 |  |
 | Exa | `exa` | 추출, 검색 | 월 $10 | 필요 | ✓ |
 | Firecrawl | `firecrawl` | 추출, 검색 | 월 1,000 크레딧 · 분당 10회 | 필요 | ✓ |
-| Geonode Scraper API | `geonode` | 추출, 검색 | 월 1,500회 | 필요 |  |
+| Geonode Scraper API | `geonode` | 추출, 검색 | 월 1,500회 | 필요 | ✓ |
 | HasData | `hasdata` | 추출, 검색 | 월 1,000 크레딧 | 필요 |  |
 | Hyperbrowser | `hyperbrowser` | 추출 | 가입 크레딧 5,000 | 필요 | ✓ |
 | Jina Reader | `jina` | 추출 | 한도 없음 · 분당 20회 | 없음 | ✓ |
 | Keenable | `keenable` | 추출, 검색 | 월 100,000회 · 분당 600회 | 필요 | ✓ |
 | Linkup | `linkup` | 추출, 검색 | 월 $20 | 필요 | ✓ |
 | Monocrawl | `monocrawl` | 추출, 검색, 소셜 (instagram, threads, tiktok, x, youtube) | 가입 크레딧 150 | 서비스 중단 |  |
-| Nimble | `nimble` | 추출, 검색 | 월 5,000회 | 필요 |  |
-| Oxylabs Web Scraper API | `oxylabs` | 추출, 검색 | 가입 크레딧 2,000회 · 분당 600회 | 필요 |  |
+| Nimble | `nimble` | 추출, 검색 | 월 5,000회 | 필요 | ✓ |
+| Oxylabs Web Scraper API | `oxylabs` | 추출, 검색 | 자동 무료분 없음(체험은 문의) · 분당 600회 | 필요 |  |
 | Parallel | `parallel` | 추출, 검색 | 월 $5 · 분당 600회 | 필요 | ✓ |
-| Scrape.ly | `scrapely` | 소셜 (instagram, tiktok, x, youtube) | 월 $5 | 필요 |  |
+| Scrape.ly | `scrapely` | 소셜 (instagram, tiktok, x, youtube) | 월 $5 | 필요 | ✓ |
 | ScraperAPI | `scraperapi` | 추출, 검색 | 월 1,000 크레딧 | 필요 | ✓ |
 | Scrapfly | `scrapfly` | 추출 | 월 1,000 크레딧 | 필요 | ✓ |
 | ScrapingAnt | `scrapingant` | 추출 | 월 10,000 크레딧 | 필요 | ✓ |
 | ScrapingBee | `scrapingbee` | 추출, 검색 | 가입 크레딧 1,000 | 필요 |  |
-| Scrapingdog | `scrapingdog` | 추출, 검색 | 가입 크레딧 100 | 필요 |  |
-| SearchApi.io | `searchapi` | 검색 | 가입 크레딧 100회 | 필요 |  |
+| Scrapingdog | `scrapingdog` | 추출, 검색 | 가입 크레딧 100 | 필요 | ✓ |
+| SearchApi.io | `searchapi` | 검색 | 가입 크레딧 100회 | 필요 | ✓ |
 | SerpApi | `serpapi` | 검색 | 월 250회 · 시간당 50회 | 필요 |  |
 | Serper | `serper` | 검색 | 가입 크레딧 2,500 | 필요 |  |
 | SocialData.tools | `socialdata` | 소셜 (x) | 한도 없음 · 분당 120회 | 필요 |  |
-| SociaVault | `sociavault` | 소셜 (instagram, tiktok, youtube) | 가입 크레딧 50 | 필요 |  |
+| SociaVault | `sociavault` | 소셜 (instagram, tiktok, youtube) | 가입 크레딧 50 | 필요 | ✓ |
 | Steel | `steel` | 추출 | 가입 크레딧 $30 · 분당 20회 | 필요 | ✓ |
 | Supadata | `supadata` | 소셜 (facebook, instagram, tiktok, x, youtube) | 월 100 크레딧 · 분당 60회 | 필요 | ✓ |
 | Tavily | `tavily` | 추출, 검색 | 월 1,000 크레딧 · 분당 100회 | 필요 | ✓ |
 | TikHub | `tikhub` | 소셜 (instagram, tiktok, x) | 가입 크레딧 $0.05 · 분당 600회 | 필요 | ✓ |
 | ToolzerHub | `toolzerhub` | 소셜 (instagram) | 월 100 크레딧 · 분당 180회 | 필요 |  |
-| WebScraping.AI | `webscraping_ai` | 추출, 검색 | 가입 크레딧 2,000 | 필요 |  |
+| WebScraping.AI | `webscraping_ai` | 추출, 검색 | 월 2,000 | 필요 | ✓ |
 | YouTube Data API v3 | `youtube` | 소셜 (youtube) | 일 10,000 유닛 | 필요 |  |
 | ZenRows | `zenrows` | 추출 | 월 5,000 크레딧 | 필요 | ✓ |
-| Zyte API | `zyte` | 추출, 검색 | 가입 크레딧 $5 · 분당 3,000회 | 필요 |  |
+| Zyte API | `zyte` | 추출, 검색 | 가입 크레딧 $5 · 분당 3,000회 | 필요 | ✓ |
 </details>
 
 키 말고 설정이 더 필요한 곳:

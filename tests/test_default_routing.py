@@ -40,7 +40,7 @@ async def test_retired_provider_is_not_asked_for_quota(tmp_path: Path, monkeypat
 @pytest.mark.parametrize(("spend", "eligible"), [
     ("free_only", False), ("allow_signup_credit", False), ("allow_paid", True),
 ])
-@pytest.mark.parametrize("pid", ["brightdata", "api_direct", "hyperbrowser"])
+@pytest.mark.parametrize("pid", ["brightdata", "api_direct", "hyperbrowser", "oxylabs"])
 def test_unknown_overage_needs_allow_paid(tmp_path: Path, monkeypatch, pid: str, spend: str, eligible: bool) -> None:
     monkeypatch.setenv(f"FSA_{pid.upper()}_API_KEY", "k")
     spec = registry.load()[pid].spec
@@ -49,6 +49,7 @@ def test_unknown_overage_needs_allow_paid(tmp_path: Path, monkeypatch, pid: str,
         "brightdata": REQ,
         "api_direct": SocialRequest(platform="instagram", operation="profile", target="nasa"),
         "hyperbrowser": ExtractRequest(url="https://a.com"),
+        "oxylabs": REQ,
     }[pid]
     eng = Engine(Config(home=tmp_path), providers={pid: registry.load()[pid]})
     choice = eng.route(request, RoutePolicy(spend=spend))[0]

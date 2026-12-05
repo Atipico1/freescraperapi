@@ -26,6 +26,8 @@ class Oxylabs(Provider):
             Limit("results", "request", Decimal(2000), "once", spend="signup_credit", unit_usd=Decimal("0.0005")),
             Limit("rpm", "request", Decimal(600), "minute"),
         ),
+        # a new account gets no allowance by itself: a trial is on request, otherwise a paid plan
+        overage="unknown",
         key_env=("OXYLABS_API_KEY",),
         quality={"extract": 0.85, "search": 0.85},
         signup_url="https://dashboard.oxylabs.io/en/registration",

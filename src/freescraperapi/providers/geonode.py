@@ -22,6 +22,7 @@ class Geonode(Provider):
         signup_url="https://geonode.com/free-trial",
         key_url="https://geonode.com/scraper-api",
         docs_url="https://docs.geonode.com/docs/scraper-api/v1/authentication",
+        verified=True,
     )
 
     def estimate(self, req: Request) -> list[Cost]:

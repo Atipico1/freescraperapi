@@ -20,12 +20,13 @@ class WebScrapingAI(Provider):
         id="webscraping_ai",
         name="WebScraping.AI",
         tasks=frozenset({"extract", "search"}),
-        limits=(Limit("credits", "credit", Decimal(2000), "once", spend="signup_credit", unit_usd=Decimal("0.0002")),),
+        limits=(Limit("credits", "credit", Decimal(2000), "month", unit_usd=Decimal("0.0002")),),
         key_env=("WEBSCRAPING_AI_API_KEY",),
         quality={"extract": 0.7, "search": 0.7},
         signup_url="https://webscraping.ai/",
         key_url="https://webscraping.ai/dashboard",
         docs_url="https://webscraping.ai/docs",
+        verified=True,
     )
 
     def estimate(self, req: Request) -> list[Cost]:

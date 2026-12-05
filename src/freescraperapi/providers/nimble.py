@@ -30,6 +30,7 @@ class Nimble(Provider):
         signup_url="https://online.nimbleway.com/signup",
         key_url="https://online.nimbleway.com",
         docs_url="https://docs.nimbleway.com",
+        verified=True,
     )
 
     def estimate(self, req: Request) -> list[Cost]:

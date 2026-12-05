@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import base64
 from decimal import Decimal
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urljoin
 
 from freescraperapi.providers.base import (
     CallContext, Cost, Limit, Provider, ProviderError, ProviderReply, ProviderSpec, Request,
@@ -35,6 +35,7 @@ class Zyte(Provider):
         signup_url="https://app.zyte.com/account/signup/zyteapi",
         key_url="https://app.zyte.com/o/zyte-api/api-access",
         docs_url="https://docs.zyte.com/zyte-api/usage/reference.html",
+        verified=True,
     )
 
     def estimate(self, req: Request) -> list[Cost]:
@@ -73,7 +74,10 @@ class Zyte(Provider):
         })
         serp = body.get("serp") or body
         hits = [
-            SearchHit(title=h.get("name") or h["url"], url=h["url"], snippet=h.get("description"))
+            SearchHit(
+                title=h.get("name") or h["url"], url=urljoin("https://www.google.com/", h["url"]),
+                snippet=h.get("description"),
+            )
             for h in serp.get("organicResults") or [] if h.get("url")
         ][: req.limit]
         return ProviderReply(SearchData(hits=hits))

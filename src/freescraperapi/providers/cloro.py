@@ -34,6 +34,7 @@ class Cloro(Provider):
         signup_url="https://dashboard.cloro.dev",
         key_url="https://dashboard.cloro.dev",
         docs_url="https://cloro.dev/docs",
+        verified=True,
     )
 
     def supports(self, req: Request) -> Support:

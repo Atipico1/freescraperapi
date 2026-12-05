@@ -24,6 +24,7 @@ class Searchapi(Provider):
         signup_url="https://www.searchapi.io/signup",
         key_url="https://www.searchapi.io/api-keys",
         docs_url="https://www.searchapi.io/docs/google",
+        verified=True,
     )
 
     def estimate(self, req: Request) -> list[Cost]:

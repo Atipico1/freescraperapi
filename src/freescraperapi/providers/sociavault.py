@@ -243,6 +243,7 @@ class SociaVault(Provider):
         signup_url="https://sociavault.com/signup",
         key_url="https://sociavault.com/dashboard",
         docs_url="https://docs.sociavault.com",
+        verified=True,
     )
 
     def estimate(self, req: Request) -> list[Cost]:

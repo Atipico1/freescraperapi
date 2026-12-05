@@ -46,6 +46,12 @@ async def test_search_uses_serp_extraction() -> None:
     assert sent["serp"] is True and sent["url"].startswith("https://www.google.com/search?q=q+r")
 
 
+async def test_search_makes_relative_google_links_absolute() -> None:
+    h = respond(200, {"url": "u", "serp": {"organicResults": [{"url": "/goto?url=abc", "name": "X"}]}})
+    reply = await Zyte().call(SearchRequest(query="q"), ctx_for(h))
+    assert reply.data.hits[0].url == "https://www.google.com/goto?url=abc"
+
+
 async def test_estimate_includes_usd_and_rpm() -> None:
     cost = Zyte().estimate(ExtractRequest(url="https://a.com"))
     assert {c.limit_id for c in cost} == {"usd", "rpm"}
