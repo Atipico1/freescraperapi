@@ -257,6 +257,8 @@ uv sync && uv run pytest        # no keys or network needed
 
 One provider is one file in `src/freescraperapi/providers/`: fill in `spec`, implement `estimate`, `call` and optionally `fetch_quota`, and the registry finds it. If you verify an adapter with a real key, add a test shaped like the response, with keys and personal data removed. Never paste a key into an issue or a commit. Features for farming several accounts are not accepted.
 
+The landing page is built with `uv run python site/build.py`, the demo GIF with `python3 docs/assets/src/demo.py`.
+
 Design notes (Korean): [DESIGN.md](https://github.com/Atipico1/freescraperapi/blob/main/docs/DESIGN.md).
 
 ## License

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreeScraperAPI: one router for the free tiers of scraping, search and social APIs</title>
+<meta name="description" content="An open source local router that pools the free tiers of __TOTAL__ web extract, search and social data APIs behind one CLI, HTTP API, MCP server and Python SDK.">
+<meta property="og:title" content="FreeScraperAPI">
+<meta property="og:description" content="__TOTAL__ scraping, search and social data APIs. One request format.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f25c1f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=sentient@300,400,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--surface:#f2f2f2;--ink:#000;--muted:#4d4d4d;--accent:#f25c1f;--sage:#d1ddd3;--acid:#f0ff1c;--night:#000;--night-ink:#f4f4f4;
+--small:clamp(.875rem,.85rem + .1vw,.9375rem);--body:clamp(1.125rem,1.05rem + .3vw,1.3125rem);--lead:clamp(1.3rem,1.1rem + .8vw,1.75rem);--head:clamp(2.4rem,1.2rem + 4.6vw,6rem);--m:clamp(16px,3vw,40px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 var(--body)/1.55 Sentient,Georgia,serif;overflow-x:hidden}
+h1,h2,h3{font-weight:300;letter-spacing:-.015em;line-height:1;text-wrap:balance}
+h2{font-size:var(--head)}
+h3{font-size:var(--lead);font-weight:400;line-height:1.2}
+a{color:inherit;text-underline-offset:.2em}
+pre,code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+img,video{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;background:var(--ink);color:#fff;border:0;border-radius:0;font:500 var(--body) Sentient,Georgia,serif;text-decoration:none;cursor:pointer;transition:transform .18s ease,background-color .18s ease}
+.btn:hover{transform:translateY(-2px);background:#262626}
+.btn:active{transform:translateY(1px)}
+section{padding:clamp(88px,11vw,176px) var(--m)}
+
+.hero{background:var(--accent);min-height:100svh;display:flex;flex-direction:column;padding:24px var(--m) 40px;gap:24px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:var(--small)}
+.top nav{display:flex;gap:24px}
+.top a{display:inline-flex;align-items:center;min-height:44px;transition:transform .15s}
+.top a:hover{transform:translateY(-2px)}
+h1{font-size:clamp(3.4rem,16.8vw,18rem);font-weight:500;letter-spacing:-.045em;line-height:.86;margin-top:6svh}
+h1 .line{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+h1 .line span{display:block;animation:rise .9s cubic-bezier(.16,1,.3,1) both}
+h1 .line:first-child span{color:#fff}
+h1 .line:nth-child(2) span{animation-delay:.11s}
+@keyframes rise{from{transform:translateY(105%)}}
+@keyframes fade{from{opacity:0;transform:translateY(20px)}}
+.herofoot{margin-top:auto;display:grid;grid-template-columns:7fr 5fr;gap:32px;align-items:end;animation:fade .7s .45s both}
+.herofoot p{font-size:var(--lead);line-height:1.3;max-width:24ch;justify-self:end;text-align:right;grid-column:2;grid-row:1}
+.install{grid-column:1;grid-row:1;min-width:0}
+.cmd{display:flex;background:var(--ink);color:var(--night-ink);align-items:stretch;min-width:0}
+.cmd pre{flex:1;min-width:0;overflow-x:auto;padding:18px 20px;font-size:var(--small);line-height:1.6;white-space:pre}
+.cmd button{border:0;background:var(--acid);color:#000;font:500 var(--small) Sentient,Georgia,serif;padding:0 22px;min-width:96px;min-height:48px;cursor:pointer;transition:background-color .15s,transform .15s}
+.cmd button:hover{background:#fff}
+.cmd button:active{transform:scale(.96)}
+.install small{display:block;font-size:var(--small);margin-top:10px}
+
+.bar{display:flex;gap:6px;margin-top:64px;min-height:34vh}
+.bar div{padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-width:0}
+.bar p{max-width:22ch;font-size:var(--body)}
+.bar div:nth-child(1){flex:2;background:var(--sage)}
+.bar div:nth-child(2){flex:3;background:var(--acid)}
+.bar div:nth-child(3){flex:3;background:var(--accent)}
+.bar div:nth-child(4){flex:2;background:var(--night);color:var(--night-ink)}
+
+.try{background:var(--sage)}
+.try h2{margin-bottom:56px}
+.ask{width:100%;border:0;background:transparent;color:var(--ink);font:300 clamp(2.4rem,7.6vw,8rem)/1.15 Sentient,Georgia,serif;letter-spacing:-.03em;caret-color:var(--accent);padding:0}
+.trygrid{display:grid;grid-template-columns:7fr 5fr;gap:48px;margin-top:40px;align-items:start}
+.answer{background:#fff;padding:8px 22px;min-height:300px}
+.answer .row{display:flex;justify-content:space-between;gap:16px;padding:14px 0;animation:fade .4s both}
+.answer .row span:last-child{text-align:right}
+.answer .note{padding:14px 0}
+.examples{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.examples button{border:0;background:#fff;font:400 var(--body) Sentient,Georgia,serif;min-height:48px;padding:0 18px;cursor:pointer;transition:transform .15s,background-color .15s}
+.examples button:hover{background:var(--acid);transform:translateX(6px)}
+
+.see{background:var(--night);color:var(--night-ink)}
+.see video{width:100%;margin-top:56px;background:#071a1f}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:48px 24px;margin-top:96px}
+.ways h3{margin-bottom:14px}
+.ways pre{background:#171717;padding:20px;overflow-x:auto;font-size:var(--small);line-height:1.7;min-height:150px}
+.ways p{margin-top:12px}
+
+.dash{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:end}
+.dash p{max-width:30ch;margin-top:24px}
+.shots{display:grid;gap:16px}
+.shots img{width:100%;background:var(--surface);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.shots img:hover{transform:scale(1.015)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+.list{background:var(--acid)}
+.list>p{max-width:36ch;margin:24px 0 0 auto;text-align:right}
+table{width:100%;border-collapse:collapse;margin-top:64px;font-size:clamp(1rem,.85rem + .6vw,1.35rem);line-height:1.35}
+th{text-align:left;font-weight:500;padding:0 12px 20px 0}
+td{padding:7px 12px 7px 0;vertical-align:top}
+td:last-child,th:last-child{text-align:right;padding-right:0}
+tbody tr{transition:background-color .15s}
+tbody tr:hover{background:#fff}
+
+.faq .qs{margin:64px 0 0 33%}
+details{margin-bottom:8px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px;font-size:var(--lead);line-height:1.3;padding:18px 20px;min-height:48px;transition:background-color .15s}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+summary:hover,details[open]{background:var(--surface)}
+details p{padding:0 20px 22px;max-width:48ch;animation:fade .35s both}
+
+footer{background:var(--night);color:var(--night-ink);padding:clamp(88px,10vw,160px) var(--m) 0;overflow:hidden}
+.close{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:start}
+.close .btn{background:var(--accent);color:#000;margin-top:40px}
+.close .btn:hover{background:var(--acid)}
+.links{display:flex;flex-direction:column;align-items:flex-end}
+.links a{min-height:44px;display:inline-flex;align-items:center;transition:transform .15s}
+.links a:hover{transform:translateX(-6px)}
+.credit{display:flex;justify-content:space-between;gap:24px;font-size:var(--small);margin-top:96px}
+.big{font-size:clamp(5rem,24vw,30rem);font-weight:500;letter-spacing:-.05em;line-height:.8;white-space:nowrap;transform:translateY(24%);color:var(--accent)}
+
+.js .in{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.js .in.on{opacity:1;transform:none}
+
+@media (max-width:800px){
+ h1{font-size:17.4vw;margin-top:10svh}
+ .cmd pre{white-space:pre-wrap;overflow-wrap:anywhere}
+ .herofoot,.trygrid,.ways,.dash,.close{grid-template-columns:minmax(0,1fr)}
+ .herofoot p{grid-column:1;grid-row:1;justify-self:start;text-align:left}
+ .install{grid-row:2}
+ .cmd{flex-direction:column}
+ .top nav a:not(:last-child){display:none}
+ .bar{flex-direction:column}
+ .pair{grid-template-columns:1fr}
+ .list>p{margin-left:0;text-align:left}
+ table,tbody{display:block}
+ thead{display:none}
+ tbody tr{display:grid;grid-template-columns:1fr auto;padding:9px 0}
+ td{padding:0}
+ td:nth-child(1){font-weight:500}
+ td:nth-child(2){grid-column:1;grid-row:2;font-size:1rem}
+ td:nth-child(3){grid-column:1/-1;grid-row:3;font-size:1rem}
+ td:nth-child(4){grid-column:2;grid-row:1}
+ .faq .qs{margin-left:0}
+ .links{align-items:flex-start}
+ .credit{flex-direction:column;margin-top:64px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .in{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="top">
+    <a href="#top">Open source, MIT</a>
+    <nav><a href="#try">Try a request</a><a href="#providers">Providers</a><a href="__GH__">GitHub</a></nav>
+  </div>
+  <h1 aria-label="FreeScraperAPI"><span class="line"><span>Free</span></span><span class="line"><span>ScraperAPI</span></span></h1>
+  <div class="herofoot">
+    <p>One router for the free tiers of __TOTAL__ web extract, search and social data APIs.</p>
+    <div class="install">
+      <div class="cmd" data-ui><pre><code>uv tool install __PKG__
+fsa init</code></pre><button data-copy="uv tool install __PKG__ && fsa init">Copy</button></div>
+      <small>Needs uv. Jina Reader and Bluesky work before you add any key.</small>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section aria-labelledby="how">
+  <h2 id="how" class="in">One request, four moves</h2>
+  <div class="bar" data-ui>
+    <div class="in"><h3>Rank</h3><p>First it drops providers that cannot do the job, then orders the rest.</p></div>
+    <div class="in"><h3>Reserve</h3><p>Next it books quota in a local ledger, so a free tier is never overrun.</p></div>
+    <div class="in"><h3>Fail over</h3><p>Then a rate limit or error sends the request to the next provider.</p></div>
+    <div class="in"><h3>Settle</h3><p>Last it records what was really used.</p></div>
+  </div>
+</section>
+
+<section class="try" id="try" aria-labelledby="tryh">
+  <h2 id="tryh" class="in">Who would answer?</h2>
+  <label for="ask" class="in">Type a job: search, extract, or a social platform.</label>
+  <div data-ui class="in"><input id="ask" class="ask" value="search the web" autocomplete="off" spellcheck="false"></div>
+  <div class="trygrid">
+    <div class="answer in" id="answer" data-ui aria-live="polite"><p class="note">Turn on JavaScript to try this, or see the provider table below.</p></div>
+    <div class="examples in">
+      <button data-q="extract a page">extract a page</button>
+      <button data-q="youtube transcript">youtube transcript</button>
+      <button data-q="instagram profile">instagram profile</button>
+      <button data-q="search the web">search the web</button>
+    </div>
+  </div>
+</section>
+
+<section class="see" aria-labelledby="seeh">
+  <h2 id="seeh" class="in">Watch it run</h2>
+  <video class="in" autoplay muted loop playsinline controls poster="demo.jpg" width="960" height="540" aria-label="Terminal demo: keyless extract, routed search, dry-run ranking, MCP one-liner"><source src="demo.mp4" type="video/mp4"></video>
+  <div class="ways">
+    <div class="in"><h3>Command line</h3><pre><code>fsa search "llm routers" --limit 5
+fsa extract https://peps.python.org/pep-0020/
+fsa quota --sync</code></pre></div>
+    <div class="in"><h3>Your agent, over MCP</h3><pre><code>claude mcp add --scope user \
+  freescraperapi -- fsa mcp</code></pre><p>Four tools: extract, search, social data and remaining quota.</p></div>
+    <div class="in"><h3>HTTP API</h3><pre><code>fsa serve
+curl -X POST localhost:8787/v1/search \
+  -H 'content-type: application/json' \
+  -d '{"query": "llm routers"}'</code></pre></div>
+    <div class="in"><h3>Python</h3><pre><code>from freescraperapi import Client
+
+with Client() as fsa:
+    hits = fsa.search("llm routers", limit=5)</code></pre></div>
+  </div>
+</section>
+
+<section aria-labelledby="dashh">
+  <div class="dash">
+    <div class="in"><h2 id="dashh">Quota at a glance</h2><p><code>fsa serve --open</code> shows what is left, when it resets and who answered each request. The dashboard is in Korean for now.</p></div>
+    <div class="shots">
+      <img class="in" src="dashboard-overview.jpg" width="1600" height="1000" loading="lazy" alt="Dashboard: remaining free quota per provider with reset dates">
+      <div class="pair">
+        <img class="in" src="dashboard-route.jpg" width="1600" height="1000" loading="lazy" alt="Dashboard: ranking of providers for a trial request">
+        <img class="in" src="dashboard-activity.jpg" width="1600" height="1000" loading="lazy" alt="Dashboard: log of recent requests">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="list" id="providers" aria-labelledby="provh">
+  <h2 id="provh" class="in">__TOTAL__ providers</h2>
+  <p class="in">__VERIFIED__ were called with a real key on 5 December 2026. The rest are tested against their docs and recorded responses.</p>
+  <table>
+    <thead><tr><th>Provider</th><th>Does</th><th>Free tier</th><th>Verified</th></tr></thead>
+    <tbody>
+__ROWS__
+    </tbody>
+  </table>
+</section>
+
+<section class="faq" aria-labelledby="faqh">
+  <h2 id="faqh" class="in">Fair questions</h2>
+  <div class="qs">
+    <details class="in"><summary>Is it really free?</summary><p>The router is MIT licensed. You can call for free whatever each provider's free tier gives your own account.</p></details>
+    <details class="in"><summary>Can it charge me?</summary><p>Not by default. Only free tiers are used until you allow paid use and set a monthly cap.</p></details>
+    <details class="in"><summary>Where are my keys?</summary><p>On your machine: environment variables, the OS keychain, or an owner-only file where there is no keychain.</p></details>
+    <details class="in"><summary>Do I need a key at all?</summary><p>Not for extracting pages with Jina Reader or reading Bluesky. Web search needs at least one free key.</p></details>
+    <details class="in"><summary>Can I stack several accounts?</summary><p>No. One key per provider, on purpose. Follow each provider's terms.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="close">
+    <div><h2>Bring your own keys</h2><a class="btn" href="__GH__#quick-start">Read the quick start</a></div>
+    <div class="links"><a href="__GH__">Source on GitHub</a><a href="__GH__/blob/main/README.ko.md">한국어 안내</a><a href="__GH__/issues">Report a problem</a></div>
+  </div>
+  <div class="credit"><span>FreeScraperAPI by Seongil Park, MIT license.</span><span>Not affiliated with the providers listed.</span></div>
+  <p class="big" aria-hidden="true">ScraperAPI</p>
+</footer>
+
+<script>
+document.documentElement.classList.add("js");
+const P = __DATA__;
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target) } }), {rootMargin: "0px 0px -6% 0px"});
+document.querySelectorAll(".in").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 75 + "ms"; io.observe(el) });
+document.querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied" } catch { b.textContent = "Select it" } setTimeout(() => b.textContent = "Copy", 1600) });
+const ask = document.getElementById("ask"), out = document.getElementById("answer");
+const row = (a, b) => { const d = document.createElement("div"); d.className = "row"; for (const t of [a, b]) { const s = document.createElement("span"); s.textContent = t; d.append(s) } return d };
+const note = t => { const p = document.createElement("p"); p.className = "note"; p.textContent = t; return p };
+function answer() {
+  const q = ask.value.toLowerCase();
+  const platform = ["youtube","instagram","tiktok","threads","facebook","bluesky"].find(x => q.includes(x)) || (/\b(x|twitter)\b/.test(q) ? "x" : null);
+  const task = platform ? "social" : /search|find|google/.test(q) ? "search" : /extract|page|scrape|read|http/.test(q) ? "extract" : null;
+  if (!task) return out.replaceChildren(note("Try a word like search, extract or youtube."));
+  const hit = P.filter(p => p.usable && p.tasks.includes(task) && (!platform || p.platforms.includes(platform)));
+  out.replaceChildren(note(`${hit.length} providers can take this in free-only mode once their key is added. A few of them:`), ...hit.slice(0, 5).map(p => row(p.name, p.free)));
+}
+ask.addEventListener("input", answer);
+document.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { ask.value = b.dataset.q; answer() });
+answer();
+</script>
+</body>
+</html>

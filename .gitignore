@@ -9,3 +9,5 @@ __pycache__/
 *.db
 *.db-*
 .taste-skill/
+site/public/
+.vercel/
