@@ -23,7 +23,7 @@ class ScrapingAnt(Provider):
         signup_url="https://app.scrapingant.com/signup",
         key_url="https://app.scrapingant.com/dashboard",
         docs_url="https://docs.scrapingant.com",
-        verified=False,
+        verified=True,
     )
 
     def estimate(self, req: Request) -> list[Cost]:

@@ -54,7 +54,7 @@ class Browserbase(Provider):
         signup_url="https://www.browserbase.com/sign-up",
         key_url="https://www.browserbase.com/settings",
         docs_url="https://docs.browserbase.com/platform/fetch/overview",
-        verified=False,
+        verified=True,
     )
 
     def supports(self, req: Request):

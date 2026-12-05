@@ -116,7 +116,7 @@ FSA_SERVER_TOKEN=$(openssl rand -hex 16) uv run fsa serve --host 0.0.0.0
 | Bluesky public AppView | `bluesky` | 소셜 (bluesky) | 한도 없음 · 분당 300회 | 없음 | ✓ |
 | Brave Search API | `brave` | 검색 | 월 1,000회 | 필요 |  |
 | Bright Data | `brightdata` | 추출, 검색 | 월 5,000회 | 필요 | ✓ |
-| Browserbase | `browserbase` | 추출, 검색 | 월 1,000회 · 분당 300회 | 필요 |  |
+| Browserbase | `browserbase` | 추출, 검색 | 월 1,000회 · 분당 300회 | 필요 | ✓ |
 | cloro | `cloro` | 검색 | 월 500 크레딧 | 필요 |  |
 | Cloudflare Browser Rendering | `cloudflare` | 추출 | 일 600초 · 분당 6회 | 필요 |  |
 | DataForSEO | `dataforseo` | 검색 | 가입 크레딧 $1 | 필요 |  |
@@ -126,18 +126,18 @@ FSA_SERVER_TOKEN=$(openssl rand -hex 16) uv run fsa serve --host 0.0.0.0
 | Firecrawl | `firecrawl` | 추출, 검색 | 월 1,000 크레딧 · 분당 10회 | 필요 | ✓ |
 | Geonode Scraper API | `geonode` | 추출, 검색 | 월 1,500회 | 필요 |  |
 | HasData | `hasdata` | 추출, 검색 | 월 1,000 크레딧 | 필요 |  |
-| Hyperbrowser | `hyperbrowser` | 추출 | 가입 크레딧 5,000 | 필요 |  |
+| Hyperbrowser | `hyperbrowser` | 추출 | 가입 크레딧 5,000 | 필요 | ✓ |
 | Jina Reader | `jina` | 추출 | 한도 없음 · 분당 20회 | 없음 | ✓ |
-| Keenable | `keenable` | 추출, 검색 | 월 100,000회 · 분당 600회 | 필요 |  |
-| Linkup | `linkup` | 추출, 검색 | 월 $20 | 필요 |  |
+| Keenable | `keenable` | 추출, 검색 | 월 100,000회 · 분당 600회 | 필요 | ✓ |
+| Linkup | `linkup` | 추출, 검색 | 월 $20 | 필요 | ✓ |
 | Monocrawl | `monocrawl` | 추출, 검색, 소셜 (instagram, threads, tiktok, x, youtube) | 가입 크레딧 150 | 서비스 중단 |  |
 | Nimble | `nimble` | 추출, 검색 | 월 5,000회 | 필요 |  |
 | Oxylabs Web Scraper API | `oxylabs` | 추출, 검색 | 가입 크레딧 2,000회 · 분당 600회 | 필요 |  |
-| Parallel | `parallel` | 추출, 검색 | 월 $5 · 분당 600회 | 필요 |  |
+| Parallel | `parallel` | 추출, 검색 | 월 $5 · 분당 600회 | 필요 | ✓ |
 | Scrape.ly | `scrapely` | 소셜 (instagram, tiktok, x, youtube) | 월 $5 | 필요 |  |
-| ScraperAPI | `scraperapi` | 추출, 검색 | 월 1,000 크레딧 | 필요 |  |
-| Scrapfly | `scrapfly` | 추출 | 월 1,000 크레딧 | 필요 |  |
-| ScrapingAnt | `scrapingant` | 추출 | 월 10,000 크레딧 | 필요 |  |
+| ScraperAPI | `scraperapi` | 추출, 검색 | 월 1,000 크레딧 | 필요 | ✓ |
+| Scrapfly | `scrapfly` | 추출 | 월 1,000 크레딧 | 필요 | ✓ |
+| ScrapingAnt | `scrapingant` | 추출 | 월 10,000 크레딧 | 필요 | ✓ |
 | ScrapingBee | `scrapingbee` | 추출, 검색 | 가입 크레딧 1,000 | 필요 |  |
 | Scrapingdog | `scrapingdog` | 추출, 검색 | 가입 크레딧 100 | 필요 |  |
 | SearchApi.io | `searchapi` | 검색 | 가입 크레딧 100회 | 필요 |  |
@@ -145,14 +145,14 @@ FSA_SERVER_TOKEN=$(openssl rand -hex 16) uv run fsa serve --host 0.0.0.0
 | Serper | `serper` | 검색 | 가입 크레딧 2,500 | 필요 |  |
 | SocialData.tools | `socialdata` | 소셜 (x) | 한도 없음 · 분당 120회 | 필요 |  |
 | SociaVault | `sociavault` | 소셜 (instagram, tiktok, youtube) | 가입 크레딧 50 | 필요 |  |
-| Steel | `steel` | 추출 | 가입 크레딧 $30 · 분당 20회 | 필요 |  |
-| Supadata | `supadata` | 소셜 (facebook, instagram, tiktok, x, youtube) | 월 100 크레딧 · 분당 60회 | 필요 |  |
-| Tavily | `tavily` | 추출, 검색 | 월 1,000 크레딧 · 분당 100회 | 필요 |  |
+| Steel | `steel` | 추출 | 가입 크레딧 $30 · 분당 20회 | 필요 | ✓ |
+| Supadata | `supadata` | 소셜 (facebook, instagram, tiktok, x, youtube) | 월 100 크레딧 · 분당 60회 | 필요 | ✓ |
+| Tavily | `tavily` | 추출, 검색 | 월 1,000 크레딧 · 분당 100회 | 필요 | ✓ |
 | TikHub | `tikhub` | 소셜 (instagram, tiktok, x) | 가입 크레딧 $0.05 · 분당 600회 | 필요 | ✓ |
 | ToolzerHub | `toolzerhub` | 소셜 (instagram) | 월 100 크레딧 · 분당 180회 | 필요 |  |
 | WebScraping.AI | `webscraping_ai` | 추출, 검색 | 가입 크레딧 2,000 | 필요 |  |
 | YouTube Data API v3 | `youtube` | 소셜 (youtube) | 일 10,000 유닛 | 필요 |  |
-| ZenRows | `zenrows` | 추출 | 월 5,000 크레딧 | 필요 |  |
+| ZenRows | `zenrows` | 추출 | 월 5,000 크레딧 | 필요 | ✓ |
 | Zyte API | `zyte` | 추출, 검색 | 가입 크레딧 $5 · 분당 3,000회 | 필요 |  |
 </details>
 
@@ -247,7 +247,7 @@ boost = 0.2                  # 순위 가산점. enabled = false로 끌 수 있�
 
 ## 한계
 
-- 실제 호출로 확인한 곳은 Firecrawl, Jina Reader, Bluesky(프로필), Exa(검색), Bright Data(추출), TikHub(인스타 프로필) 여섯 곳입니다(2026-12-05).
+- 실제 키로 호출해 확인한 공급자는 [공급자 표](#지원-공급자)의 ✓ 표시를 보세요. 공급자마다 확인한 작업은 일부입니다.
 - Monocrawl은 2026-12-05 기준 사이트와 API가 모두 `DEPLOYMENT_NOT_FOUND`(404)를 돌려줘 라우팅에서 뺐습니다.
 - Bright Data, API Direct, Hyperbrowser는 무료분을 넘으면 과금되는지 확인되지 않아 기본(`free_only`) 라우팅에서 뺐습니다. 쓰려면 `--spend allow_paid`를 줍니다.
 - 무료 한도와 단가는 2026-12 공식 문서 기준입니다. 공급자가 바꾸면 `src/freescraperapi/providers/<id>.py`의 `spec`을 고쳐야 합니다. 잔량 조회 API가 있는 곳은 `fsa quota --sync`가 실제 값으로 맞춥니다.

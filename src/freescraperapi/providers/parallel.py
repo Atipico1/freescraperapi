@@ -39,6 +39,7 @@ class Parallel(Provider):
         signup_url="https://platform.parallel.ai",
         key_url="https://platform.parallel.ai",
         docs_url="https://docs.parallel.ai",
+        verified=True,
     )
 
     def supports(self, req: Request) -> Support:

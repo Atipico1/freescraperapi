@@ -38,6 +38,7 @@ class Keenable(Provider):
         signup_url="https://app.keenable.ai",
         key_url="https://docs.keenable.ai/api-keys",
         docs_url="https://docs.keenable.ai",
+        verified=True,
     )
 
     def supports(self, req: Request) -> Support:

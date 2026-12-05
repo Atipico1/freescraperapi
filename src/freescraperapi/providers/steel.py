@@ -27,7 +27,7 @@ class Steel(Provider):
         signup_url="https://app.steel.dev",
         key_url="https://app.steel.dev/settings/api-keys",
         docs_url="https://docs.steel.dev/api-reference",
-        verified=False,
+        verified=True,
     )
 
     def estimate(self, req: Request) -> list[Cost]:

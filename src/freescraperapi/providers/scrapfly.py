@@ -23,7 +23,7 @@ class Scrapfly(Provider):
         signup_url="https://scrapfly.io/register",
         key_url="https://scrapfly.io/dashboard",
         docs_url="https://scrapfly.io/docs",
-        verified=False,
+        verified=True,
     )
 
     def estimate(self, req: Request) -> list[Cost]:

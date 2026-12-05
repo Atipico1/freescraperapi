@@ -29,6 +29,7 @@ class Tavily(Provider):
         signup_url="https://app.tavily.com/",
         key_url="https://app.tavily.com/home",
         docs_url="https://docs.tavily.com/documentation/api-reference/introduction",
+        verified=True,
     )
 
     def supports(self, req: Request) -> Support:

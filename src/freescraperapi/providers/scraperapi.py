@@ -28,7 +28,7 @@ class ScraperAPI(Provider):
         signup_url="https://dashboard.scraperapi.com/signup",
         key_url="https://dashboard.scraperapi.com",
         docs_url="https://docs.scraperapi.com",
-        verified=False,
+        verified=True,
     )
 
     def estimate(self, req: Request) -> list[Cost]:

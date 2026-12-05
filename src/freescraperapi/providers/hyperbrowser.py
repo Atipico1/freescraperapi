@@ -28,7 +28,7 @@ class Hyperbrowser(Provider):
         signup_url="https://app.hyperbrowser.ai",
         key_url="https://app.hyperbrowser.ai/settings",
         docs_url="https://www.hyperbrowser.ai/docs/web-scraping/scrape",
-        verified=False,
+        verified=True,
     )
 
     def estimate(self, req: Request) -> list[Cost]:

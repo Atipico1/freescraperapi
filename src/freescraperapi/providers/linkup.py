@@ -25,6 +25,7 @@ class Linkup(Provider):
         signup_url="https://app.linkup.so/",
         key_url="https://app.linkup.so/",
         docs_url="https://docs.linkup.so/pages/documentation/endpoints/search/reference",
+        verified=True,
     )
 
     def estimate(self, req: Request) -> list[Cost]:

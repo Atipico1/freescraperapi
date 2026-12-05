@@ -33,6 +33,7 @@ class Supadata(Provider):
         signup_url="https://dash.supadata.ai/signup",
         key_url="https://dash.supadata.ai/",
         docs_url="https://docs.supadata.ai",
+        verified=True,
     )
 
     def estimate(self, req: Request) -> list[Cost]:

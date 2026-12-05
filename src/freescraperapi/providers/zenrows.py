@@ -23,7 +23,7 @@ class ZenRows(Provider):
         signup_url="https://app.zenrows.com/register",
         key_url="https://app.zenrows.com/builder",
         docs_url="https://docs.zenrows.com",
-        verified=False,
+        verified=True,
     )
 
     def estimate(self, req: Request) -> list[Cost]:
