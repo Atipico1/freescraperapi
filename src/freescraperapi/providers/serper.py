@@ -23,6 +23,7 @@ class Serper(Provider):
         signup_url="https://serper.dev/signup",
         key_url="https://serper.dev/api-keys",
         docs_url="https://serper.dev/",
+        verified=True,
     )
 
     def estimate(self, req: Request) -> list[Cost]:

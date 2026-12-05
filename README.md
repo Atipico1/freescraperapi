@@ -142,14 +142,14 @@ FSA_SERVER_TOKEN=$(openssl rand -hex 16) uv run fsa serve --host 0.0.0.0
 | Scrapingdog | `scrapingdog` | 추출, 검색 | 가입 크레딧 100 | 필요 | ✓ |
 | SearchApi.io | `searchapi` | 검색 | 가입 크레딧 100회 | 필요 | ✓ |
 | SerpApi | `serpapi` | 검색 | 월 250회 · 시간당 50회 | 필요 |  |
-| Serper | `serper` | 검색 | 가입 크레딧 2,500 | 필요 |  |
+| Serper | `serper` | 검색 | 가입 크레딧 2,500 | 필요 | ✓ |
 | SocialData.tools | `socialdata` | 소셜 (x) | 한도 없음 · 분당 120회 | 필요 |  |
 | SociaVault | `sociavault` | 소셜 (instagram, tiktok, youtube) | 가입 크레딧 50 | 필요 | ✓ |
 | Steel | `steel` | 추출 | 가입 크레딧 $30 · 분당 20회 | 필요 | ✓ |
 | Supadata | `supadata` | 소셜 (facebook, instagram, tiktok, x, youtube) | 월 100 크레딧 · 분당 60회 | 필요 | ✓ |
 | Tavily | `tavily` | 추출, 검색 | 월 1,000 크레딧 · 분당 100회 | 필요 | ✓ |
 | TikHub | `tikhub` | 소셜 (instagram, tiktok, x) | 가입 크레딧 $0.05 · 분당 600회 | 필요 | ✓ |
-| ToolzerHub | `toolzerhub` | 소셜 (instagram) | 월 100 크레딧 · 분당 180회 | 필요 |  |
+| ToolzerHub | `toolzerhub` | 소셜 (instagram) | 월 100 크레딧 · 분당 180회 | 필요 | ✓ |
 | WebScraping.AI | `webscraping_ai` | 추출, 검색 | 월 2,000 | 필요 | ✓ |
 | YouTube Data API v3 | `youtube` | 소셜 (youtube) | 일 10,000 유닛 | 필요 |  |
 | ZenRows | `zenrows` | 추출 | 월 5,000 크레딧 | 필요 | ✓ |

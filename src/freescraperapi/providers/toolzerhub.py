@@ -28,6 +28,7 @@ class ToolzerHub(Provider):
         signup_url="https://toolzerhub.com/",
         key_url="https://toolzerhub.com/dashboard",
         docs_url="https://docs.toolzerhub.com",
+        verified=True,
     )
 
     def estimate(self, req: Request) -> list[Cost]:
