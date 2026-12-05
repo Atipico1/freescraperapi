@@ -25,7 +25,7 @@ STARTERS = ("tavily", "firecrawl", "keenable", "linkup", "supadata")  # free mon
 GUIDE = """FreeScraperAPI: one router for the free tiers of web extract, search and social data APIs.
 
 Works now, without a key:
-  fsa extract https://www.python.org/about/
+  fsa extract https://peps.python.org/pep-0020/
   fsa social bluesky posts bsky.app --limit 5
 
 Add free keys (needed for search):

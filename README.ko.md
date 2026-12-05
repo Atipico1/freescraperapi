@@ -47,6 +47,8 @@ uvx --from git+https://github.com/Atipico1/freescraperapi fsa social bluesky pos
 uv tool install git+https://github.com/Atipico1/freescraperapi        # 또는: pipx install git+https://github.com/Atipico1/freescraperapi
 fsa init
 
+# fsa를 못 찾으면: uv tool update-shell
+
 # 에이전트에 붙이기
 claude mcp add --scope user freescraperapi -- fsa mcp
 ```
@@ -175,7 +177,7 @@ FSA_SERVER_TOKEN=$(openssl rand -hex 16) uv run fsa serve --host 0.0.0.0
 ## CLI
 
 ```bash
-fsa extract https://www.python.org/about/ --format markdown
+fsa extract https://peps.python.org/pep-0020/ --format markdown
 fsa search "query" --limit 5 --strategy quality
 fsa social youtube transcript https://youtu.be/...
 fsa social bluesky posts bsky.app --cursor <next_cursor>
@@ -225,7 +227,7 @@ uv add git+https://github.com/Atipico1/freescraperapi      # 또는: pip install
 from freescraperapi import Client
 
 with Client() as fsa:                                    # 프로세스 안에서 실행
-    page = fsa.extract("https://www.python.org/about/")
+    page = fsa.extract("https://peps.python.org/pep-0020/")
     hits = fsa.search("llm routers", limit=5, strategy="cheapest")
     posts = fsa.social("bluesky", "posts", "bsky.app")
     more = fsa.social("bluesky", "posts", "bsky.app", cursor=posts.data.next_cursor)

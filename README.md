@@ -31,6 +31,8 @@ uvx --from git+https://github.com/Atipico1/freescraperapi fsa social bluesky pos
 uv tool install git+https://github.com/Atipico1/freescraperapi        # or: pipx install git+https://github.com/Atipico1/freescraperapi
 fsa init
 
+# if `fsa` is not found: uv tool update-shell
+
 # connect your agent
 claude mcp add --scope user freescraperapi -- fsa mcp
 ```
@@ -56,7 +58,7 @@ For Cursor and other MCP clients, add this to the client's MCP config (`~/.curso
 ### CLI
 
 ```bash
-fsa extract https://www.python.org/about/
+fsa extract https://peps.python.org/pep-0020/
 fsa search "llm routers" --limit 5 --strategy quality
 fsa social youtube transcript https://youtu.be/jNQXAC9IVRw      # needs a social key, e.g. supadata
 fsa search "llm routers" --dry-run        # ranking and skip reasons, calls nothing
@@ -110,7 +112,7 @@ uv add git+https://github.com/Atipico1/freescraperapi      # or: pip install git
 from freescraperapi import Client
 
 with Client() as fsa:                                    # runs in this process
-    page = fsa.extract("https://www.python.org/about/")
+    page = fsa.extract("https://peps.python.org/pep-0020/")
     print(page.meta.provider, page.data.content[:200])
     posts = fsa.social("bluesky", "posts", "bsky.app", limit=5)
     more = fsa.social("bluesky", "posts", "bsky.app", limit=5, cursor=posts.data.next_cursor)
