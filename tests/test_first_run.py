@@ -80,6 +80,13 @@ def test_init_saves_a_pasted_key_and_skips_the_rest(home: Path, monkeypatch: pyt
     assert "claude mcp add" in capsys.readouterr().out
 
 
+def test_every_starter_key_is_usable_without_changing_the_spend_policy() -> None:
+    providers = registry.load()
+    for pid in cli.STARTERS:
+        assert any(lim.spend == "free" for lim in providers[pid].spec.limits), pid
+        assert providers[pid].spec.overage != "unknown" and providers[pid].spec.verified, pid
+
+
 def test_search_without_any_key_says_what_to_do(capsys: pytest.CaptureFixture[str]) -> None:
     assert cli.main(["search", "anything"]) == 1
     err = capsys.readouterr().err

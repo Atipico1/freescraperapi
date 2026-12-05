@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-label="One request through the router: providers are ranked, the first one rate limits, the reservation is released, the next one answers and actual usage is settled">
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif; fill: #e7f4f4; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .muted { fill: #8fb0b4; }
+  .teal { fill: #5fe0d0; }
+  .amber { fill: #f2b544; }
+  .card { fill: #0d262c; stroke: #1d434a; stroke-width: 1.5; }
+  .track { fill: #163a41; }
+  .fill { fill: #2bb3a6; }
+  .hatch { fill: url(#hatch); }
+  /* one 9s loop: 0-14% request in, 14-24% ranking, 24-42% try #1 (429), 42-62% try #2 (200), 62-78% result back, rest hold */
+  .packet { animation: packet 9s linear infinite; }
+  @keyframes packet {
+    0%   { transform: translate(300px, 262px); opacity: 0; }
+    3%   { transform: translate(300px, 262px); opacity: 1; }
+    13%  { transform: translate(546px, 282px); opacity: 1; }
+    23%  { transform: translate(546px, 282px); opacity: 1; }
+    31%  { transform: translate(800px, 186px); opacity: 1; }
+    41%  { transform: translate(800px, 186px); opacity: 1; }
+    49%  { transform: translate(800px, 266px); opacity: 1; }
+    60%  { transform: translate(800px, 266px); opacity: 1; }
+    74%  { transform: translate(300px, 262px); opacity: 1; }
+    78%  { transform: translate(300px, 262px); opacity: 0; }
+    100% { transform: translate(300px, 262px); opacity: 0; }
+  }
+  .rank   { animation: rank 9s steps(1, end) infinite; }
+  @keyframes rank { 0% { opacity: .25; } 16% { opacity: 1; } 100% { opacity: 1; } }
+  .r1-wait { animation: r1wait 9s steps(1, end) infinite; }
+  @keyframes r1wait { 0% { opacity: 1; } 24% { opacity: 0; } 100% { opacity: 0; } }
+  .r1-res  { animation: r1res 9s steps(1, end) infinite; }
+  @keyframes r1res { 0% { opacity: 0; } 24% { opacity: 1; } 33% { opacity: 0; } 100% { opacity: 0; } }
+  .r1-429  { animation: r1429 9s steps(1, end) infinite; }
+  @keyframes r1429 { 0% { opacity: 0; } 33% { opacity: 1; } 96% { opacity: 1; } 97% { opacity: 0; } }
+  .r1-held { animation: r1held 9s steps(1, end) infinite; }
+  @keyframes r1held { 0% { opacity: 0; } 24% { opacity: 1; } 38% { opacity: 0; } 100% { opacity: 0; } }
+  .r1-card { animation: r1card 9s steps(1, end) infinite; }
+  @keyframes r1card { 0% { stroke: #1d434a; } 33% { stroke: #a77a24; } 97% { stroke: #1d434a; } }
+  .r2-wait { animation: r2wait 9s steps(1, end) infinite; }
+  @keyframes r2wait { 0% { opacity: 1; } 43% { opacity: 0; } 100% { opacity: 0; } }
+  .r2-res  { animation: r2res 9s steps(1, end) infinite; }
+  @keyframes r2res { 0% { opacity: 0; } 43% { opacity: 1; } 54% { opacity: 0; } 100% { opacity: 0; } }
+  .r2-ok   { animation: r2ok 9s steps(1, end) infinite; }
+  @keyframes r2ok { 0% { opacity: 0; } 54% { opacity: 1; } 97% { opacity: 0; } }
+  .r2-held { animation: r2held 9s steps(1, end) infinite; }
+  @keyframes r2held { 0% { opacity: 0; } 43% { opacity: 1; } 54% { opacity: 0; } 100% { opacity: 0; } }
+  .r2-before { animation: r2before 9s steps(1, end) infinite; }
+  @keyframes r2before { 0% { opacity: 1; } 54% { opacity: 0; } 97% { opacity: 1; } }
+  .r2-after { animation: r2after 9s steps(1, end) infinite; }
+  @keyframes r2after { 0% { opacity: 0; } 54% { opacity: 1; } 97% { opacity: 0; } }
+  .r2-card { animation: r2card 9s steps(1, end) infinite; }
+  @keyframes r2card { 0% { stroke: #1d434a; } 54% { stroke: #2bb3a6; } 97% { stroke: #1d434a; } }
+  .result { animation: result 9s steps(1, end) infinite; }
+  @keyframes result { 0% { opacity: 0; } 72% { opacity: 1; } 97% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .packet { animation: none; opacity: 0; }
+    .rank, .r1-429, .r2-ok, .r2-after, .result { animation: none; opacity: 1; }
+    .r1-wait, .r1-res, .r1-held, .r2-wait, .r2-res, .r2-held, .r2-before { animation: none; opacity: 0; }
+  }
+</style>
+<defs>
+  <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="5" height="5" fill="#163a41"/><rect width="2" height="5" fill="#8fb0b4"/>
+  </pattern>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+
+<rect width="1200" height="600" fill="#071a1f"/>
+<text x="48" y="66" font-size="28" font-weight="600">The path of one request</text>
+<text x="48" y="98" font-size="16" class="muted">Rank providers, reserve quota first, fail over when one is blocked, settle what was actually used.</text>
+
+<!-- your app -->
+<rect class="card" x="48" y="168" width="252" height="188" rx="12"/>
+<text x="70" y="202" font-size="14" class="muted">your app · agent</text>
+<text x="70" y="236" font-size="17" class="mono">fsa search</text>
+<text x="70" y="262" font-size="17" class="mono teal">"llm routers"</text>
+<text x="70" y="300" font-size="13" class="muted">CLI · HTTP · MCP · Python SDK</text>
+<text x="70" y="330" font-size="13" class="muted">one core, one response shape</text>
+
+<!-- router -->
+<rect class="card" x="356" y="148" width="380" height="268" rx="14" stroke="#2bb3a6"/>
+<circle cx="382" cy="184" r="5" fill="#5fe0d0"/>
+<text x="396" y="190" font-size="19" font-weight="600">FreeScraperAPI router</text>
+<text x="380" y="232" font-size="15"><tspan font-weight="600">Filter</tspan><tspan class="muted"> no key · no quota · cooling down · spend</tspan></text>
+<text x="380" y="264" font-size="15"><tspan font-weight="600">Rank</tspan><tspan class="muted"> quality × success rate × quota left</tspan></text>
+<text x="380" y="286" font-size="15" class="muted">          × quota about to expire goes first</text>
+<text x="380" y="318" font-size="15"><tspan font-weight="600">Ledger</tspan><tspan class="muted"> reserve on every limit (SQLite)</tspan></text>
+<text x="380" y="350" font-size="15"><tspan font-weight="600">Settle</tspan><tspan class="muted"> success → actual use · failure → released</tspan></text>
+<text x="380" y="372" font-size="15" class="muted">          timeout → uncertain, fixed at next sync</text>
+<text x="380" y="400" font-size="13" class="muted">strategy: balanced · cheapest · quality · fastest</text>
+
+<!-- ranked providers -->
+<g class="rank">
+  <!-- 1: Tavily, gets rate limited -->
+  <rect class="card r1-card" x="790" y="150" width="362" height="66" rx="10"/>
+  <text x="808" y="178" font-size="14" class="muted">1</text>
+  <text x="830" y="178" font-size="16" font-weight="600">Tavily</text>
+  <rect class="track" x="830" y="194" width="200" height="7" rx="3"/>
+  <rect class="fill" x="830" y="194" width="172" height="7" rx="3"/>
+  <rect class="hatch r1-held" x="996" y="194" width="6" height="7"/>
+  <text x="1040" y="201" font-size="12" class="muted">862 / 1,000</text>
+  <text class="r1-wait muted" x="1136" y="178" font-size="13" text-anchor="end">waiting</text>
+  <text class="r1-res" x="1136" y="178" font-size="13" text-anchor="end">reserve 1 → call</text>
+  <text class="r1-429 amber" x="1136" y="178" font-size="13" text-anchor="end">429 · released, rests 60 s</text>
+
+  <!-- 2: Firecrawl, answers -->
+  <rect class="card r2-card" x="790" y="230" width="362" height="66" rx="10"/>
+  <text x="808" y="258" font-size="14" class="muted">2</text>
+  <text x="830" y="258" font-size="16" font-weight="600">Firecrawl</text>
+  <rect class="track" x="830" y="274" width="200" height="7" rx="3"/>
+  <rect class="fill r2-before" x="830" y="274" width="199" height="7" rx="3"/>
+  <rect class="fill r2-after" x="830" y="274" width="198" height="7" rx="3"/>
+  <rect class="hatch r2-held" x="1023" y="274" width="6" height="7"/>
+  <text class="r2-before muted" x="1040" y="281" font-size="12">998 / 1,000</text>
+  <text class="r2-after teal" x="1040" y="281" font-size="12">996 / 1,000</text>
+  <text class="r2-wait muted" x="1136" y="258" font-size="13" text-anchor="end">waiting</text>
+  <text class="r2-res" x="1136" y="258" font-size="13" text-anchor="end">reserve 2 → call</text>
+  <text class="r2-ok teal" x="1136" y="258" font-size="13" text-anchor="end">200 · 2 credits settled</text>
+
+  <!-- 3, 4: standing by -->
+  <rect class="card" x="790" y="310" width="362" height="66" rx="10" opacity=".7"/>
+  <text x="808" y="338" font-size="14" class="muted">3</text>
+  <text x="830" y="338" font-size="16" font-weight="600" opacity=".8">Brave Search</text>
+  <rect class="track" x="830" y="354" width="200" height="7" rx="3"/>
+  <rect class="fill" x="830" y="354" width="141" height="7" rx="3" opacity=".7"/>
+  <text x="1040" y="361" font-size="12" class="muted">705 / 1,000</text>
+  <text x="1136" y="338" font-size="13" class="muted" text-anchor="end">waiting</text>
+
+  <rect class="card" x="790" y="390" width="362" height="66" rx="10" opacity=".7"/>
+  <text x="808" y="418" font-size="14" class="muted">4</text>
+  <text x="830" y="418" font-size="16" font-weight="600" opacity=".8">Exa</text>
+  <rect class="track" x="830" y="434" width="200" height="7" rx="3"/>
+  <rect class="fill" x="830" y="434" width="180" height="7" rx="3" opacity=".7"/>
+  <text x="1040" y="441" font-size="12" class="muted">$9.00 / $10</text>
+  <text x="1136" y="418" font-size="13" class="muted" text-anchor="end">waiting</text>
+</g>
+
+<!-- connectors -->
+<path d="M300 262 H356" stroke="#2bb3a6" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+<path d="M736 282 C760 282 765 183 790 183 M736 282 C760 282 765 263 790 263 M736 282 C760 282 765 343 790 343 M736 282 C760 282 765 423 790 423" stroke="#1d434a" stroke-width="1.5" fill="none"/>
+
+<!-- result -->
+<g class="result">
+  <rect x="48" y="372" width="252" height="44" rx="10" fill="#10343a" stroke="#2bb3a6"/>
+  <text x="66" y="399" font-size="14" class="teal">5 results · Firecrawl · 2nd attempt</text>
+</g>
+
+<!-- envelope -->
+<rect x="48" y="488" width="1104" height="64" rx="12" fill="#0b2328" stroke="#1d434a"/>
+<text x="72" y="526" font-size="15" class="mono"><tspan class="muted">{</tspan> ok, data, meta: <tspan class="muted">{</tspan> provider, usage, cost_usd, attempts, plan <tspan class="muted">} }</tspan></text>
+<text x="1128" y="526" font-size="14" class="muted" text-anchor="end">same shape whoever answers</text>
+
+<circle class="packet" cx="0" cy="0" r="7" fill="#5fe0d0" filter="url(#glow)"/>
+</svg>

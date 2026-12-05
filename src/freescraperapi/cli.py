@@ -21,7 +21,7 @@ from freescraperapi.types import RoutePolicy
 
 INSTALL = "git+https://github.com/Atipico1/freescraperapi"
 MCP_COMMAND = f"claude mcp add --scope user freescraperapi -- uvx --from {INSTALL} fsa mcp"
-STARTERS = ("tavily", "firecrawl", "keenable", "serper", "supadata")  # free to start, no card
+STARTERS = ("tavily", "firecrawl", "keenable", "linkup", "supadata")  # free monthly allowance, so usable by default
 GUIDE = """FreeScraperAPI: one router for the free tiers of web extract, search and social data APIs.
 
 Works now, without a key:
@@ -318,6 +318,8 @@ def _collect_keys(providers, ids: list[str], *, open_browser: bool) -> None:
         except ProviderError as exc:
             note = f"stored, but the check failed: {exc.kind}"
         print(f"  {keys.mask(key)} saved in {where}: {note}")
+        if any(lim.spend == "signup_credit" for lim in spec.limits):
+            print("  this one is a signup credit: it is used with --spend allow_signup_credit (or in config.toml)")
 
 
 def _serve(args) -> int:
