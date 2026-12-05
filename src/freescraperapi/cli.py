@@ -9,6 +9,7 @@ import json
 import os
 import sys
 from decimal import Decimal
+from importlib.metadata import version
 from typing import Any
 
 from freescraperapi import keys
@@ -18,14 +19,41 @@ from freescraperapi.sdk import AsyncClient
 from freescraperapi.types import RoutePolicy
 
 
+INSTALL = "git+https://github.com/Atipico1/freescraperapi"
+MCP_COMMAND = f"claude mcp add --scope user freescraperapi -- uvx --from {INSTALL} fsa mcp"
+STARTERS = ("tavily", "firecrawl", "keenable", "serper", "supadata")  # free to start, no card
+GUIDE = """FreeScraperAPI: one router for the free tiers of web extract, search and social data APIs.
+
+Works now, without a key:
+  fsa extract https://www.python.org/about/
+  fsa social bluesky posts bsky.app --limit 5
+
+Add free keys (needed for search):
+  fsa init
+
+Connect an agent (MCP), run the HTTP API and dashboard, or list every command:
+  {mcp}
+  fsa serve --open
+  fsa --help"""
+
+
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
+    if args.handler is None:
+        print(GUIDE.format(mcp=MCP_COMMAND))
+        return 0
     return args.handler(args) or 0
 
 
 def _parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="fsa", description="Route scraping requests across your free API quotas.")
-    sub = p.add_subparsers(required=True, metavar="command")
+    p.add_argument("--version", action="version", version=f"freescraperapi {version('freescraperapi')}")
+    p.set_defaults(handler=None)
+    sub = p.add_subparsers(metavar="command")
+
+    init = sub.add_parser("init", help="first run: add a few free keys, then see how to connect your tools")
+    init.add_argument("--no-open", action="store_true", help="print the URLs instead of opening a browser")
+    init.set_defaults(handler=_init)
 
     ex = _task(sub, "extract", "fetch one URL as markdown/text/html")
     ex.add_argument("url")
@@ -58,7 +86,7 @@ def _parser() -> argparse.ArgumentParser:
     _remote(qu)
     qu.set_defaults(handler=_quota)
 
-    ke = sub.add_parser("keys", help="manage API keys in the OS keychain")
+    ke = sub.add_parser("keys", help="manage API keys (OS keychain, or a private file without one)")
     ks = ke.add_subparsers(required=True, metavar="action")
     kset = ks.add_parser("set", help="store a key (prompted if omitted)")
     kset.add_argument("provider")
@@ -148,6 +176,8 @@ def _run(args) -> int:
             env = await client.run(_request(args), _policy(args))
         if not env.ok:
             print(json.dumps(env.model_dump(mode="json", exclude_none=True), ensure_ascii=False, indent=2), file=sys.stderr)
+            if env.error and env.error.code == "no_route" and "no API key" in env.error.message:
+                print("hint: `fsa init` adds free keys; `--dry-run` shows why each provider was skipped", file=sys.stderr)
             return 1
         body = env if args.full else env.data
         print(json.dumps(body.model_dump(mode="json", exclude_none=True), ensure_ascii=False, indent=2))
@@ -206,8 +236,8 @@ def _keys_set(args) -> int:
     if not key.strip():
         print("empty key", file=sys.stderr)
         return 1
-    keys.store(args.provider, key.strip())
-    print(f"stored {args.provider} key {keys.mask(key.strip())} in the OS keychain")
+    where = keys.store(args.provider, key.strip())
+    print(f"stored {args.provider} key {keys.mask(key.strip())} in {where}")
     return 0
 
 
@@ -223,40 +253,71 @@ def _keys_list(args) -> int:
 
 
 def _keys_setup(args) -> int:
-    import webbrowser
-
     from freescraperapi import registry
-    from freescraperapi.providers.base import CallContext, ProviderError
-    import httpx
-
     providers = registry.load()
     todo = args.providers or [pid for pid, p in providers.items() if p.spec.needs_key and not p.spec.retired
                               and not keys.lookup(p.spec)]
-    for pid in todo:
+    _collect_keys(providers, todo, open_browser=not args.no_open)
+    return 0
+
+
+def _init(args) -> int:
+    from freescraperapi import registry
+    providers = registry.load()
+    have = [pid for pid, p in providers.items() if p.spec.needs_key and keys.lookup(p.spec)]
+    todo = [pid for pid in STARTERS if pid not in have]
+    print("Without a key you already have: jina (extract), bluesky (social).")
+    if have:
+        print(f"Keys found: {', '.join(have)}")
+    if todo:
+        print(f"{len(todo)} providers worth adding next. Each has a free tier; press Enter to skip any of them.")
+        _collect_keys(providers, todo, open_browser=not args.no_open)
+    print(f"""
+Try it:
+  fsa search "model context protocol" --limit 3
+  fsa serve --open                      # dashboard and HTTP API on http://127.0.0.1:8787
+Claude Code:
+  {MCP_COMMAND}
+Every other provider: fsa keys setup""")
+    return 0
+
+
+def _collect_keys(providers, ids: list[str], *, open_browser: bool) -> None:
+    import webbrowser
+
+    from freescraperapi.providers.base import CallContext, ProviderError
+    import httpx
+
+    for pid in ids:
         provider = providers.get(pid)
         if provider is None:
             print(f"unknown provider {pid}", file=sys.stderr)
             continue
         spec = provider.spec
         url = spec.key_url or spec.signup_url or spec.docs_url
-        print(f"\n{spec.name} ({pid}): sign in with your own account, then copy the API key.\n  {url}")
-        if url and not args.no_open:
+        tasks = ", ".join(sorted(spec.tasks))
+        print(f"\n{spec.name} ({pid}, {tasks}): sign in with your own account, then copy the API key.\n  {url}")
+        if url and open_browser:
             webbrowser.open(url)
-        key = getpass.getpass("  paste key (empty to skip): ").strip()
+        try:
+            key = getpass.getpass("  paste key (empty to skip): ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print("\nstopped; run it again any time")
+            return
         if not key:
             continue
-        keys.store(pid, key)
+        where = keys.store(pid, key)
 
         async def check():
             async with httpx.AsyncClient() as http:
                 return await provider.fetch_quota(CallContext(http=http, api_key=key, timeout_s=20))
         try:
             snap = asyncio.run(check())
-            note = f"verified, remaining {snap.remaining}" if snap else "stored (no free check endpoint)"
+            note = "key works, remaining " + ", ".join(f"{k} {_n(v)}" for k, v in snap.remaining.items()) if snap \
+                else "stored (this provider has no free way to check a key)"
         except ProviderError as exc:
             note = f"stored, but the check failed: {exc.kind}"
-        print(f"  {keys.mask(key)} {note}")
-    return 0
+        print(f"  {keys.mask(key)} saved in {where}: {note}")
 
 
 def _serve(args) -> int:

@@ -377,6 +377,7 @@ dialog::backdrop { background: rgba(19,20,22,.28); }
 <div class="toast" id="toast" role="status"></div>
 
 <script>
+const stored = (p) => p.key === "keychain" || p.key === "file";
 "use strict";
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -541,7 +542,7 @@ function renderProviders() {
   $("#ptable").innerHTML = `<table><thead><tr><th>공급자</th><th>작업</th><th>키</th><th class="num">무료 잔량</th><th class="hide-md">리셋</th><th class="num hide-sm">성공률</th><th class="num hide-sm">응답</th></tr></thead><tbody>${
     list.map(p => {
       const l = mainLimit(p);
-      const key = !p.needs_key ? `<span class="muted">필요 없음</span>` : p.key ? `<span class="pill ok">${p.key === "keychain" ? "키체인" : "환경 변수"}</span>` : `<button class="btn link" data-key="${esc(p.id)}">키 넣기</button>`;
+      const key = !p.needs_key ? `<span class="muted">필요 없음</span>` : p.key ? `<span class="pill ok">${p.key === "keychain" ? "키체인" : p.key === "file" ? "키 파일" : "환경 변수"}</span>` : `<button class="btn link" data-key="${esc(p.id)}">키 넣기</button>`;
       const status = !p.enabled ? `<span class="pill">꺼짐</span>` : p.cooldown ? `<span class="pill warn" title="${esc(p.cooldown)}">쉬는 중</span>` : "";
       const left = !l ? `<span class="muted">한도 없음</span>` : l.cap === null ? `<span class="muted">한도 없음</span>`
         : `<div class="mini">${barHTML(l)}<span class="num">${amount(l.remaining, l.unit)} <small class="muted">/ ${amount(l.cap, l.unit)}${l.unit === "usd" ? "" : " " + UNIT[l.unit]}</small></span></div>`;
@@ -576,9 +577,9 @@ function openProvider(id, focusKey) {
       <div><h2 style="font-size:15px;margin-bottom:6px">한도</h2>
         <table><thead><tr><th>버킷</th><th class="num">남음</th><th class="num">예약</th><th>리셋</th></tr></thead><tbody>${limits || `<tr><td colspan="4" class="muted">한도 없음</td></tr>`}</tbody></table></div>
       ${p.needs_key ? `<div><h2 style="font-size:15px;margin-bottom:6px">API 키</h2>
-        <p class="muted" style="margin:0 0 8px">${p.key ? (p.key === "keychain" ? "OS 키체인에 저장돼 있습니다. 새 키를 넣으면 바꿉니다." : `환경 변수(${esc(p.key.replace("env:", ""))})로 들어와 있습니다.`) : "OS 키체인에 저장하고, 무료 잔량 조회가 되는 공급자는 바로 확인합니다."}</p>
+        <p class="muted" style="margin:0 0 8px">${p.key ? (stored(p) ? "이 컴퓨터에 저장돼 있습니다. 새 키를 넣으면 바꿉니다." : `환경 변수(${esc(p.key.replace("env:", ""))})로 들어와 있습니다.`) : "OS 키체인(없으면 권한을 좁힌 키 파일)에 저장하고, 무료 잔량 조회가 되는 공급자는 바로 확인합니다."}</p>
         <form class="keyform" id="keyf"><input id="keyv" type="password" autocomplete="off" placeholder="키 붙여 넣기" aria-label="${esc(p.name)} API 키"><button class="btn primary">저장</button>
-        ${p.key === "keychain" ? `<button type="button" class="btn danger" id="keydel">지우기</button>` : ""}</form>
+        ${stored(p) ? `<button type="button" class="btn danger" id="keydel">지우기</button>` : ""}</form>
         <p class="muted" id="keymsg" style="margin:8px 0 0"></p></div>` : ""}
     </div>`;
   const dlg = $("#dlg"); dlg.showModal(); state.open = id;
@@ -593,8 +594,8 @@ function openProvider(id, focusKey) {
     } catch (err) { $("#keymsg").textContent = "실패: " + err.message; }
   };
   if ($("#keydel")) $("#keydel").onclick = async () => {
-    if (!confirm(`${p.name} 키를 키체인에서 지울까요?`)) return;
-    const r = await api(`/v1/keys/${id}`, {method: "DELETE"}); toast(r.still_set_by ? `키체인에서 지웠지만 ${r.still_set_by}에 남아 있습니다` : "지웠습니다"); dlg.close(); load();
+    if (!confirm(`${p.name} 키를 지울까요?`)) return;
+    const r = await api(`/v1/keys/${id}`, {method: "DELETE"}); toast(r.still_set_by ? `저장한 키는 지웠지만 ${r.still_set_by}에 남아 있습니다` : "지웠습니다"); dlg.close(); load();
   };
 }
 

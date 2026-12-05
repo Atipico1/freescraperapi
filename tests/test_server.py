@@ -35,6 +35,7 @@ def test_requests_are_logged_with_their_attempts(tmp_path: Path) -> None:
 
 def test_keys_can_be_set_and_removed(tmp_path: Path, monkeypatch) -> None:
     saved: dict[tuple[str, str], str] = {}
+    monkeypatch.delenv("FSA_NO_KEYCHAIN")
     monkeypatch.setattr(keyring, "set_password", lambda s, a, v: saved.__setitem__((s, a), v))
     monkeypatch.setattr(keyring, "delete_password", lambda s, a: saved.pop((s, a)))
     with client(tmp_path) as c:

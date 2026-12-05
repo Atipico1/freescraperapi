@@ -7,5 +7,7 @@ def anyio_backend() -> str:
 
 
 @pytest.fixture(autouse=True)
-def no_keychain(monkeypatch: pytest.MonkeyPatch) -> None:
+def isolated_keys(monkeypatch: pytest.MonkeyPatch, tmp_path_factory: pytest.TempPathFactory) -> None:
+    """Tests never touch the developer's keychain, key file or state directory."""
     monkeypatch.setenv("FSA_NO_KEYCHAIN", "1")
+    monkeypatch.setenv("FSA_HOME", str(tmp_path_factory.mktemp("fsa-home")))

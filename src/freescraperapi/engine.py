@@ -166,8 +166,7 @@ class Engine:
         if policy.explain:
             meta.plan = candidates
         if not choices:
-            reasons = "; ".join(f"{c.provider}: {c.reason}" for c in candidates if c.reason)
-            return _fail(meta, "no_route", f"no provider can serve this request ({reasons})"[:2000])
+            return _fail(meta, "no_route", f"no provider can serve this request. {_reasons(candidates)}"[:2000])
 
         last_empty: Data | None = None
         out_of_time = False
@@ -231,6 +230,9 @@ class Engine:
             self.ledger.mark_uncertain(res)
             raise
         ms = int((time.monotonic() - t0) * 1000)
+        if err is not None and err.kind == "auth" and key is None:
+            # no key was sent, so this target was refused: fail over, but keep the provider for other requests
+            err = ProviderError("transient", f"refused without a key: {err.detail}", charged=False)
 
         charged = self._charged(req, choice, reply, err)
         if err is not None and err.kind == "uncertain":
@@ -442,6 +444,15 @@ def _permits(policy: RoutePolicy, provider: str) -> bool:
     if policy.allow is not None and provider not in policy.allow:
         return False
     return provider not in policy.deny
+
+
+def _reasons(candidates: list[Candidate]) -> str:
+    """`cooling down until …: jina | no API key: brave, exa`, the short and actionable groups first."""
+    groups: dict[str, list[str]] = {}
+    for c in candidates:
+        if c.reason:
+            groups.setdefault(c.reason, []).append(c.provider)
+    return " | ".join(f"{reason}: {', '.join(ids)}" for reason, ids in sorted(groups.items(), key=lambda g: len(g[1])))
 
 
 def _fail(meta: Meta, code: ErrorCode, message: str) -> Envelope:
