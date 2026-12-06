@@ -45,6 +45,7 @@ def main() -> None:
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir(parents=True)
     (OUT / "index.html").write_text(page)
+    shutil.copy(ROOT / "docs" / "assets" / "src" / "banner-art.png", OUT / "hero-art.png")
     ffmpeg = ["ffmpeg", "-v", "error", "-y", "-i"]
     subprocess.run([*ffmpeg, str(ASSETS / "demo.gif"), "-movflags", "+faststart", "-pix_fmt", "yuv420p",
                     "-c:v", "libx264", "-crf", "26", str(OUT / "demo.mp4")], check=True)

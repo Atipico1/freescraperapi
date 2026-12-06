@@ -10,7 +10,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 W, H, PAD, LINE = 960, 540, 28, 24
-BG, FG, MUTED, TEAL, AMBER = "#071a1f", "#e7f4f4", "#7f9ea3", "#5fe0d0", "#f2b544"
+BG, FG, MUTED, TEAL, AMBER = "#000000", "#f2f2f2", "#8a8a8a", "#ffffff", "#b5b5b5"
 FONT = "/System/Library/Fonts/Menlo.ttc"
 FPS = 15
 
@@ -53,7 +53,7 @@ def main() -> None:
     def draw(lines: list[tuple[str, str]], cursor: bool) -> Image.Image:
         img = Image.new("RGB", (W, H), BG)
         d = ImageDraw.Draw(img)
-        for i, color in enumerate(("#ff5f57", "#febc2e", "#28c840")):
+        for i, color in enumerate(("#5a5a5a", "#5a5a5a", "#5a5a5a")):
             d.ellipse((PAD + i * 22, 18, PAD + i * 22 + 12, 30), fill=color)
         d.text((W - PAD, 17), "FreeScraperAPI", font=font, fill=MUTED, anchor="ra")
         y = 56
