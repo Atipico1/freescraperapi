@@ -10,7 +10,7 @@
 
 ![Python](https://img.shields.io/badge/python-3.12%2B-1b6c80?logo=python&logoColor=white)
 ![Providers](https://img.shields.io/badge/providers-43-1b6c80)
-![Verified live](https://img.shields.io/badge/verified%20live-31-1e7b4f)
+![Verified live](https://img.shields.io/badge/verified%20live-33-1e7b4f)
 ![Free value](https://img.shields.io/badge/free%20value-~%2449%2Fmonth-1e7b4f)
 ![MCP](https://img.shields.io/badge/MCP-server-1b6c80)
 ![License](https://img.shields.io/badge/license-MIT-1b6c80)
@@ -149,7 +149,7 @@ FSA_SERVER_TOKEN=$(openssl rand -hex 16) uv run fsa serve --host 0.0.0.0
 
 ## 지원 공급자
 
-43곳: 소셜 12곳, 페이지 추출 26곳, 검색 25곳(한 공급자가 여러 작업을 지원). 31곳은 2026년 12월 5일 실제 키로 호출해 확인했습니다.
+43곳: 소셜 12곳, 페이지 추출 26곳, 검색 25곳(한 공급자가 여러 작업을 지원). 33곳은 2026년 12월 5일 실제 키로 호출해 확인했습니다.
 
 | 종류 | 공급자 (✅ 실제 키로 호출해 확인) |
 | --- | --- |

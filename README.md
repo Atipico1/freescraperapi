@@ -10,7 +10,7 @@ and a local ledger keeps each free tier from being overrun. Web page extraction 
 
 ![Python](https://img.shields.io/badge/python-3.12%2B-1b6c80?logo=python&logoColor=white)
 ![Providers](https://img.shields.io/badge/providers-43-1b6c80)
-![Verified live](https://img.shields.io/badge/verified%20live-31-1e7b4f)
+![Verified live](https://img.shields.io/badge/verified%20live-33-1e7b4f)
 ![Free value](https://img.shields.io/badge/free%20value-~%2449%2Fmonth-1e7b4f)
 ![MCP](https://img.shields.io/badge/MCP-server-1b6c80)
 ![License](https://img.shields.io/badge/license-MIT-1b6c80)
@@ -198,7 +198,7 @@ State lives in `~/.freescraperapi/state.db` (SQLite). Local and private addresse
 
 ## Providers
 
-43 providers: 12 for social data, 26 for page extraction, 25 for search. 31 were called with a real key on 5 December 2026.
+43 providers: 12 for social data, 26 for page extraction, 25 for search. 33 were called with a real key on 5 December 2026.
 
 | Kind | Providers (✅ called live with a real key) |
 | --- | --- |

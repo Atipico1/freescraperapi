@@ -24,7 +24,7 @@ class ScrapingBee(Provider):
         signup_url="https://app.scrapingbee.com/account/register",
         key_url="https://app.scrapingbee.com/account/manage/api_key",
         docs_url="https://www.scrapingbee.com/documentation/",
-        verified=False,
+        verified=True,
     )
 
     def estimate(self, req: Request) -> list[Cost]:

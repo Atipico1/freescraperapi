@@ -35,6 +35,7 @@ class EnsembleData(Provider):
         signup_url="https://dashboard.ensembledata.com/register",
         key_url="https://dashboard.ensembledata.com",
         docs_url="https://ensembledata.com/apis/docs",
+        verified=True,
     )
 
     def estimate(self, req: Request) -> list[Cost]:

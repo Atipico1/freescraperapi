@@ -16,9 +16,9 @@ FREE = json.loads((ROOT / "site" / "free_tiers.json").read_text())
 # Card or phone needs seen at signup. Missing id: signed up without one. "?" means not checked.
 CARD = {"parallel": "monthly free credit", "brave": "yes", "serpapi": "phone", "firecrawl": "?", "exa": "?", "brightdata": "?",
         "tikhub": "?", "keenable": "?", "cloudflare": "?", "jina": "-", "bluesky": "-", "api_direct": "?", "apify": "?",
-        "ensembledata": "?", "hasdata": "?", "dataforseo": "?", "oxylabs": "?", "scrapingbee": "?", "socialdata": "?",
+        "hasdata": "?", "dataforseo": "?", "oxylabs": "?", "socialdata": "?",
         "youtube": "?", "monocrawl": "-"}
-NOT_TESTED = {"api_direct", "apify", "brave", "serpapi", "hasdata", "dataforseo", "ensembledata", "scrapingbee", "socialdata", "youtube", "oxylabs"}
+NOT_TESTED = {"api_direct", "apify", "brave", "serpapi", "hasdata", "dataforseo", "socialdata", "youtube", "oxylabs"}
 SOCIAL_FIRST = ["instagram", "tiktok", "youtube", "x", "bluesky", "threads", "facebook", "reddit", "linkedin", "google_maps"]
 OPS = ["profile", "posts", "post", "comments", "search", "transcript"]
 PLATFORM = {"x": "X", "youtube": "YouTube", "tiktok": "TikTok", "google_maps": "Google Maps", "linkedin": "LinkedIn"}

@@ -2,7 +2,7 @@
 
 [한국어](PROVIDERS.ko.md)
 
-FreeScraperAPI routes to 43 providers. 31 of them were called with a real key on 5 December 2026. Everything on this page is generated from the code (`uv run python site/providers_doc.py`), so it matches what `fsa providers` says.
+FreeScraperAPI routes to 43 providers. 33 of them were called with a real key on 5 December 2026. Everything on this page is generated from the code (`uv run python site/providers_doc.py`), so it matches what `fsa providers` says.
 
 **Status.** ✅ called live with a real key. ⏸ built from the official docs and recorded responses, not called yet. ⛔ excluded, with the reason. **Card.** What signup asked for: nothing, a card, a phone number, or `?` for not checked. **Default routing.** Whether the router uses it while `spend = free_only`. A provider that may bill, or has no free allowance, needs `--spend allow_paid`.
 
@@ -13,9 +13,9 @@ Rows are platforms, columns are operations. Each cell lists providers that can d
 | Platform | profile | posts | post | comments | search | transcript |
 | --- | --- | --- | --- | --- | --- | --- |
 | Instagram | Scrape.ly, SociaVault, TikHub, ToolzerHub, API Direct, Apify | Scrape.ly, SociaVault, TikHub, ToolzerHub, API Direct, Apify | Scrape.ly, Supadata, ToolzerHub, API Direct, Apify | Scrape.ly, SociaVault, API Direct, Apify | API Direct | Supadata |
-| TikTok | Scrape.ly, SociaVault, TikHub, API Direct, Apify, EnsembleData | Scrape.ly, SociaVault, TikHub, API Direct, Apify, EnsembleData | Scrape.ly, SociaVault, Supadata, TikHub, API Direct, Apify, EnsembleData | SociaVault, TikHub, API Direct, Apify, EnsembleData | Scrape.ly, SociaVault, TikHub, API Direct, Apify, EnsembleData | SociaVault, Supadata |
+| TikTok | EnsembleData, Scrape.ly, SociaVault, TikHub, API Direct, Apify | EnsembleData, Scrape.ly, SociaVault, TikHub, API Direct, Apify | EnsembleData, Scrape.ly, SociaVault, Supadata, TikHub, API Direct, Apify | EnsembleData, SociaVault, TikHub, API Direct, Apify | EnsembleData, Scrape.ly, SociaVault, TikHub, API Direct, Apify | SociaVault, Supadata |
 | YouTube | YouTube Data API v3 | Scrape.ly, SociaVault, Apify, YouTube Data API v3 | Scrape.ly, SociaVault, Supadata, Apify, YouTube Data API v3 | YouTube Data API v3 | Scrape.ly, SociaVault, Apify, YouTube Data API v3 | Supadata, Apify |
-| X | Scrape.ly, TikHub, API Direct, Apify, EnsembleData, SocialData.tools | Scrape.ly, TikHub, API Direct, Apify, SocialData.tools | Scrape.ly, Supadata, API Direct, EnsembleData, SocialData.tools | API Direct, SocialData.tools | Scrape.ly, TikHub, API Direct, Apify, SocialData.tools | Supadata |
+| X | EnsembleData, Scrape.ly, TikHub, API Direct, Apify, SocialData.tools | Scrape.ly, TikHub, API Direct, Apify, SocialData.tools | EnsembleData, Scrape.ly, Supadata, API Direct, SocialData.tools | API Direct, SocialData.tools | Scrape.ly, TikHub, API Direct, Apify, SocialData.tools | Supadata |
 | Bluesky | Bluesky public AppView | Bluesky public AppView | Bluesky public AppView | Bluesky public AppView | - | - |
 | Threads | API Direct | API Direct | - | - | API Direct | - |
 | Facebook | - | - | Supadata | - | - | Supadata |
@@ -25,6 +25,7 @@ Rows are platforms, columns are operations. Each cell lists providers that can d
 | Provider | Covers | Free tier | Card | Sign up | Status | Default routing |
 | --- | --- | --- | --- | --- | --- | --- |
 | **Bluesky public AppView** `bluesky` | social: Bluesky | unlimited · 300/min | - | none | ✅ live | yes |
+| **EnsembleData** `ensembledata` | social: TikTok, X | 50 units/day for a 7-day trial | no | [dashboard.ensembledata.com](https://dashboard.ensembledata.com/register) | ✅ live | yes |
 | **Scrape.ly** `scrapely` | social: Instagram, TikTok, YouTube, X | $5/month | no | [scrape.ly](https://scrape.ly/signup) | ✅ live | yes |
 | **SociaVault** `sociavault` | social: Instagram, TikTok, YouTube | 50 signup credit | no | [sociavault.com](https://sociavault.com/signup) | ✅ live | no |
 | **Supadata** `supadata` | social: Instagram, TikTok, YouTube, X, Facebook | 100 credits/month · 60/min | no | [dash.supadata.ai](https://dash.supadata.ai/signup) | ✅ live | yes |
@@ -32,7 +33,6 @@ Rows are platforms, columns are operations. Each cell lists providers that can d
 | **ToolzerHub** `toolzerhub` | social: Instagram | 100 credits/month · 180/min | no | [toolzerhub.com](https://toolzerhub.com/) | ✅ live | yes |
 | **API Direct** `api_direct` | social: Instagram, TikTok, X, Threads | 50 requests/month per endpoint | ? | [apidirect.io](https://apidirect.io/signup) | ⏸ not yet | no |
 | **Apify** `apify` | social: Instagram, TikTok, YouTube, X | $5/month | ? | [console.apify.com](https://console.apify.com/sign-up) | ⏸ not yet | yes |
-| **EnsembleData** `ensembledata` | social: TikTok, X | 50 units/day | ? | [dashboard.ensembledata.com](https://dashboard.ensembledata.com/register) | ⏸ not yet | yes |
 | **Monocrawl** `monocrawl` | search, extract, social: Instagram, TikTok, YouTube, X, Threads | 150 signup credit | - | [www.monocrawl.com](https://www.monocrawl.com/) | ⛔ service shut down | no |
 | **SocialData.tools** `socialdata` | social: X | unlimited · 120/min | ? | [socialdata.tools](https://socialdata.tools/) | ⏸ not yet | yes |
 | **YouTube Data API v3** `youtube` | social: YouTube | 10,000 units/day | ? | [console.cloud.google.com](https://console.cloud.google.com/) | ⏸ not yet | yes |
@@ -52,6 +52,7 @@ Rows are platforms, columns are operations. Each cell lists providers that can d
 | **ScraperAPI** `scraperapi` | search, extract | 1,000 credits/month | no | [dashboard.scraperapi.com](https://dashboard.scraperapi.com/signup) | ✅ live | yes |
 | **Scrapfly** `scrapfly` | extract | 1,000 credits/month | no | [scrapfly.io](https://scrapfly.io/register) | ✅ live | yes |
 | **ScrapingAnt** `scrapingant` | extract | 10,000 credits/month | no | [app.scrapingant.com](https://app.scrapingant.com/signup) | ✅ live | yes |
+| **ScrapingBee** `scrapingbee` | search, extract | 1,000 signup credit | no | [app.scrapingbee.com](https://app.scrapingbee.com/account/register) | ✅ live | no |
 | **Scrapingdog** `scrapingdog` | search, extract | 100 signup credit | no | [api.scrapingdog.com](https://api.scrapingdog.com/register) | ✅ live | no |
 | **Steel** `steel` | extract | $30 signup credit · 20/min | no | [app.steel.dev](https://app.steel.dev) | ✅ live | yes |
 | **Tavily** `tavily` | search, extract | 1,000 credits/month · 100/min | no | [app.tavily.com](https://app.tavily.com/) | ✅ live | yes |
@@ -60,7 +61,6 @@ Rows are platforms, columns are operations. Each cell lists providers that can d
 | **Zyte API** `zyte` | search, extract | $5 signup credit · 3,000/min | no | [app.zyte.com](https://app.zyte.com/account/signup/zyteapi) | ✅ live | yes |
 | **HasData** `hasdata` | search, extract | 1,000 credits/month | ? | [app.hasdata.com](https://app.hasdata.com/sign-up) | ⏸ not yet | yes |
 | **Oxylabs Web Scraper API** `oxylabs` | search, extract | none by default (trial on request) · 600/min | ? | [dashboard.oxylabs.io](https://dashboard.oxylabs.io/en/registration) | ⏸ not yet | no |
-| **ScrapingBee** `scrapingbee` | search, extract | 1,000 signup credit | ? | [app.scrapingbee.com](https://app.scrapingbee.com/account/register) | ⏸ not yet | no |
 | **cloro** `cloro` | search | 500 credits/month | no | [dashboard.cloro.dev](https://dashboard.cloro.dev) | ✅ live | yes |
 | **SearchApi.io** `searchapi` | search | 100 signup credit | no | [www.searchapi.io](https://www.searchapi.io/signup) | ✅ live | no |
 | **Serper** `serper` | search | 2,500 signup credit | no | [serper.dev](https://serper.dev/signup) | ✅ live | no |

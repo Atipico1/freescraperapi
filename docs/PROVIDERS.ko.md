@@ -2,7 +2,7 @@
 
 [English](PROVIDERS.md)
 
-FreeScraperAPI는 공급자 43곳으로 요청을 보냅니다. 그중 31곳은 2026년 12월 5일에 실제 키로 호출해 확인했습니다. 이 문서는 코드에서 만들어지므로(`uv run python site/providers_doc.py`) `fsa providers`와 같은 내용입니다.
+FreeScraperAPI는 공급자 43곳으로 요청을 보냅니다. 그중 33곳은 2026년 12월 5일에 실제 키로 호출해 확인했습니다. 이 문서는 코드에서 만들어지므로(`uv run python site/providers_doc.py`) `fsa providers`와 같은 내용입니다.
 
 **상태.** ✅ 실제 키로 호출해 확인함. ⏸ 공식 문서와 기록된 응답 기준으로 구현했고 아직 호출하지 않음. ⛔ 제외, 이유를 적음. **카드.** 가입할 때 요구한 것: 없음, 카드, 전화번호, `?`는 확인 안 함. **기본 라우팅.** `spend = free_only`일 때 라우터가 쓰는지 여부. 요금이 나올 수 있거나 무료 한도가 없는 곳은 `--spend allow_paid`가 필요합니다.
 
@@ -13,9 +13,9 @@ FreeScraperAPI는 공급자 43곳으로 요청을 보냅니다. 그중 31곳은 
 | 플랫폼 | profile | posts | post | comments | search | transcript |
 | --- | --- | --- | --- | --- | --- | --- |
 | Instagram | Scrape.ly, SociaVault, TikHub, ToolzerHub, API Direct, Apify | Scrape.ly, SociaVault, TikHub, ToolzerHub, API Direct, Apify | Scrape.ly, Supadata, ToolzerHub, API Direct, Apify | Scrape.ly, SociaVault, API Direct, Apify | API Direct | Supadata |
-| TikTok | Scrape.ly, SociaVault, TikHub, API Direct, Apify, EnsembleData | Scrape.ly, SociaVault, TikHub, API Direct, Apify, EnsembleData | Scrape.ly, SociaVault, Supadata, TikHub, API Direct, Apify, EnsembleData | SociaVault, TikHub, API Direct, Apify, EnsembleData | Scrape.ly, SociaVault, TikHub, API Direct, Apify, EnsembleData | SociaVault, Supadata |
+| TikTok | EnsembleData, Scrape.ly, SociaVault, TikHub, API Direct, Apify | EnsembleData, Scrape.ly, SociaVault, TikHub, API Direct, Apify | EnsembleData, Scrape.ly, SociaVault, Supadata, TikHub, API Direct, Apify | EnsembleData, SociaVault, TikHub, API Direct, Apify | EnsembleData, Scrape.ly, SociaVault, TikHub, API Direct, Apify | SociaVault, Supadata |
 | YouTube | YouTube Data API v3 | Scrape.ly, SociaVault, Apify, YouTube Data API v3 | Scrape.ly, SociaVault, Supadata, Apify, YouTube Data API v3 | YouTube Data API v3 | Scrape.ly, SociaVault, Apify, YouTube Data API v3 | Supadata, Apify |
-| X | Scrape.ly, TikHub, API Direct, Apify, EnsembleData, SocialData.tools | Scrape.ly, TikHub, API Direct, Apify, SocialData.tools | Scrape.ly, Supadata, API Direct, EnsembleData, SocialData.tools | API Direct, SocialData.tools | Scrape.ly, TikHub, API Direct, Apify, SocialData.tools | Supadata |
+| X | EnsembleData, Scrape.ly, TikHub, API Direct, Apify, SocialData.tools | Scrape.ly, TikHub, API Direct, Apify, SocialData.tools | EnsembleData, Scrape.ly, Supadata, API Direct, SocialData.tools | API Direct, SocialData.tools | Scrape.ly, TikHub, API Direct, Apify, SocialData.tools | Supadata |
 | Bluesky | Bluesky public AppView | Bluesky public AppView | Bluesky public AppView | Bluesky public AppView | - | - |
 | Threads | API Direct | API Direct | - | - | API Direct | - |
 | Facebook | - | - | Supadata | - | - | Supadata |
@@ -25,6 +25,7 @@ FreeScraperAPI는 공급자 43곳으로 요청을 보냅니다. 그중 31곳은 
 | 공급자 | 지원 범위 | 무료 한도 | 카드 | 가입 | 상태 | 기본 라우팅 |
 | --- | --- | --- | --- | --- | --- | --- |
 | **Bluesky public AppView** `bluesky` | 소셜: Bluesky | 무제한 · 300/분 | - | 없음 | ✅ 확인함 | 예 |
+| **EnsembleData** `ensembledata` | 소셜: TikTok, X | 50 유닛/일 for a 7-day trial | 없음 | [dashboard.ensembledata.com](https://dashboard.ensembledata.com/register) | ✅ 확인함 | 예 |
 | **Scrape.ly** `scrapely` | 소셜: Instagram, TikTok, YouTube, X | $5/월 | 없음 | [scrape.ly](https://scrape.ly/signup) | ✅ 확인함 | 예 |
 | **SociaVault** `sociavault` | 소셜: Instagram, TikTok, YouTube | 50 가입 크레딧 | 없음 | [sociavault.com](https://sociavault.com/signup) | ✅ 확인함 | 아니요 |
 | **Supadata** `supadata` | 소셜: Instagram, TikTok, YouTube, X, Facebook | 100 크레딧/월 · 60/분 | 없음 | [dash.supadata.ai](https://dash.supadata.ai/signup) | ✅ 확인함 | 예 |
@@ -32,7 +33,6 @@ FreeScraperAPI는 공급자 43곳으로 요청을 보냅니다. 그중 31곳은 
 | **ToolzerHub** `toolzerhub` | 소셜: Instagram | 100 크레딧/월 · 180/분 | 없음 | [toolzerhub.com](https://toolzerhub.com/) | ✅ 확인함 | 예 |
 | **API Direct** `api_direct` | 소셜: Instagram, TikTok, X, Threads | 50 요청/월 엔드포인트당 | ? | [apidirect.io](https://apidirect.io/signup) | ⏸ 미확인 | 아니요 |
 | **Apify** `apify` | 소셜: Instagram, TikTok, YouTube, X | $5/월 | ? | [console.apify.com](https://console.apify.com/sign-up) | ⏸ 미확인 | 예 |
-| **EnsembleData** `ensembledata` | 소셜: TikTok, X | 50 유닛/일 | ? | [dashboard.ensembledata.com](https://dashboard.ensembledata.com/register) | ⏸ 미확인 | 예 |
 | **Monocrawl** `monocrawl` | 검색, 추출, 소셜: Instagram, TikTok, YouTube, X, Threads | 150 가입 크레딧 | - | [www.monocrawl.com](https://www.monocrawl.com/) | ⛔ 서비스 종료 | 아니요 |
 | **SocialData.tools** `socialdata` | 소셜: X | 무제한 · 120/분 | ? | [socialdata.tools](https://socialdata.tools/) | ⏸ 미확인 | 예 |
 | **YouTube Data API v3** `youtube` | 소셜: YouTube | 10,000 유닛/일 | ? | [console.cloud.google.com](https://console.cloud.google.com/) | ⏸ 미확인 | 예 |
@@ -52,6 +52,7 @@ FreeScraperAPI는 공급자 43곳으로 요청을 보냅니다. 그중 31곳은 
 | **ScraperAPI** `scraperapi` | 검색, 추출 | 1,000 크레딧/월 | 없음 | [dashboard.scraperapi.com](https://dashboard.scraperapi.com/signup) | ✅ 확인함 | 예 |
 | **Scrapfly** `scrapfly` | 추출 | 1,000 크레딧/월 | 없음 | [scrapfly.io](https://scrapfly.io/register) | ✅ 확인함 | 예 |
 | **ScrapingAnt** `scrapingant` | 추출 | 10,000 크레딧/월 | 없음 | [app.scrapingant.com](https://app.scrapingant.com/signup) | ✅ 확인함 | 예 |
+| **ScrapingBee** `scrapingbee` | 검색, 추출 | 1,000 가입 크레딧 | 없음 | [app.scrapingbee.com](https://app.scrapingbee.com/account/register) | ✅ 확인함 | 아니요 |
 | **Scrapingdog** `scrapingdog` | 검색, 추출 | 100 가입 크레딧 | 없음 | [api.scrapingdog.com](https://api.scrapingdog.com/register) | ✅ 확인함 | 아니요 |
 | **Steel** `steel` | 추출 | $30 가입 크레딧 · 20/분 | 없음 | [app.steel.dev](https://app.steel.dev) | ✅ 확인함 | 예 |
 | **Tavily** `tavily` | 검색, 추출 | 1,000 크레딧/월 · 100/분 | 없음 | [app.tavily.com](https://app.tavily.com/) | ✅ 확인함 | 예 |
@@ -60,7 +61,6 @@ FreeScraperAPI는 공급자 43곳으로 요청을 보냅니다. 그중 31곳은 
 | **Zyte API** `zyte` | 검색, 추출 | $5 가입 크레딧 · 3,000/분 | 없음 | [app.zyte.com](https://app.zyte.com/account/signup/zyteapi) | ✅ 확인함 | 예 |
 | **HasData** `hasdata` | 검색, 추출 | 1,000 크레딧/월 | ? | [app.hasdata.com](https://app.hasdata.com/sign-up) | ⏸ 미확인 | 예 |
 | **Oxylabs Web Scraper API** `oxylabs` | 검색, 추출 | 기본 무료분 없음(체험은 문의) · 600/분 | ? | [dashboard.oxylabs.io](https://dashboard.oxylabs.io/en/registration) | ⏸ 미확인 | 아니요 |
-| **ScrapingBee** `scrapingbee` | 검색, 추출 | 1,000 가입 크레딧 | ? | [app.scrapingbee.com](https://app.scrapingbee.com/account/register) | ⏸ 미확인 | 아니요 |
 | **cloro** `cloro` | 검색 | 500 크레딧/월 | 없음 | [dashboard.cloro.dev](https://dashboard.cloro.dev) | ✅ 확인함 | 예 |
 | **SearchApi.io** `searchapi` | 검색 | 100 가입 크레딧 | 없음 | [www.searchapi.io](https://www.searchapi.io/signup) | ✅ 확인함 | 아니요 |
 | **Serper** `serper` | 검색 | 2,500 가입 크레딧 | 없음 | [serper.dev](https://serper.dev/signup) | ✅ 확인함 | 아니요 |
