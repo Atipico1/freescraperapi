@@ -34,7 +34,7 @@ def create_app(engine: Engine) -> FastAPI:
         yield
         await engine.aclose()
 
-    app = FastAPI(title="FreeScraperAPI", version="0.1.0", lifespan=lifespan)
+    app = FastAPI(title="FreeScraperAPI", version="0.1.1", lifespan=lifespan)
     token = engine.config.server_token
 
     def auth(request: Request) -> None:

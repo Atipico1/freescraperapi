@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FreeScraperAPI: one router for the free tiers of scraping, search and social APIs</title>
-<meta name="description" content="An open source local router that pools the free tiers of __TOTAL__ web extract, search and social data APIs behind one CLI, HTTP API, MCP server and Python SDK.">
+<title>FreeScraperAPI: social media scraper on the free tiers of your own API keys</title>
+<meta name="description" content="Open source social media scraper for Instagram, TikTok, YouTube, X and Bluesky. It pools the free tiers of __TOTAL__ data APIs behind one CLI, HTTP API, MCP server and Python SDK.">
 <meta property="og:title" content="FreeScraperAPI">
-<meta property="og:description" content="__TOTAL__ scraping, search and social data APIs. One request format.">
+<meta property="og:description" content="Social data from Instagram, TikTok, YouTube, X and Bluesky on the free tiers of your own API keys.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f25c1f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
@@ -85,7 +85,8 @@ h1 .line:nth-child(2) span{animation-delay:.11s}
 .shots img:hover{transform:scale(1.015)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 
-.list{background:var(--acid)}
+.worth{background:var(--acid)}
+.list{background:var(--sage)}
 .list>p{max-width:36ch;margin:24px 0 0 auto;text-align:right}
 table{width:100%;border-collapse:collapse;margin-top:64px;font-size:clamp(1rem,.85rem + .6vw,1.35rem);line-height:1.35}
 th{text-align:left;font-weight:500;padding:0 12px 20px 0}
@@ -140,6 +141,7 @@ footer{background:var(--night);color:var(--night-ink);padding:clamp(88px,10vw,16
  .credit{flex-direction:column;margin-top:64px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .in{opacity:1;transform:none}html{scroll-behavior:auto}}
+section.worth .btn{background:var(--ink)}
 </style>
 </head>
 <body>
@@ -150,16 +152,34 @@ footer{background:var(--night);color:var(--night-ink);padding:clamp(88px,10vw,16
   </div>
   <h1 aria-label="FreeScraperAPI"><span class="line"><span>Free</span></span><span class="line"><span>ScraperAPI</span></span></h1>
   <div class="herofoot">
-    <p>One router for the free tiers of __TOTAL__ web extract, search and social data APIs.</p>
+    <p>Instagram, TikTok, YouTube, X and Bluesky data, on the free tiers of your own API keys.</p>
     <div class="install">
       <div class="cmd" data-ui><pre><code>uv tool install __PKG__
 fsa init</code></pre><button data-copy="uv tool install __PKG__ && fsa init">Copy</button></div>
-      <small>Needs uv. Jina Reader and Bluesky work before you add any key.</small>
+      <small>Needs uv. Bluesky works before you add any key. Page extraction and web search come along too.</small>
     </div>
   </div>
 </header>
 
 <main id="top">
+<section aria-labelledby="social">
+  <h2 id="social" class="in">Social data first</h2>
+  <p class="in" style="max-width:40ch;margin-top:24px">Profiles, posts, comments and video transcripts from one command, one API or your AI agent. You bring the keys. It picks the provider with the most free quota left.</p>
+  <div class="bar" data-ui>
+    <div class="in"><h3>Instagram</h3><p>Profile, posts, comments, search.</p></div>
+    <div class="in"><h3>TikTok</h3><p>Profile, posts, comments, search.</p></div>
+    <div class="in"><h3>YouTube</h3><p>Channel and video data, comments, transcripts.</p></div>
+    <div class="in"><h3>X and Bluesky</h3><p>Profiles and posts. Bluesky needs no key.</p></div>
+  </div>
+</section>
+
+<section class="worth" aria-labelledby="worthh">
+  <h2 id="worthh" class="in">About $49 a month, free</h2>
+  <p class="in" style="max-width:44ch;margin-top:24px">Add the keys and you get about $49 of paid-equivalent usage every month. That is each verified provider's monthly free allowance at its own pay-as-you-go price. It is what the same calls would cost if you bought them, not cash saved.</p>
+  <p class="in" style="max-width:44ch;margin-top:16px">The free social tiers on their own are small, about $6 verified. What the router adds is that all of them stay under their limits and cover each other when one is blocked.</p>
+  <p class="in" style="margin-top:24px"><a class="btn" href="__GH__/blob/main/docs/FREE_TIER_VALUE.md">See the price per provider</a></p>
+</section>
+
 <section aria-labelledby="how">
   <h2 id="how" class="in">One request, four moves</h2>
   <div class="bar" data-ui>
@@ -173,13 +193,14 @@ fsa init</code></pre><button data-copy="uv tool install __PKG__ && fsa init">Cop
 <section class="try" id="try" aria-labelledby="tryh">
   <h2 id="tryh" class="in">Who would answer?</h2>
   <label for="ask" class="in">Type a job: search, extract, or a social platform.</label>
-  <div data-ui class="in"><input id="ask" class="ask" value="search the web" autocomplete="off" spellcheck="false"></div>
+  <div data-ui class="in"><input id="ask" class="ask" value="instagram profile" autocomplete="off" spellcheck="false"></div>
   <div class="trygrid">
     <div class="answer in" id="answer" data-ui aria-live="polite"><p class="note">Turn on JavaScript to try this, or see the provider table below.</p></div>
     <div class="examples in">
-      <button data-q="extract a page">extract a page</button>
-      <button data-q="youtube transcript">youtube transcript</button>
       <button data-q="instagram profile">instagram profile</button>
+      <button data-q="youtube transcript">youtube transcript</button>
+      <button data-q="tiktok posts">tiktok posts</button>
+      <button data-q="extract a page">extract a page</button>
       <button data-q="search the web">search the web</button>
     </div>
   </div>
@@ -187,31 +208,31 @@ fsa init</code></pre><button data-copy="uv tool install __PKG__ && fsa init">Cop
 
 <section class="see" aria-labelledby="seeh">
   <h2 id="seeh" class="in">Watch it run</h2>
-  <video class="in" autoplay muted loop playsinline controls poster="demo.jpg" width="960" height="540" aria-label="Terminal demo: keyless extract, routed search, dry-run ranking, MCP one-liner"><source src="demo.mp4" type="video/mp4"></video>
+  <video class="in" autoplay muted loop playsinline controls poster="demo.jpg" width="960" height="540" aria-label="Terminal demo: a Bluesky profile, an Instagram profile and a YouTube transcript routed to providers, dry-run ranking, MCP one-liner"><source src="demo.mp4" type="video/mp4"></video>
   <div class="ways">
-    <div class="in"><h3>Command line</h3><pre><code>fsa search "llm routers" --limit 5
-fsa extract https://peps.python.org/pep-0020/
+    <div class="in"><h3>Command line</h3><pre><code>fsa social instagram profile natgeo
+fsa social youtube transcript https://youtu.be/jNQXAC9IVRw
 fsa quota --sync</code></pre></div>
     <div class="in"><h3>Your agent, over MCP</h3><pre><code>claude mcp add --scope user \
-  freescraperapi -- fsa mcp</code></pre><p>Four tools: extract, search, social data and remaining quota.</p></div>
+  freescraperapi -- fsa mcp</code></pre><p>Four tools: social data, search, extract and remaining quota.</p></div>
     <div class="in"><h3>HTTP API</h3><pre><code>fsa serve
-curl -X POST localhost:8787/v1/search \
+curl -X POST localhost:8787/v1/social \
   -H 'content-type: application/json' \
-  -d '{"query": "llm routers"}'</code></pre></div>
+  -d '{"platform": "bluesky", "operation": "profile", "target": "bsky.app"}'</code></pre></div>
     <div class="in"><h3>Python</h3><pre><code>from freescraperapi import Client
 
 with Client() as fsa:
-    hits = fsa.search("llm routers", limit=5)</code></pre></div>
+    posts = fsa.social("bluesky", "posts", "bsky.app", limit=5)</code></pre></div>
   </div>
 </section>
 
 <section aria-labelledby="dashh">
   <div class="dash">
-    <div class="in"><h2 id="dashh">Quota at a glance</h2><p><code>fsa serve --open</code> shows what is left, when it resets and who answered each request. The dashboard is in Korean for now.</p></div>
+    <div class="in"><h2 id="dashh">Quota at a glance</h2><p><code>fsa serve --open</code> shows what is left, when it resets and who answered each request. The dashboard is in English, with a switch to Korean. The screenshots use demo data.</p></div>
     <div class="shots">
       <img class="in" src="dashboard-overview.jpg" width="1600" height="1000" loading="lazy" alt="Dashboard: remaining free quota per provider with reset dates">
       <div class="pair">
-        <img class="in" src="dashboard-route.jpg" width="1600" height="1000" loading="lazy" alt="Dashboard: ranking of providers for a trial request">
+        <img class="in" src="dashboard-route.jpg" width="1600" height="1000" loading="lazy" alt="Dashboard: providers ranked for an Instagram profile request">
         <img class="in" src="dashboard-activity.jpg" width="1600" height="1000" loading="lazy" alt="Dashboard: log of recent requests">
       </div>
     </div>
@@ -220,7 +241,7 @@ with Client() as fsa:
 
 <section class="list" id="providers" aria-labelledby="provh">
   <h2 id="provh" class="in">__TOTAL__ providers</h2>
-  <p class="in">__VERIFIED__ were called with a real key on 5 December 2026. The rest are tested against their docs and recorded responses.</p>
+  <p class="in">__VERIFIED__ were called with a real key on 5 December 2026. The rest are tested against their docs and recorded responses. <a href="__GH__/blob/main/docs/PROVIDERS.md">Full details per provider</a>.</p>
   <table>
     <thead><tr><th>Provider</th><th>Does</th><th>Free tier</th><th>Verified</th></tr></thead>
     <tbody>
@@ -235,7 +256,7 @@ __ROWS__
     <details class="in"><summary>Is it really free?</summary><p>The router is MIT licensed. You can call for free whatever each provider's free tier gives your own account.</p></details>
     <details class="in"><summary>Can it charge me?</summary><p>Not by default. Only free tiers are used until you allow paid use and set a monthly cap.</p></details>
     <details class="in"><summary>Where are my keys?</summary><p>On your machine: environment variables, the OS keychain, or an owner-only file where there is no keychain.</p></details>
-    <details class="in"><summary>Do I need a key at all?</summary><p>Not for extracting pages with Jina Reader or reading Bluesky. Web search needs at least one free key.</p></details>
+    <details class="in"><summary>Do I need a key at all?</summary><p>Not for reading Bluesky or extracting pages with Jina Reader. Instagram, TikTok, YouTube, X and web search need at least one free key.</p></details>
     <details class="in"><summary>Can I stack several accounts?</summary><p>No. One key per provider, on purpose. Follow each provider's terms.</p></details>
   </div>
 </section>

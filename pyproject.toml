@@ -1,7 +1,7 @@
 [project]
 name = "freescraperapi"
-version = "0.1.0"
-description = "One router for the free tiers of web extract, search and social data APIs: CLI, HTTP API, MCP server and Python SDK."
+version = "0.1.1"
+description = "Social media scraper on the free tiers of your own API keys: Instagram, TikTok, YouTube, X and Bluesky data, plus web extract and search. CLI, HTTP API, MCP server and Python SDK."
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"

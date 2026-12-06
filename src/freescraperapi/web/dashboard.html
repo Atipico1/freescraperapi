@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -266,40 +266,41 @@ dialog::backdrop { background: rgba(19,20,22,.28); }
   <aside class="side" id="side">
     <div class="brand">
       <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1b6c80"/><path d="M8 10h16M8 16h11M8 22h6" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
-      <div><b>FreeScraperAPI</b><span id="scope">로컬 라우터</span></div>
+      <div><b>FreeScraperAPI</b><span id="scope">Local router</span></div>
     </div>
-    <nav class="nav" aria-label="화면">
-      <button data-go="overview" aria-current="page"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 13.5h12M3.5 11V7M7 11V4M10.5 11V6M14 11V2.5"/></svg>잔량 개요</button>
-      <button data-go="providers"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2.5" width="12" height="4" rx="1"/><rect x="2" y="9.5" width="12" height="4" rx="1"/><path d="M4.5 4.5h.01M4.5 11.5h.01"/></svg>공급자<span class="count num" id="nav-providers"></span></button>
-      <button data-go="activity"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 8h3l2-5 3 10 2-5h3"/></svg>요청 기록</button>
-      <button data-go="route"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="3.5" cy="8" r="1.8"/><circle cx="12.5" cy="3.5" r="1.8"/><circle cx="12.5" cy="12.5" r="1.8"/><path d="M5.2 7.2l5.6-2.8M5.2 8.8l5.6 2.8"/></svg>라우팅 시험</button>
+    <nav class="nav" aria-label="Pages">
+      <button data-go="overview" aria-current="page"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 13.5h12M3.5 11V7M7 11V4M10.5 11V6M14 11V2.5"/></svg>Quota overview</button>
+      <button data-go="providers"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2.5" width="12" height="4" rx="1"/><rect x="2" y="9.5" width="12" height="4" rx="1"/><path d="M4.5 4.5h.01M4.5 11.5h.01"/></svg>Providers<span class="count num" id="nav-providers"></span></button>
+      <button data-go="activity"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 8h3l2-5 3 10 2-5h3"/></svg>Request log</button>
+      <button data-go="route"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="3.5" cy="8" r="1.8"/><circle cx="12.5" cy="3.5" r="1.8"/><circle cx="12.5" cy="12.5" r="1.8"/><path d="M5.2 7.2l5.6-2.8M5.2 8.8l5.6 2.8"/></svg>Route test</button>
     </nav>
     <div class="side-foot">
-      <a href="/docs" target="_blank" rel="noopener">HTTP API 문서</a>
+      <a href="/docs" target="_blank" rel="noopener">HTTP API docs</a>
       <span>CLI <span class="mono">fsa --help</span></span>
+      <span class="lang" role="group" aria-label="Language"><button class="btn link" data-lang="en">English</button> · <button class="btn link" data-lang="ko">한국어</button></span>
       <span id="version">v0.1</span>
     </div>
   </aside>
 
   <header class="top">
-    <button class="btn menu-btn" id="menu" aria-label="메뉴 열기">메뉴</button>
+    <button class="btn menu-btn" id="menu" aria-label="Open menu">Menu</button>
     <div class="search">
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
-      <input id="q" type="search" placeholder="공급자 찾기: 이름, 작업, 플랫폼" aria-label="공급자 찾기">
+      <input id="q" type="search" placeholder="Find a provider: name, task, platform" aria-label="Find a provider">
       <kbd>/</kbd>
     </div>
-    <span class="server"><span class="dot" id="srv-dot"></span><span id="srv">연결 중</span></span>
+    <span class="server"><span class="dot" id="srv-dot"></span><span id="srv">Connecting</span></span>
   </header>
 
   <main class="sheet" id="sheet">
     <!-- overview -->
     <div class="page on" id="page-overview">
       <div class="title-row">
-        <h2 class="ttl">무료 잔량</h2>
+        <h2 class="ttl">Free quota</h2>
         <span class="sub" id="fresh"></span>
         <div class="right">
-          <button class="btn" id="sync" title="공급자가 알려 주는 실제 잔량으로 원장을 맞춥니다">잔량 맞추기</button>
-          <button class="btn" data-refresh>새로 고침</button>
+          <button class="btn" id="sync" title="Match the ledger to the remaining quota each provider reports">Sync quota</button>
+          <button class="btn" data-refresh>Refresh</button>
         </div>
       </div>
       <div id="token-box"></div>
@@ -311,29 +312,29 @@ dialog::backdrop { background: rgba(19,20,22,.28); }
           <div class="kpis" id="kpis"></div>
           <div class="panel ledger">
             <div class="ledger-head">
-              <h2>원장</h2>
-              <span class="muted">다음 요청이 가져갈 수 있는 무료분. 리셋이 가까운 순, 라우터도 이 순서로 먼저 씁니다.</span>
-              <div class="legend"><span><i style="background:var(--text)"></i>쓴 양</span><span><i style="background:repeating-linear-gradient(135deg,var(--muted) 0 2px,transparent 2px 4px)"></i>예약 중</span><span><i style="background:var(--accent-pale)"></i>남은 양</span></div>
+              <h2>Ledger</h2>
+              <span class="muted">Free allowance the next request can draw on. Closest reset first; the router spends in that order too.</span>
+              <div class="legend"><span><i style="background:var(--text)"></i>Used</span><span><i style="background:repeating-linear-gradient(135deg,var(--muted) 0 2px,transparent 2px 4px)"></i>Reserved</span><span><i style="background:var(--accent-pale)"></i>Remaining</span></div>
             </div>
             <div id="ledger"></div>
           </div>
         </div>
       </section>
       <section>
-        <div class="sec-head"><h2>최근 요청</h2><span class="sub" id="recent-sub"></span><div class="right"><button class="btn link" data-go="activity">전체 보기</button></div></div>
+        <div class="sec-head"><h2>Recent requests</h2><span class="sub" id="recent-sub"></span><div class="right"><button class="btn link" data-go="activity">View all</button></div></div>
         <div id="recent"></div>
       </section>
     </div>
 
     <!-- providers -->
     <div class="page" id="page-providers">
-      <div class="title-row"><h2 class="ttl">공급자</h2><span class="sub" id="prov-sub"></span>
-        <div class="right"><button class="btn" data-refresh>새로 고침</button></div></div>
+      <div class="title-row"><h2 class="ttl">Providers</h2><span class="sub" id="prov-sub"></span>
+        <div class="right"><button class="btn" data-refresh>Refresh</button></div></div>
       <div class="tabs" role="tablist" id="ptabs"></div>
       <div class="toolbar">
-        <input type="search" id="pq" placeholder="이름 또는 id" aria-label="공급자 검색">
+        <input type="search" id="pq" placeholder="Name or id" aria-label="Search providers">
         <div class="seg" id="ptask">
-          <button aria-pressed="true" data-t="">전체</button><button aria-pressed="false" data-t="extract">추출</button><button aria-pressed="false" data-t="search">검색</button><button aria-pressed="false" data-t="social">소셜</button>
+          <button aria-pressed="true" data-t="">All</button><button aria-pressed="false" data-t="extract">Extract</button><button aria-pressed="false" data-t="search">Search</button><button aria-pressed="false" data-t="social">Social</button>
         </div>
         <span class="right num" id="pcount"></span>
       </div>
@@ -342,30 +343,30 @@ dialog::backdrop { background: rgba(19,20,22,.28); }
 
     <!-- activity -->
     <div class="page" id="page-activity">
-      <div class="title-row"><h2 class="ttl">요청 기록</h2><span class="sub">이 컴퓨터에서 보낸 최근 요청. 행을 누르면 공급자별 시도와 사용량이 보입니다.</span>
-        <div class="right"><button class="btn" data-refresh>새로 고침</button></div></div>
+      <div class="title-row"><h2 class="ttl">Request log</h2><span class="sub">Recent requests sent from this computer. Click a row to see attempts per provider and usage.</span>
+        <div class="right"><button class="btn" data-refresh>Refresh</button></div></div>
       <div id="atable"></div>
     </div>
 
     <!-- route test -->
     <div class="page" id="page-route">
-      <div class="title-row"><h2 class="ttl">라우팅 시험</h2><span class="sub">요청 하나를 넣고 라우터가 어느 공급자를 어떤 순서로 고르는지 봅니다.</span></div>
+      <div class="title-row"><h2 class="ttl">Route test</h2><span class="sub">Enter a request and see which providers the router picks, and in what order.</span></div>
       <div class="route">
         <form class="panel form" id="rform">
-          <div class="seg" id="rtask"><button type="button" aria-pressed="true" data-t="search">검색</button><button type="button" aria-pressed="false" data-t="extract">추출</button><button type="button" aria-pressed="false" data-t="social">소셜</button></div>
+          <div class="seg" id="rtask"><button type="button" aria-pressed="true" data-t="search">Search</button><button type="button" aria-pressed="false" data-t="extract">Extract</button><button type="button" aria-pressed="false" data-t="social">Social</button></div>
           <div id="rfields"></div>
           <div class="row2">
-            <div class="field"><label for="rstrategy">전략</label><select id="rstrategy"><option value="balanced">균형</option><option value="cheapest">최저 비용</option><option value="quality">품질</option><option value="fastest">속도</option></select></div>
-            <div class="field"><label for="rspend">지출 허용</label><select id="rspend"><option value="free_only">무료분만</option><option value="allow_signup_credit">가입 크레딧까지</option><option value="allow_paid">실제 결제까지</option></select></div>
+            <div class="field"><label for="rstrategy">Strategy</label><select id="rstrategy"><option value="balanced">Balanced</option><option value="cheapest">Cheapest</option><option value="quality">Quality</option><option value="fastest">Fastest</option></select></div>
+            <div class="field"><label for="rspend">Spend</label><select id="rspend"><option value="free_only">Free tier only</option><option value="allow_signup_credit">Up to signup credit</option><option value="allow_paid">Up to real payment</option></select></div>
           </div>
           <div class="actions">
-            <button class="btn primary" type="submit">순위 보기</button>
-            <button class="btn" type="button" id="rrun">실제로 실행</button>
+            <button class="btn primary" type="submit">Show ranking</button>
+            <button class="btn" type="button" id="rrun">Run for real</button>
           </div>
-          <p class="hint">순위 보기는 공급자를 부르지 않습니다. 실제로 실행은 고른 공급자의 무료분을 씁니다.</p>
+          <p class="hint">Show ranking calls no provider. Run for real uses the free allowance of the chosen provider.</p>
         </form>
         <div>
-          <div class="panel rank" id="rank"><div class="empty"><b>아직 순위가 없습니다</b>왼쪽에서 요청을 넣고 순위 보기를 누르세요.</div></div>
+          <div class="panel rank" id="rank"><div class="empty"><b>No ranking yet</b>Enter a request on the left and press Show ranking.</div></div>
           <div class="panel" id="rresult" style="margin-top:var(--gap)" hidden></div>
         </div>
       </div>
@@ -379,17 +380,20 @@ dialog::backdrop { background: rgba(19,20,22,.28); }
 <script>
 const stored = (p) => p.key === "keychain" || p.key === "file";
 "use strict";
+const LANG = (() => { try { const q = new URLSearchParams(location.search).get("lang"); if (q === "ko" || q === "en") localStorage.setItem("fsa-lang", q); return localStorage.getItem("fsa-lang") === "ko" ? "ko" : "en"; } catch { return "en"; } })();
+const L = (en, ko) => LANG === "ko" ? ko : en;
+const LOC = L("en-US", "ko-KR");
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const TASK = {extract: "추출", search: "검색", social: "소셜"};
-const UNIT = {request: "회", credit: "크레딧", usd: "달러", record: "건", second: "초", unit: "유닛"};
-const PERIOD = {month: "월", day: "일", once: "1회성", minute: "분", hour: "시간"};
-const SPEND = {free: "무료", signup_credit: "가입 크레딧", paid: "유료"};
-const OUTCOME = {ok: "성공", quota_exhausted: "한도 소진", rate_limited: "속도 제한", transient: "일시 오류", empty: "빈 결과",
-  not_found: "대상 없음", invalid: "잘못된 입력", auth: "키 거부", uncertain: "과금 불확실", skipped: "예약 거절"};
-const CODE = {invalid_input: "잘못된 입력", blocked_target: "차단된 주소", not_found: "대상 없음", no_route: "고를 공급자 없음",
-  all_failed: "모두 실패", deadline: "시간 초과", auth: "키 거부"};
+const TASK = {extract: L("Extract", "추출"), search: L("Search", "검색"), social: L("Social", "소셜")};
+const UNIT = {request: L("req", "회"), credit: L("credits", "크레딧"), usd: L("USD", "달러"), record: L("records", "건"), second: L("s", "초"), unit: L("units", "유닛")};
+const PERIOD = {month: L("month", "월"), day: L("day", "일"), once: L("one-time", "1회성"), minute: L("minute", "분"), hour: L("hour", "시간")};
+const SPEND = {free: L("Free", "무료"), signup_credit: L("Signup credit", "가입 크레딧"), paid: L("Paid", "유료")};
+const OUTCOME = {ok: L("ok", "성공"), quota_exhausted: L("quota exhausted", "한도 소진"), rate_limited: L("rate limited", "속도 제한"), transient: L("transient error", "일시 오류"), empty: L("empty result", "빈 결과"),
+  not_found: L("not found", "대상 없음"), invalid: L("invalid input", "잘못된 입력"), auth: L("key rejected", "키 거부"), uncertain: L("billing uncertain", "과금 불확실"), skipped: L("reservation refused", "예약 거절")};
+const CODE = {invalid_input: L("invalid input", "잘못된 입력"), blocked_target: L("blocked address", "차단된 주소"), not_found: L("not found", "대상 없음"), no_route: L("no provider", "고를 공급자 없음"),
+  all_failed: L("all failed", "모두 실패"), deadline: L("timed out", "시간 초과"), auth: L("key rejected", "키 거부")};
 const RATE = new Set(["minute", "hour"]);
 const REASONS = [
   [/^no API key$/, "키 없음"], [/^(\S+) not offered$/, "$1 미지원"], [/^not the requested provider$/, "요청에서 고른 공급자가 아님"], [/^not in allow list$/, "허용 목록에 없음"],
@@ -399,8 +403,16 @@ const REASONS = [
 ];
 const WORDS = {free_only: "무료분만", allow_signup_credit: "가입 크레딧까지", allow_paid: "실제 결제까지", signup_credit: "가입 크레딧", paid: "유료", free: "무료",
   search: "검색", extract: "추출", social: "소셜", credits: "크레딧"};
-const reasonKo = r => { r = r || ""; for (const [re, ko] of REASONS) if (re.test(r)) { r = r.replace(re, ko); break; }
+const reasonKo = r => { r = r || ""; if (LANG !== "ko") return r; for (const [re, ko] of REASONS) if (re.test(r)) { r = r.replace(re, ko); break; }
   return r.replace(/\b(free_only|allow_signup_credit|allow_paid|signup_credit|paid|free|search|extract|social|credits)\b/g, w => WORDS[w]); };
+const KO_STATIC = {"Local router": "로컬 라우터", "Quota overview": "잔량 개요", "Providers": "공급자", "Request log": "요청 기록", "Route test": "라우팅 시험", "HTTP API docs": "HTTP API 문서", "Menu": "메뉴", "Open menu": "메뉴 열기", "Pages": "화면", "Find a provider: name, task, platform": "공급자 찾기: 이름, 작업, 플랫폼", "Find a provider": "공급자 찾기", "Connecting": "연결 중", "Free quota": "무료 잔량", "Match the ledger to the remaining quota each provider reports": "공급자가 알려 주는 실제 잔량으로 원장을 맞춥니다", "Sync quota": "잔량 맞추기", "Refresh": "새로 고침", "Ledger": "원장", "Free allowance the next request can draw on. Closest reset first; the router spends in that order too.": "다음 요청이 가져갈 수 있는 무료분. 리셋이 가까운 순, 라우터도 이 순서로 먼저 씁니다.", "Used": "쓴 양", "Reserved": "예약 중", "Remaining": "남은 양", "Recent requests": "최근 요청", "View all": "전체 보기", "Name or id": "이름 또는 id", "Search providers": "공급자 검색", "All": "전체", "Extract": "추출", "Search": "검색", "Social": "소셜", "Recent requests sent from this computer. Click a row to see attempts per provider and usage.": "이 컴퓨터에서 보낸 최근 요청. 행을 누르면 공급자별 시도와 사용량이 보입니다.", "Enter a request and see which providers the router picks, and in what order.": "요청 하나를 넣고 라우터가 어느 공급자를 어떤 순서로 고르는지 봅니다.", "Strategy": "전략", "Balanced": "균형", "Cheapest": "최저 비용", "Quality": "품질", "Fastest": "속도", "Spend": "지출 허용", "Free tier only": "무료분만", "Up to signup credit": "가입 크레딧까지", "Up to real payment": "실제 결제까지", "Show ranking": "순위 보기", "Run for real": "실제로 실행", "Show ranking calls no provider. Run for real uses the free allowance of the chosen provider.": "순위 보기는 공급자를 부르지 않습니다. 실제로 실행은 고른 공급자의 무료분을 씁니다.", "No ranking yet": "아직 순위가 없습니다", "Enter a request on the left and press Show ranking.": "왼쪽에서 요청을 넣고 순위 보기를 누르세요."};
+function translateStatic() {
+  document.documentElement.lang = "ko";
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let nd = w.nextNode(); nd; nd = w.nextNode()) { const k = nd.nodeValue.trim(); if (KO_STATIC[k]) nd.nodeValue = nd.nodeValue.replace(k, KO_STATIC[k]); }
+  for (const el of document.querySelectorAll("[placeholder],[aria-label],[title]")) for (const a of ["placeholder", "aria-label", "title"]) { const v = el.getAttribute(a); if (v && KO_STATIC[v]) el.setAttribute(a, KO_STATIC[v]); }
+}
+if (LANG === "ko") translateStatic();
 const state = {providers: [], quota: [], requests: [], ptab: "all", ptask: "", pq: "", open: null, rtask: "search", ok: true};
 
 /* ---------- API ---------- */
@@ -409,15 +421,15 @@ async function api(path, opts = {}) {
   const headers = {"content-type": "application/json", ...(opts.headers || {})};
   if (token()) headers.authorization = "Bearer " + token();
   const res = await fetch(path, {...opts, headers});
-  if (res.status === 401) { showToken(); throw new Error("토큰이 필요합니다"); }
+  if (res.status === 401) { showToken(); throw new Error(L("A token is required", "토큰이 필요합니다")); }
   const body = await res.json().catch(() => ({}));
   if (!res.ok && !("ok" in body)) throw new Error(body.detail || res.statusText);
   return body;
 }
 function showToken() {
-  $("#token-box").innerHTML = `<div class="notice">이 서버는 토큰을 요구합니다.
+  $("#token-box").innerHTML = `<div class="notice">${L("This server requires a token.", "이 서버는 토큰을 요구합니다.")}
     <form id="tokf" style="display:flex;gap:8px;margin-top:8px"><input class="mono" id="tok" type="password" placeholder="FSA_SERVER_TOKEN" style="flex:1;height:32px;border:1px solid var(--control);border-radius:6px;padding:0 10px">
-    <button class="btn primary">저장</button></form></div>`;
+    <button class="btn primary">${L("Save", "저장")}</button></form></div>`;
   $("#tokf").onsubmit = e => { e.preventDefault(); try { localStorage.setItem("fsa-token", $("#tok").value.trim()); } catch {} $("#token-box").innerHTML = ""; load(); };
 }
 
@@ -425,17 +437,18 @@ function showToken() {
 function n(v, digits) {
   if (v === null || v === undefined) return "∞";
   const x = Number(v);
-  if (digits !== undefined) return x.toLocaleString("ko-KR", {minimumFractionDigits: digits, maximumFractionDigits: digits});
-  return x.toLocaleString("ko-KR", {maximumFractionDigits: x < 10 && x % 1 ? 2 : 0});
+  if (digits !== undefined) return x.toLocaleString(LOC, {minimumFractionDigits: digits, maximumFractionDigits: digits});
+  return x.toLocaleString(LOC, {maximumFractionDigits: x < 10 && x % 1 ? 2 : 0});
 }
 function amount(v, unit) { return unit === "usd" ? "$" + n(v, 2) : n(v); }
 function rel(iso) {
   if (!iso) return "";
   const ms = new Date(iso) - Date.now(), abs = Math.abs(ms), m = 60e3, h = 60 * m, d = 24 * h;
-  const t = abs < h ? Math.max(1, Math.round(abs / m)) + "분" : abs < 2 * d ? Math.round(abs / h) + "시간" : Math.round(abs / d) + "일";
-  return ms >= 0 ? t + " 뒤" : t + " 전";
+  const num = abs < h ? Math.max(1, Math.round(abs / m)) : abs < 2 * d ? Math.round(abs / h) : Math.round(abs / d);
+  const t = LANG === "ko" ? num + (abs < h ? "분" : abs < 2 * d ? "시간" : "일") : num + (abs < h ? " min" : abs < 2 * d ? " h" : " d");
+  return LANG === "ko" ? (ms >= 0 ? t + " 뒤" : t + " 전") : (ms >= 0 ? "in " + t : t + " ago");
 }
-function day(iso) { const d = new Date(iso); return `${d.getMonth() + 1}월 ${d.getDate()}일`; }
+function day(iso) { const d = new Date(iso); return LANG === "ko" ? `${d.getMonth() + 1}월 ${d.getDate()}일` : d.toLocaleDateString("en-US", {month: "short", day: "numeric"}); }
 function clock(iso) { const d = new Date(iso); const hms = [d.getHours(), d.getMinutes(), d.getSeconds()].map(x => String(x).padStart(2, "0")).join(":"); if (d.toDateString() === new Date().toDateString()) return hms; return `${d.getMonth() + 1}/${d.getDate()} ${hms}`; return d.toLocaleString("ko-KR", {month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false}); }
 const pname = id => (state.providers.find(p => p.id === id) || {}).name || id;
 
@@ -447,11 +460,11 @@ function mainLimit(p) {
 function rateLimit(p) { return p.limits.find(l => RATE.has(l.period)) || null; }
 function usable(p) { return p.enabled && (!p.needs_key || p.key) && !p.cooldown; }
 function barHTML(l) {
-  if (!l || l.cap === null) return `<div class="bar inf" title="한도 없음"></div>`;
+  if (!l || l.cap === null) return `<div class="bar inf" title="${L("No limit", "한도 없음")}"></div>`;
   const cap = Number(l.cap) || 1, used = Math.min(100, Number(l.used) / cap * 100), held = Math.min(100 - used, Number(l.reserved) / cap * 100);
   const left = Number(l.remaining) / cap;
   const cls = left <= 0 ? "empty" : left < 0.15 ? "low" : "";
-  return `<div class="bar ${cls}" role="img" aria-label="${n(l.remaining)} / ${n(l.cap)} 남음"><span class="used" style="width:${used}%"></span><span class="held" style="width:${held}%"></span></div>`;
+  return `<div class="bar ${cls}" role="img" aria-label="${n(l.remaining)} / ${n(l.cap)} ${L("left", "남음")}"><span class="used" style="width:${used}%"></span><span class="held" style="width:${held}%"></span></div>`;
 }
 
 /* ---------- load ---------- */
@@ -460,9 +473,9 @@ async function load() {
     const [providers, quota, requests] = await Promise.all([api("/v1/providers"), api("/v1/quota"), api("/v1/requests?limit=200")]);
     Object.assign(state, {providers, quota, requests, ok: true});
     $("#srv").textContent = location.host; $("#srv-dot").classList.remove("off");
-    $("#fresh").textContent = "방금 갱신";
+    $("#fresh").textContent = L("Just updated", "방금 갱신");
   } catch (e) {
-    state.ok = false; $("#srv").textContent = "연결 안 됨"; $("#srv-dot").classList.add("off");
+    state.ok = false; $("#srv").textContent = L("Not connected", "연결 안 됨"); $("#srv-dot").classList.add("off");
     $("#fresh").textContent = e.message;
   }
   render();
@@ -474,7 +487,7 @@ function render() {
 /* ---------- overview ---------- */
 function renderOverview() {
   const P = state.providers;
-  if (!P.length) { $("#kpis").innerHTML = ""; $("#ledger").innerHTML = `<div class="empty"><b>공급자 정보를 못 읽었습니다</b>서버가 켜져 있는지 확인하세요: <span class="mono">fsa serve</span></div>`; return; }
+  if (!P.length) { $("#kpis").innerHTML = ""; $("#ledger").innerHTML = `<div class="empty"><b>${L("Could not read providers", "공급자 정보를 못 읽었습니다")}</b>${L("Check that the server is running:", "서버가 켜져 있는지 확인하세요:")} <span class="mono">fsa serve</span></div>`; return; }
   const keyed = P.filter(p => p.needs_key && p.key).length;
   const live = P.filter(usable);
   const byTask = t => live.filter(p => p.tasks.includes(t)).length;
@@ -484,11 +497,11 @@ function renderOverview() {
   const budget = state.quota.find(q => q.provider === "budget");
   const cooling = P.filter(p => p.cooldown);
   $("#kpis").innerHTML = [
-    ["지금 쓸 수 있는 공급자", `${live.length}<small>/ ${P.length}곳</small>`, `추출 ${byTask("extract")} · 검색 ${byTask("search")} · 소셜 ${byTask("social")}`],
-    ["넣은 키", `${keyed}<small>개</small>`, `키 없이 되는 곳 ${P.filter(p => !p.needs_key).length}곳`],
-    ["오늘 요청", `${todays.length}<small>건</small>`, todays.length ? `캐시 ${todays.filter(r => r.cached).length}건 포함` : "오늘 보낸 요청 없음"],
-    ["최근 성공률", okRate === null ? `<span class="dash">—</span>` : `${Math.round(okRate * 100)}<small>%</small>`, last.length ? `최근 ${last.length}건 기준` : "기록 없음"],
-    ["이번 달 실제 결제", budget ? `$${n(budget.used, 2)}<small>/ $${n(budget.cap, 2)}</small>` : `<span class="dash">—</span>`, cooling.length ? `쉬는 중 ${cooling.length}곳` : "결제 상한은 config.toml"],
+    [L("Providers ready", "지금 쓸 수 있는 공급자"), `${live.length}<small>/ ${P.length}</small>`, `${TASK.extract} ${byTask("extract")} · ${TASK.search} ${byTask("search")} · ${TASK.social} ${byTask("social")}`],
+    [L("Keys added", "넣은 키"), `${keyed}`, L(`${P.filter(p => !p.needs_key).length} work without a key`, `키 없이 되는 곳 ${P.filter(p => !p.needs_key).length}곳`)],
+    [L("Requests today", "오늘 요청"), `${todays.length}`, todays.length ? L(`${todays.filter(r => r.cached).length} cached`, `캐시 ${todays.filter(r => r.cached).length}건 포함`) : L("None sent today", "오늘 보낸 요청 없음")],
+    [L("Recent success rate", "최근 성공률"), okRate === null ? `<span class="dash">—</span>` : `${Math.round(okRate * 100)}<small>%</small>`, last.length ? L(`last ${last.length} requests`, `최근 ${last.length}건 기준`) : L("No history", "기록 없음")],
+    [L("Real spend this month", "이번 달 실제 결제"), budget ? `$${n(budget.used, 2)}<small>/ $${n(budget.cap, 2)}</small>` : `<span class="dash">—</span>`, cooling.length ? L(`${cooling.length} cooling down`, `쉬는 중 ${cooling.length}곳`) : L("Cap is set in config.toml", "결제 상한은 config.toml")],
   ].map(([l, v, note]) => `<div class="kpi"><div class="label">${l}</div><div class="value num">${v}</div><div class="note">${note}</div></div>`).join("");
 
   // the ledger
@@ -497,30 +510,30 @@ function renderOverview() {
   $("#ledger").innerHTML = rows.length ? rows.map(({p, l, r}) => {
     const soon = l && l.resets_at && new Date(l.resets_at) - Date.now() < 7 * 864e5 && Number(l.remaining) > 0;
     const fig = !l || l.cap === null
-      ? `<span class="muted">한도 없음${r ? ` · ${PERIOD[r.period]}당 ${n(r.cap)}회` : ""}</span>`
+      ? `<span class="muted">${L("No limit", "한도 없음")}${r ? L(` · ${n(r.cap)} per ${PERIOD[r.period]}`, ` · ${PERIOD[r.period]}당 ${n(r.cap)}회`) : ""}</span>`
       : `<span class="num">${amount(l.remaining, l.unit)}</span> <small class="num">/ ${amount(l.cap, l.unit)} ${l.unit === "usd" ? "" : UNIT[l.unit]}</small>`;
-    const reset = !l ? "" : l.period === "once" ? "리셋 없음" : `${rel(l.resets_at)} 리셋 · ${day(l.resets_at)}`;
+    const reset = !l ? "" : l.period === "once" ? L("No reset", "리셋 없음") : L(`resets ${rel(l.resets_at)} · ${day(l.resets_at)}`, `${rel(l.resets_at)} 리셋 · ${day(l.resets_at)}`);
     return `<div class="lrow click" data-p="${esc(p.id)}" role="button" tabindex="0">
-      <div class="who"><b>${esc(p.name)}</b><span>${l ? `${SPEND[l.spend]} · ${PERIOD[l.period]} 한도` : "키 없이 사용"}${l && l.observed_at ? " · 동기화됨" : ""}</span></div>
+      <div class="who"><b>${esc(p.name)}</b><span>${l ? L(`${SPEND[l.spend]} · per ${PERIOD[l.period]}`, `${SPEND[l.spend]} · ${PERIOD[l.period]} 한도`) : L("No key needed", "키 없이 사용")}${l && l.observed_at ? L(" · synced", " · 동기화됨") : ""}</span></div>
       <div class="tasks pills">${p.tasks.map(t => `<span class="pill">${TASK[t]}</span>`).join("")}</div>
       <div class="bar-cell">${barHTML(l)}</div>
       <div class="fig">${fig}</div>
       <div class="reset ${soon ? "soon" : ""}">${reset}</div></div>`;
-  }).join("") : `<div class="empty"><b>지금 쓸 수 있는 공급자가 없습니다</b>공급자 화면에서 키를 넣으세요.</div>`;
+  }).join("") : `<div class="empty"><b>${L("No provider is ready", "지금 쓸 수 있는 공급자가 없습니다")}</b>${L("Add a key on the Providers page.", "공급자 화면에서 키를 넣으세요.")}</div>`;
   $$("#ledger .lrow").forEach(el => { el.onclick = () => openProvider(el.dataset.p); el.onkeydown = e => e.key === "Enter" && openProvider(el.dataset.p); });
 
   // getting started, until the router has a few keyed providers
   const hasReq = state.requests.length > 0, synced = state.quota.some(q => q.observed_at);
   $("#start-sec").hidden = keyed >= 4 && hasReq;
   $("#start").innerHTML = [
-    ["키 넣기", `무료 한도가 큰 곳부터. 공급자 화면이나 <code>fsa keys setup</code>`, keyed >= 4, `${keyed}개 넣음`],
-    ["잔량 맞추기", `공급자가 알려 주는 실제 잔량으로 원장을 맞춥니다. 위 버튼이나 <code>fsa quota --sync</code>`, synced, "동기화됨"],
-    ["첫 요청", `라우팅 시험 화면이나 <code>fsa search "질문"</code>`, hasReq, `${state.requests.length}건`],
-    ["에이전트에 연결", `MCP 서버 <code>fsa mcp</code>, SDK <code>from freescraperapi import Client</code>`, false, ""],
+    [L("Add keys", "키 넣기"), L(`Start with the biggest free tiers. Use the Providers page or <code>fsa keys setup</code>`, `무료 한도가 큰 곳부터. 공급자 화면이나 <code>fsa keys setup</code>`), keyed >= 4, L(`${keyed} added`, `${keyed}개 넣음`)],
+    [L("Sync quota", "잔량 맞추기"), L(`Match the ledger to what providers report. Use the button above or <code>fsa quota --sync</code>`, `공급자가 알려 주는 실제 잔량으로 원장을 맞춥니다. 위 버튼이나 <code>fsa quota --sync</code>`), synced, L("Synced", "동기화됨")],
+    [L("First request", "첫 요청"), L(`Use the Route test page or <code>fsa social bluesky posts bsky.app</code>`, `라우팅 시험 화면이나 <code>fsa social bluesky posts bsky.app</code>`), hasReq, L(`${state.requests.length} sent`, `${state.requests.length}건`)],
+    [L("Connect your agent", "에이전트에 연결"), L(`MCP server <code>fsa mcp</code>, SDK <code>from freescraperapi import Client</code>`, `MCP 서버 <code>fsa mcp</code>, SDK <code>from freescraperapi import Client</code>`), false, ""],
   ].map(([t, d, done, note]) => `<div><b>${t}</b><p>${d}</p>${done ? `<span class="done">${note}</span>` : ""}</div>`).join("");
 
   // recent requests
-  $("#recent-sub").textContent = state.requests.length ? `모두 ${n(state.requests.length)}건 중 5건` : "";
+  $("#recent-sub").textContent = state.requests.length ? L(`5 of ${n(state.requests.length)}`, `모두 ${n(state.requests.length)}건 중 5건`) : "";
   $("#recent").innerHTML = requestTable(state.requests.slice(0, 5), false);
   bindRequestRows($("#recent"));
 }
@@ -528,7 +541,7 @@ function renderOverview() {
 /* ---------- providers ---------- */
 function renderProviders() {
   const P = state.providers;
-  const groups = {all: ["전체", P], live: ["사용 가능", P.filter(usable)], need: ["키 필요", P.filter(p => p.needs_key && !p.key)], cool: ["쉬는 중", P.filter(p => p.cooldown)]};
+  const groups = {all: [L("All", "전체"), P], live: [L("Ready", "사용 가능"), P.filter(usable)], need: [L("Needs key", "키 필요"), P.filter(p => p.needs_key && !p.key)], cool: [L("Cooling down", "쉬는 중"), P.filter(p => p.cooldown)]};
   $("#ptabs").innerHTML = Object.entries(groups).map(([k, [label, list]]) =>
     `<button role="tab" aria-selected="${state.ptab === k}" data-k="${k}">${label}<span class="n num">${list.length}</span></button>`).join("");
   $$("#ptabs button").forEach(b => b.onclick = () => { state.ptab = b.dataset.k; renderProviders(); });
@@ -536,20 +549,20 @@ function renderProviders() {
   const list = groups[state.ptab][1].filter(p =>
     (!state.ptask || p.tasks.includes(state.ptask)) &&
     (!q || p.name.toLowerCase().includes(q) || p.id.includes(q) || p.social.some(s => s.includes(q)) || p.tasks.some(t => TASK[t].includes(q) || t.includes(q))));
-  $("#pcount").textContent = `${list.length}곳`;
-  $("#prov-sub").textContent = `${P.length}곳 중 ${P.filter(usable).length}곳 사용 가능`;
-  if (!list.length) { $("#ptable").innerHTML = `<div class="empty"><b>맞는 공급자가 없습니다</b>검색어나 작업 필터를 바꿔 보세요.</div>`; return; }
-  $("#ptable").innerHTML = `<table><thead><tr><th>공급자</th><th>작업</th><th>키</th><th class="num">무료 잔량</th><th class="hide-md">리셋</th><th class="num hide-sm">성공률</th><th class="num hide-sm">응답</th></tr></thead><tbody>${
+  $("#pcount").textContent = L(`${list.length} shown`, `${list.length}곳`);
+  $("#prov-sub").textContent = L(`${P.filter(usable).length} of ${P.length} ready`, `${P.length}곳 중 ${P.filter(usable).length}곳 사용 가능`);
+  if (!list.length) { $("#ptable").innerHTML = `<div class="empty"><b>${L("No matching provider", "맞는 공급자가 없습니다")}</b>${L("Change the search or the task filter.", "검색어나 작업 필터를 바꿔 보세요.")}</div>`; return; }
+  $("#ptable").innerHTML = `<table><thead><tr><th>${L("Provider", "공급자")}</th><th>${L("Tasks", "작업")}</th><th>${L("Key", "키")}</th><th class="num">${L("Free quota", "무료 잔량")}</th><th class="hide-md">${L("Reset", "리셋")}</th><th class="num hide-sm">${L("Success", "성공률")}</th><th class="num hide-sm">${L("Latency", "응답")}</th></tr></thead><tbody>${
     list.map(p => {
       const l = mainLimit(p);
-      const key = !p.needs_key ? `<span class="muted">필요 없음</span>` : p.key ? `<span class="pill ok">${p.key === "keychain" ? "키체인" : p.key === "file" ? "키 파일" : "환경 변수"}</span>` : `<button class="btn link" data-key="${esc(p.id)}">키 넣기</button>`;
-      const status = !p.enabled ? `<span class="pill">꺼짐</span>` : p.cooldown ? `<span class="pill warn" title="${esc(p.cooldown)}">쉬는 중</span>` : "";
-      const left = !l ? `<span class="muted">한도 없음</span>` : l.cap === null ? `<span class="muted">한도 없음</span>`
+      const key = !p.needs_key ? `<span class="muted">${L("Not needed", "필요 없음")}</span>` : p.key ? `<span class="pill ok">${p.key === "keychain" ? L("Keychain", "키체인") : p.key === "file" ? L("Key file", "키 파일") : L("Env var", "환경 변수")}</span>` : `<button class="btn link" data-key="${esc(p.id)}">${L("Add key", "키 넣기")}</button>`;
+      const status = !p.enabled ? `<span class="pill">${L("Off", "꺼짐")}</span>` : p.cooldown ? `<span class="pill warn" title="${esc(p.cooldown)}">${L("Cooling down", "쉬는 중")}</span>` : "";
+      const left = !l ? `<span class="muted">${L("No limit", "한도 없음")}</span>` : l.cap === null ? `<span class="muted">${L("No limit", "한도 없음")}</span>`
         : `<div class="mini">${barHTML(l)}<span class="num">${amount(l.remaining, l.unit)} <small class="muted">/ ${amount(l.cap, l.unit)}${l.unit === "usd" ? "" : " " + UNIT[l.unit]}</small></span></div>`;
-      const reset = !l ? `<span class="dash">—</span>` : l.period === "once" ? `<span class="muted">가입 크레딧</span>` : `<span class="muted">${rel(l.resets_at)}</span>`;
+      const reset = !l ? `<span class="dash">—</span>` : l.period === "once" ? `<span class="muted">${L("Signup credit", "가입 크레딧")}</span>` : `<span class="muted">${rel(l.resets_at)}</span>`;
       const seen = p.latency_ms !== null || p.health < 1;
       return `<tr class="click" data-p="${esc(p.id)}">
-        <td class="pid"><b>${esc(p.name)}</b><span class="mono">${esc(p.id)}</span> ${p.verified ? `<span class="pill accent" title="실제 키로 호출해 확인함">검증됨</span>` : ""} ${status}</td>
+        <td class="pid"><b>${esc(p.name)}</b><span class="mono">${esc(p.id)}</span> ${p.verified ? `<span class="pill accent" title="${L("Called with a real key", "실제 키로 호출해 확인함")}">${L("Verified", "검증됨")}</span>` : ""} ${status}</td>
         <td><div class="pills">${p.tasks.map(t => `<span class="pill">${TASK[t]}</span>`).join("")}</div></td>
         <td>${key}</td><td class="num">${left}</td><td class="hide-md">${reset}</td>
         <td class="num hide-sm">${seen ? Math.round(p.health * 100) + "%" : `<span class="dash">—</span>`}</td>
@@ -563,23 +576,23 @@ function openProvider(id, focusKey) {
   const p = state.providers.find(x => x.id === id); if (!p) return;
   const limits = p.limits.map(l => `<tr><td>${PERIOD[l.period]} · ${SPEND[l.spend]}<span class="mono muted"> ${esc(l.limit_id)}</span></td>
     <td class="num">${l.cap === null ? "∞" : amount(l.remaining, l.unit) + ` <small class="muted">/ ${amount(l.cap, l.unit)}</small>`}</td>
-    <td class="num">${n(l.reserved)}</td><td>${l.period === "once" ? `<span class="muted">없음</span>` : `<span class="muted">${rel(l.resets_at)}</span>`}</td></tr>`).join("");
-  const links = [["가입", p.signup_url], ["키 발급", p.key_url]].filter(x => x[1]).map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t} ↗</a>`).join(" · ");
-  $("#dlg").innerHTML = `<div class="dlg-head"><div><h2>${esc(p.name)}</h2><div class="muted"><span class="mono">${esc(p.id)}</span> · ${p.verified ? "실제 키로 확인함" : "문서 기준 구현, 실제 호출 확인 전"}</div></div>
-      <button class="btn x" id="dlgx" aria-label="닫기">닫기</button></div>
+    <td class="num">${n(l.reserved)}</td><td>${l.period === "once" ? `<span class="muted">${L("none", "없음")}</span>` : `<span class="muted">${rel(l.resets_at)}</span>`}</td></tr>`).join("");
+  const links = [[L("Sign up", "가입"), p.signup_url], [L("Get a key", "키 발급"), p.key_url]].filter(x => x[1]).map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t} ↗</a>`).join(" · ");
+  $("#dlg").innerHTML = `<div class="dlg-head"><div><h2>${esc(p.name)}</h2><div class="muted"><span class="mono">${esc(p.id)}</span> · ${p.verified ? L("Verified with a real key", "실제 키로 확인함") : L("Built from the docs, not yet called with a real key", "문서 기준 구현, 실제 호출 확인 전")}</div></div>
+      <button class="btn x" id="dlgx" aria-label="${L("Close", "닫기")}">${L("Close", "닫기")}</button></div>
     <div class="dlg-body">
       <dl class="kv">
-        <dt>작업</dt><dd>${p.tasks.map(t => `${TASK[t]} <span class="muted">품질 ${Math.round((p.quality[t] || 0) * 100)}</span>`).join(" · ")}</dd>
-        ${p.social.length ? `<dt>소셜</dt><dd>${p.social.map(esc).join(", ")}</dd>` : ""}
-        <dt>상태</dt><dd>${!p.enabled ? "설정에서 꺼짐" : p.cooldown ? "쉬는 중 · " + esc(p.cooldown) : usable(p) ? "사용 가능" : "키 필요"}</dd>
-        ${links ? `<dt>링크</dt><dd>${links}</dd>` : ""}
+        <dt>${L("Tasks", "작업")}</dt><dd>${p.tasks.map(t => `${TASK[t]} <span class="muted">${L("quality", "품질")} ${Math.round((p.quality[t] || 0) * 100)}</span>`).join(" · ")}</dd>
+        ${p.social.length ? `<dt>${L("Social", "소셜")}</dt><dd>${p.social.map(esc).join(", ")}</dd>` : ""}
+        <dt>${L("Status", "상태")}</dt><dd>${!p.enabled ? L("Off in config", "설정에서 꺼짐") : p.cooldown ? L("Cooling down · ", "쉬는 중 · ") + esc(p.cooldown) : usable(p) ? L("Ready", "사용 가능") : L("Needs a key", "키 필요")}</dd>
+        ${links ? `<dt>${L("Links", "링크")}</dt><dd>${links}</dd>` : ""}
       </dl>
-      <div><h2 style="font-size:15px;margin-bottom:6px">한도</h2>
-        <table><thead><tr><th>버킷</th><th class="num">남음</th><th class="num">예약</th><th>리셋</th></tr></thead><tbody>${limits || `<tr><td colspan="4" class="muted">한도 없음</td></tr>`}</tbody></table></div>
-      ${p.needs_key ? `<div><h2 style="font-size:15px;margin-bottom:6px">API 키</h2>
-        <p class="muted" style="margin:0 0 8px">${p.key ? (stored(p) ? "이 컴퓨터에 저장돼 있습니다. 새 키를 넣으면 바꿉니다." : `환경 변수(${esc(p.key.replace("env:", ""))})로 들어와 있습니다.`) : "OS 키체인(없으면 권한을 좁힌 키 파일)에 저장하고, 무료 잔량 조회가 되는 공급자는 바로 확인합니다."}</p>
-        <form class="keyform" id="keyf"><input id="keyv" type="password" autocomplete="off" placeholder="키 붙여 넣기" aria-label="${esc(p.name)} API 키"><button class="btn primary">저장</button>
-        ${stored(p) ? `<button type="button" class="btn danger" id="keydel">지우기</button>` : ""}</form>
+      <div><h2 style="font-size:15px;margin-bottom:6px">${L("Limits", "한도")}</h2>
+        <table><thead><tr><th>${L("Bucket", "버킷")}</th><th class="num">${L("Left", "남음")}</th><th class="num">${L("Reserved", "예약")}</th><th>${L("Reset", "리셋")}</th></tr></thead><tbody>${limits || `<tr><td colspan="4" class="muted">${L("No limit", "한도 없음")}</td></tr>`}</tbody></table></div>
+      ${p.needs_key ? `<div><h2 style="font-size:15px;margin-bottom:6px">${L("API key", "API 키")}</h2>
+        <p class="muted" style="margin:0 0 8px">${p.key ? (stored(p) ? L("Stored on this computer. Paste a new key to replace it.", "이 컴퓨터에 저장돼 있습니다. 새 키를 넣으면 바꿉니다.") : L(`Provided by the environment variable ${esc(p.key.replace("env:", ""))}.`, `환경 변수(${esc(p.key.replace("env:", ""))})로 들어와 있습니다.`)) : L("Saved in the OS keychain (or an owner-only key file), and checked right away where the provider reports quota.", "OS 키체인(없으면 권한을 좁힌 키 파일)에 저장하고, 무료 잔량 조회가 되는 공급자는 바로 확인합니다.")}</p>
+        <form class="keyform" id="keyf"><input id="keyv" type="password" autocomplete="off" placeholder="${L("Paste key", "키 붙여 넣기")}" aria-label="${esc(p.name)} ${L("API key", "API 키")}"><button class="btn primary">${L("Save", "저장")}</button>
+        ${stored(p) ? `<button type="button" class="btn danger" id="keydel">${L("Remove", "지우기")}</button>` : ""}</form>
         <p class="muted" id="keymsg" style="margin:8px 0 0"></p></div>` : ""}
     </div>`;
   const dlg = $("#dlg"); dlg.showModal(); state.open = id;
@@ -587,27 +600,27 @@ function openProvider(id, focusKey) {
   if (focusKey && $("#keyv")) $("#keyv").focus();
   if ($("#keyf")) $("#keyf").onsubmit = async e => {
     e.preventDefault(); const v = $("#keyv").value.trim(); if (!v) return;
-    $("#keymsg").textContent = "저장하고 확인하는 중…";
+    $("#keymsg").textContent = L("Saving and checking…", "저장하고 확인하는 중…");
     try { const r = await api(`/v1/keys/${id}`, {method: "PUT", body: JSON.stringify({key: v})}); $("#keyv").value = "";
-      $("#keymsg").textContent = `${r.key} 저장함 · ${r.check.startsWith("error") ? "확인 실패: " + r.check : r.check.startsWith("stored") ? "무료 잔량 조회가 없는 공급자" : "잔량 " + r.check}`;
+      $("#keymsg").textContent = `${r.key} ${L("saved", "저장함")} · ${r.check.startsWith("error") ? L("check failed: ", "확인 실패: ") + r.check : r.check.startsWith("stored") ? L("this provider has no quota lookup", "무료 잔량 조회가 없는 공급자") : L("quota ", "잔량 ") + r.check}`;
       await load();
-    } catch (err) { $("#keymsg").textContent = "실패: " + err.message; }
+    } catch (err) { $("#keymsg").textContent = L("Failed: ", "실패: ") + err.message; }
   };
   if ($("#keydel")) $("#keydel").onclick = async () => {
-    if (!confirm(`${p.name} 키를 지울까요?`)) return;
-    const r = await api(`/v1/keys/${id}`, {method: "DELETE"}); toast(r.still_set_by ? `저장한 키는 지웠지만 ${r.still_set_by}에 남아 있습니다` : "지웠습니다"); dlg.close(); load();
+    if (!confirm(L(`Remove the ${p.name} key?`, `${p.name} 키를 지울까요?`))) return;
+    const r = await api(`/v1/keys/${id}`, {method: "DELETE"}); toast(r.still_set_by ? L(`The stored key is gone but ${r.still_set_by} still provides one`, `저장한 키는 지웠지만 ${r.still_set_by}에 남아 있습니다`) : L("Removed", "지웠습니다")); dlg.close(); load();
   };
 }
 
 /* ---------- activity ---------- */
 function requestTable(rows, full) {
-  if (!rows.length) return `<div class="empty"><b>아직 요청이 없습니다</b>라우팅 시험 화면에서 하나 보내 보거나 <span class="mono">fsa search "질문"</span>을 실행하세요.</div>`;
-  return `<table><thead><tr><th>시각</th><th>작업</th><th>대상</th><th>처리</th><th class="hide-sm">결과</th><th class="num hide-sm">사용량</th><th class="num">시간</th></tr></thead><tbody>${
+  if (!rows.length) return `<div class="empty"><b>${L("No requests yet", "아직 요청이 없습니다")}</b>${L("Send one from the Route test page or run", "라우팅 시험 화면에서 하나 보내 보거나")} <span class="mono">fsa social bluesky posts bsky.app</span>${L("", "을 실행하세요.")}</div>`;
+  return `<table><thead><tr><th>${L("Time", "시각")}</th><th>${L("Task", "작업")}</th><th>${L("Target", "대상")}</th><th>${L("Handled by", "처리")}</th><th class="hide-sm">${L("Result", "결과")}</th><th class="num hide-sm">${L("Usage", "사용량")}</th><th class="num">${L("Duration", "시간")}</th></tr></thead><tbody>${
     rows.map(r => {
       const tries = r.attempts.map(a => a.outcome === "ok" ? `<b>${esc(pname(a.provider))}</b>` : `<span class="${a.outcome === "empty" ? "muted" : "x"}" title="${esc(OUTCOME[a.outcome] || a.outcome)}">${esc(pname(a.provider))}</span>`);
-      const chain = r.cached ? `<span class="muted">캐시 · ${esc(pname(r.provider))}</span>` : tries.length ? tries.join(`<span class="arrow">→</span>`) : `<span class="dash">—</span>`;
+      const chain = r.cached ? `<span class="muted">${L("cache", "캐시")} · ${esc(pname(r.provider))}</span>` : tries.length ? tries.join(`<span class="arrow">→</span>`) : `<span class="dash">—</span>`;
       const used = r.usage.filter(u => Number(u.amount) > 0).map(u => `${amount(u.amount, u.unit)}${u.unit === "usd" ? "" : " " + UNIT[u.unit]}`).join(", ");
-      const res = r.ok ? `<span class="pill ok">성공</span>` : `<span class="pill bad">${esc(CODE[r.code] || r.code)}</span>`;
+      const res = r.ok ? `<span class="pill ok">${L("ok", "성공")}</span>` : `<span class="pill bad">${esc(CODE[r.code] || r.code)}</span>`;
       return `<tr class="click" data-r="${esc(r.id)}"><td class="num muted">${clock(r.at)}</td><td>${TASK[r.task]}</td><td class="target" title="${esc(r.target)}">${esc(r.target)}</td>
         <td><div class="chain">${chain}</div></td><td class="hide-sm">${res}</td><td class="num hide-sm">${used || `<span class="dash">—</span>`}</td><td class="num">${n(r.ms)}<small class="muted"> ms</small></td></tr>`;
     }).join("")}</tbody></table>`;
@@ -620,8 +633,8 @@ function bindRequestRows(root) {
     const at = r.attempts.map((a, i) => `<div><span class="num muted">${i + 1}.</span><span>${esc(pname(a.provider))}</span><span>${esc(OUTCOME[a.outcome] || a.outcome)}</span><span class="num">${n(a.ms)} ms</span><span class="muted">${esc(a.detail || "")}</span></div>`).join("");
     const us = r.usage.map(u => `${esc(pname(u.provider))} ${esc(u.limit_id)} ${amount(u.amount, u.unit)} (${SPEND[u.spend]})`).join(" · ");
     const row = document.createElement("tr"); row.className = "detail";
-    row.innerHTML = `<td colspan="7"><div class="attempts">${at || `<div><span></span><span class="muted">공급자를 부르지 않음${r.cached ? " (캐시)" : ""}</span></div>`}</div>
-      <p class="muted" style="margin:10px 0 0">요청 <span class="mono">${esc(r.id)}</span>${us ? " · 사용량 " + us : ""}${Number(r.cost_usd) > 0 ? " · 실제 결제 $" + n(r.cost_usd, 4) : ""}</p></td>`;
+    row.innerHTML = `<td colspan="7"><div class="attempts">${at || `<div><span></span><span class="muted">${L("No provider was called", "공급자를 부르지 않음")}${r.cached ? L(" (cache)", " (캐시)") : ""}</span></div>`}</div>
+      <p class="muted" style="margin:10px 0 0">${L("Request", "요청")} <span class="mono">${esc(r.id)}</span>${us ? L(" · usage ", " · 사용량 ") + us : ""}${Number(r.cost_usd) > 0 ? L(" · real spend $", " · 실제 결제 $") + n(r.cost_usd, 4) : ""}</p></td>`;
     tr.after(row);
   });
 }
@@ -629,15 +642,15 @@ function renderActivity() { $("#atable").innerHTML = requestTable(state.requests
 
 /* ---------- route test ---------- */
 const FIELDS = {
-  search: `<div class="field"><label for="f-query">검색어</label><input id="f-query" required value="open source web scraping api"></div>
-    <div class="row2"><div class="field"><label for="f-limit">결과 수</label><input id="f-limit" type="number" min="1" max="50" value="5"></div>
-    <div class="field"><label for="f-country">국가 (선택)</label><input id="f-country" maxlength="2" placeholder="kr"></div></div>`,
-  extract: `<div class="field"><label for="f-url">주소</label><input id="f-url" type="url" required value="https://www.python.org/about/"></div>
-    <div class="row2"><div class="field"><label for="f-format">형식</label><select id="f-format"><option value="markdown">마크다운</option><option value="text">텍스트</option><option value="html">HTML</option></select></div>
-    <div class="field"><label for="f-js">자바스크립트</label><select id="f-js"><option value="false">렌더 안 함</option><option value="true">렌더함</option></select></div></div>`,
-  social: `<div class="row2"><div class="field"><label for="f-platform">플랫폼</label><select id="f-platform">${["bluesky","youtube","instagram","tiktok","x","threads","reddit","linkedin","facebook","google_maps"].map(p => `<option>${p}</option>`).join("")}</select></div>
-    <div class="field"><label for="f-op">작업</label><select id="f-op">${["profile","posts","post","comments","search","transcript"].map(o => `<option>${o}</option>`).join("")}</select></div></div>
-    <div class="field"><label for="f-target">대상 (핸들, 주소, 검색어)</label><input id="f-target" required value="bsky.app"></div>`,
+  search: `<div class="field"><label for="f-query">${L("Query", "검색어")}</label><input id="f-query" required value="open source web scraping api"></div>
+    <div class="row2"><div class="field"><label for="f-limit">${L("Results", "결과 수")}</label><input id="f-limit" type="number" min="1" max="50" value="5"></div>
+    <div class="field"><label for="f-country">${L("Country (optional)", "국가 (선택)")}</label><input id="f-country" maxlength="2" placeholder="kr"></div></div>`,
+  extract: `<div class="field"><label for="f-url">${L("URL", "주소")}</label><input id="f-url" type="url" required value="https://www.python.org/about/"></div>
+    <div class="row2"><div class="field"><label for="f-format">${L("Format", "형식")}</label><select id="f-format"><option value="markdown">${L("Markdown", "마크다운")}</option><option value="text">${L("Text", "텍스트")}</option><option value="html">HTML</option></select></div>
+    <div class="field"><label for="f-js">${L("JavaScript", "자바스크립트")}</label><select id="f-js"><option value="false">${L("No rendering", "렌더 안 함")}</option><option value="true">${L("Render", "렌더함")}</option></select></div></div>`,
+  social: `<div class="row2"><div class="field"><label for="f-platform">${L("Platform", "플랫폼")}</label><select id="f-platform">${["bluesky","youtube","instagram","tiktok","x","threads","reddit","linkedin","facebook","google_maps"].map(p => `<option>${p}</option>`).join("")}</select></div>
+    <div class="field"><label for="f-op">${L("Operation", "작업")}</label><select id="f-op">${["profile","posts","post","comments","search","transcript"].map(o => `<option>${o}</option>`).join("")}</select></div></div>
+    <div class="field"><label for="f-target">${L("Target (handle, URL, query)", "대상 (핸들, 주소, 검색어)")}</label><input id="f-target" required value="bsky.app"></div>`,
 };
 function setTask(t) {
   state.rtask = t; $$("#rtask button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === t)); $("#rfields").innerHTML = FIELDS[t];
@@ -652,30 +665,30 @@ function routeBody() {
 function renderRank(cands, chosen) {
   const ok = cands.filter(c => c.eligible), out = cands.filter(c => !c.eligible);
   const top = Math.max(...ok.map(c => c.score || 0), 0.0001);
-  $("#rank").innerHTML = `<div class="ledger-head"><h2>순위</h2><span class="muted">${ok.length}곳이 후보, ${out.length}곳 제외. 위에서부터 차례로 시도합니다.</span></div>
+  $("#rank").innerHTML = `<div class="ledger-head"><h2>${L("Ranking", "순위")}</h2><span class="muted">${L(`${ok.length} candidates, ${out.length} excluded. Tried from the top down.`, `${ok.length}곳이 후보, ${out.length}곳 제외. 위에서부터 차례로 시도합니다.`)}</span></div>
     ${ok.length ? `<div>${ok.map((c, i) => `<div class="rank-row ${i === 0 ? "first" : ""}"><span class="num muted">${i + 1}</span>
-      <span><b style="font-weight:500">${esc(pname(c.provider))}</b>${chosen === c.provider ? ` <span class="pill ok">응답함</span>` : ""}</span>
+      <span><b style="font-weight:500">${esc(pname(c.provider))}</b>${chosen === c.provider ? ` <span class="pill ok">${L("answered", "응답함")}</span>` : ""}</span>
       <span class="score-cell"><div class="score" style="width:${Math.max(4, (c.score || 0) / top * 100)}%"></div></span>
-      <span class="num">${(c.score ?? 0).toFixed(2)}</span><span class="num muted cost">${Number(c.cost_usd) > 0 ? "$" + n(c.cost_usd, 4) : "무료분"}</span></div>`).join("")}</div>`
-      : `<div class="empty"><b>고를 수 있는 공급자가 없습니다</b>아래 제외 이유를 보고 키를 넣거나 지출 허용을 넓히세요.</div>`}
-    ${out.length ? `<details class="out" open><summary>제외된 공급자 ${out.length}곳과 이유</summary><div class="outlist">${out.map(c => `<div><span>${esc(pname(c.provider))}</span><span class="muted">${esc(reasonKo(c.reason))}</span></div>`).join("")}</div></details>` : ""}`;
+      <span class="num">${(c.score ?? 0).toFixed(2)}</span><span class="num muted cost">${Number(c.cost_usd) > 0 ? "$" + n(c.cost_usd, 4) : L("free tier", "무료분")}</span></div>`).join("")}</div>`
+      : `<div class="empty"><b>${L("No provider can take this", "고를 수 있는 공급자가 없습니다")}</b>${L("See the reasons below, then add a key or widen Spend.", "아래 제외 이유를 보고 키를 넣거나 지출 허용을 넓히세요.")}</div>`}
+    ${out.length ? `<details class="out" open><summary>${L(`${out.length} excluded, with reasons`, `제외된 공급자 ${out.length}곳과 이유`)}</summary><div class="outlist">${out.map(c => `<div><span>${esc(pname(c.provider))}</span><span class="muted">${esc(reasonKo(c.reason))}</span></div>`).join("")}</div></details>` : ""}`;
 }
 async function routeDry(e) {
   e && e.preventDefault();
   try { renderRank(await api("/v1/route", {method: "POST", body: JSON.stringify(routeBody())})); $("#rresult").hidden = true; }
-  catch (err) { $("#rank").innerHTML = `<div class="empty"><b>순위를 못 받았습니다</b>${esc(err.message)}</div>`; }
+  catch (err) { $("#rank").innerHTML = `<div class="empty"><b>${L("Could not get a ranking", "순위를 못 받았습니다")}</b>${esc(err.message)}</div>`; }
 }
 async function routeRun() {
-  const b = $("#rrun"); b.disabled = true; b.textContent = "실행 중…";
+  const b = $("#rrun"); b.disabled = true; b.textContent = L("Running…", "실행 중…");
   try {
     const body = routeBody(); const env = await api("/v1/run", {method: "POST", body: JSON.stringify(body)});
     if (env.meta && env.meta.plan) renderRank(env.meta.plan, env.meta.provider);
     const box = $("#rresult"); box.hidden = false;
-    const head = env.ok ? `<span class="pill ok">성공</span> ${esc(pname(env.meta.provider))}${env.meta.cached ? " · 캐시" : ""}` : `<span class="pill bad">${esc(CODE[env.error.code] || env.error.code)}</span> ${esc(env.error.message)}`;
-    box.innerHTML = `<div class="ledger-head" style="padding:14px 18px 6px"><h2>결과</h2><span>${head}</span></div><pre class="result">${esc(JSON.stringify(env.data ?? env.error, null, 2).slice(0, 20000))}</pre>`;
+    const head = env.ok ? `<span class="pill ok">${L("ok", "성공")}</span> ${esc(pname(env.meta.provider))}${env.meta.cached ? L(" · cache", " · 캐시") : ""}` : `<span class="pill bad">${esc(CODE[env.error.code] || env.error.code)}</span> ${esc(env.error.message)}`;
+    box.innerHTML = `<div class="ledger-head" style="padding:14px 18px 6px"><h2>${L("Result", "결과")}</h2><span>${head}</span></div><pre class="result">${esc(JSON.stringify(env.data ?? env.error, null, 2).slice(0, 20000))}</pre>`;
     load();
   } catch (err) { toast(err.message); }
-  b.disabled = false; b.textContent = "실제로 실행";
+  b.disabled = false; b.textContent = L("Run for real", "실제로 실행");
 }
 
 /* ---------- chrome ---------- */
@@ -701,12 +714,13 @@ $$("#ptask button").forEach(b => b.onclick = () => { state.ptask = b.dataset.t; 
 $$("#rtask button").forEach(b => b.onclick = () => setTask(b.dataset.t));
 $("#rform").onsubmit = routeDry; $("#rrun").onclick = routeRun;
 $("#sync").onclick = async () => {
-  const b = $("#sync"); b.disabled = true; b.textContent = "맞추는 중…";
+  const b = $("#sync"); b.disabled = true; b.textContent = L("Syncing…", "맞추는 중…");
   try { const r = await api("/v1/quota/sync", {method: "POST"}); const k = Object.keys(r);
-    toast(k.length ? k.map(id => `${pname(id)}: ${r[id]}`).join(" · ") : "잔량을 알려 주는 공급자가 아직 없습니다"); await load(); }
+    toast(k.length ? k.map(id => `${pname(id)}: ${r[id]}`).join(" · ") : L("No provider reports its quota yet", "잔량을 알려 주는 공급자가 아직 없습니다")); await load(); }
   catch (err) { toast(err.message); }
-  b.disabled = false; b.textContent = "잔량 맞추기";
+  b.disabled = false; b.textContent = L("Sync quota", "잔량 맞추기");
 };
+$$("[data-lang]").forEach(b => { b.setAttribute("aria-pressed", b.dataset.lang === LANG); b.onclick = () => { try { localStorage.setItem("fsa-lang", b.dataset.lang); } catch {} location.reload(); }; });
 document.addEventListener("keydown", e => { if (e.key === "/" && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); $("#q").focus(); } });
 { const u = new URL(location.href), t = u.searchParams.get("token");
   if (t) { try { localStorage.setItem("fsa-token", t); } catch {} u.searchParams.delete("token"); history.replaceState(null, "", u.pathname + u.search + u.hash); } }

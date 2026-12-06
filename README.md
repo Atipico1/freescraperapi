@@ -1,23 +1,54 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/Atipico1/freescraperapi/main/docs/assets/banner.en.png" alt="FreeScraperAPI: one router for the free tiers of web extract, search and social data APIs" width="100%">
+<img src="https://raw.githubusercontent.com/Atipico1/freescraperapi/main/docs/assets/banner.en.png" alt="FreeScraperAPI: a social media scraper that runs on the free tiers of your own API keys" width="100%">
 
-<h3>43 scraping, search and social data APIs. One request format. Their free tiers, kept under the limit.</h3>
+<h3>Scrape Instagram, TikTok, YouTube, X and Bluesky with the free tiers of your own API keys.</h3>
 
-Add the API keys you have. Each request goes to the provider that fits the task, fails over when one is blocked,<br>
-and a local ledger keeps every free tier from being overrun. CLI, HTTP API, MCP server and Python SDK share one core.
+Profiles, posts, comments and video transcripts from one command, one API or your AI agent.<br>
+Add the keys you have and every request goes to the provider that fits, fails over when one is blocked,<br>
+and a local ledger keeps each free tier from being overrun. Web page extraction and web search come along as extras.
 
 ![Python](https://img.shields.io/badge/python-3.12%2B-1b6c80?logo=python&logoColor=white)
 ![Providers](https://img.shields.io/badge/providers-43-1b6c80)
 ![Verified live](https://img.shields.io/badge/verified%20live-31-1e7b4f)
+![Free value](https://img.shields.io/badge/free%20value-~%2449%2Fmonth-1e7b4f)
 ![MCP](https://img.shields.io/badge/MCP-server-1b6c80)
 ![License](https://img.shields.io/badge/license-MIT-1b6c80)
 
 **English** · [한국어](https://github.com/Atipico1/freescraperapi/blob/main/README.ko.md)
 
-[Quick start](#quick-start) · [Four ways to use it](#four-ways-to-use-it) · [Providers](#providers) · [How it works](#how-it-works) · [FAQ](#faq)
+[What it does](#what-it-does) · [Quick start](#quick-start) · [What it is worth](#what-it-is-worth) · [Providers](#providers) · [Four ways to use it](#four-ways-to-use-it) · [How it works](#how-it-works) · [FAQ](#faq)
 
 </div>
+
+## What it does
+
+You want public social data: a creator's profile and follower count, their recent posts, the comments under a video, the transcript of a YouTube video. Each platform has several scraper APIs, each with a small free tier, a different request format and different reset rules.
+
+FreeScraperAPI puts them behind one request:
+
+```bash
+fsa social instagram profile natgeo           # profile, followers, bio (needs a social key)
+fsa social tiktok posts khaby.lame --limit 10
+fsa social youtube transcript https://youtu.be/jNQXAC9IVRw
+fsa social x posts github
+fsa social bluesky posts bsky.app            # works with no key at all
+```
+
+| Platform | What you can fetch |
+| --- | --- |
+| Instagram | profile, posts, single post, comments, search |
+| TikTok | profile, posts, single post, comments, search |
+| YouTube | channel and video data, comments, search, **transcripts** |
+| X | profile, posts, single post, comments, search |
+| Bluesky | profile, posts, single post, comments (no key needed) |
+| Facebook, Threads | transcripts and single posts, plus Threads profile and posts |
+
+It is for developers, analysts and agent builders who want social data for a project and do not want to pay for a scraping subscription yet. You bring your own keys. The tool picks the provider with the most free quota left and the best record for that platform, moves on to the next one when a provider is rate limited or empty, and never spends real money unless you allow it. The full list of who supports what is in [docs/PROVIDERS.md](https://github.com/Atipico1/freescraperapi/blob/main/docs/PROVIDERS.md).
+
+Extracting a web page as markdown (26 providers) and web search (25 providers) use the same router, same keys and same ledger.
+
+<img src="https://raw.githubusercontent.com/Atipico1/freescraperapi/main/docs/assets/dashboard-route.png" alt="Dashboard: the providers ranked for an Instagram profile request, with the reasons the others were skipped" width="100%">
 
 ## Quick start
 
@@ -25,9 +56,9 @@ You need [uv](https://docs.astral.sh/uv/getting-started/installation/). It fetch
 
 ```bash
 # try it: no install, no key
-uvx freescraperapi social bluesky posts bsky.app --limit 3
+uvx freescraperapi social bluesky profile bsky.app
 
-# install, then add a few free keys (search needs at least one)
+# install, then add a few free keys (Instagram, TikTok, YouTube, X and search need at least one)
 uv tool install freescraperapi        # or: pipx install freescraperapi
 fsa init
 
@@ -43,15 +74,28 @@ For Cursor and other MCP clients, add this to the client's MCP config (`~/.curso
 { "mcpServers": { "freescraperapi": { "command": "uvx", "args": ["freescraperapi", "mcp"] } } }
 ```
 
-<img src="https://raw.githubusercontent.com/Atipico1/freescraperapi/main/docs/assets/demo.gif" alt="Terminal demo: keyless extract, search routed to a provider, the dry-run ranking and the MCP one-liner" width="100%">
+<img src="https://raw.githubusercontent.com/Atipico1/freescraperapi/main/docs/assets/demo.gif" alt="Terminal demo: a keyless Bluesky profile, an Instagram profile and a YouTube transcript routed to providers, the dry-run ranking and the MCP one-liner" width="100%">
 
 ## What you get without a key, and with a few
 
-| Keys added | Extract a page | Web search | Social data |
+| Keys added | Social data | Extract a page | Web search |
 | --- | --- | --- | --- |
-| none | Jina Reader (20/min) | not available | Bluesky |
-| `fsa init` (five free signups) | Tavily, Firecrawl, Keenable, Linkup | Tavily, Firecrawl, Keenable, Linkup | plus Supadata (YouTube, TikTok, Instagram, X, Facebook) |
-| `fsa keys setup` (everything) | 26 providers | 25 providers | 12 providers |
+| none | Bluesky | Jina Reader (20/min) | not available |
+| `fsa init` (five free signups) | plus Supadata (YouTube transcripts, TikTok, Instagram, X, Facebook posts) | Tavily, Firecrawl, Keenable, Linkup | Tavily, Firecrawl, Keenable, Linkup |
+| `fsa keys setup` (everything) | 12 providers | 26 providers | 25 providers |
+
+## What it is worth
+
+**With the keys added you get about $49 of paid-equivalent usage a month for free.** That is the sum of each provider's monthly free allowance at its own pay-as-you-go price, counting only providers called live with a real key and routed in the default free-only mode. It is the cost of the same calls if you bought them, not cash saved.
+
+| Basis | Per month |
+| --- | ---: |
+| Verified live, default routing | **about $49** |
+| Social providers verified live (Scrape.ly, ToolzerHub, Supadata), plus unlimited Bluesky | about $6 |
+| Social providers not yet verified (API Direct, Apify) | up to $41 more |
+| Adding Keenable's 100,000 requests at its list price | up to $400 more |
+
+The free social tiers are small. What this tool adds is that all of them stay under their limits and cover each other when one is blocked. Prices are from each provider's public pricing page in December 2026 and change. The per-provider table, the unit prices and what is an estimate are in [docs/FREE_TIER_VALUE.md](https://github.com/Atipico1/freescraperapi/blob/main/docs/FREE_TIER_VALUE.md).
 
 ## Four ways to use it
 
@@ -128,7 +172,7 @@ with Client(base_url="http://127.0.0.1:8787") as fsa:    # or talk to a running 
 
 ## Why it exists
 
-Most scraping, search and social data APIs have a free tier: 1,000 credits a month, 10,000 units a day, $5 on signup. Each is small. Stacked, they cover a personal project or an agent. Stacking by hand means a different request format per provider, different reset rules, and some tiers that block when they run out while others start billing.
+Most social data, scraping and search APIs have a free tier: 1,000 credits a month, 10,000 units a day, $5 on signup. Each is small. Stacked, they cover a personal project or an agent. Stacking by hand means a different request format per provider, different reset rules, and some tiers that block when they run out while others start billing.
 
 - **Quota ledger.** Quota is reserved before a call and settled with the real usage after. Several processes can share one ledger without spending the same credit twice.
 - **Task-aware routing.** Quality, recent success rate, remaining quota and quota about to expire all count.
@@ -146,64 +190,22 @@ State lives in `~/.freescraperapi/state.db` (SQLite). Local and private addresse
 
 ## Dashboard
 
-`fsa serve` also serves a dashboard (the interface is in Korean for now).
+`fsa serve --open` shows what is left of each free tier, when it resets, which provider answered each request and why the others were skipped. The interface is in English; switch to Korean with the language link at the bottom of the sidebar. The screenshots use demo data.
 
 <img src="https://raw.githubusercontent.com/Atipico1/freescraperapi/main/docs/assets/dashboard-overview.png" alt="Dashboard: remaining free quota per provider" width="100%">
 
+<img src="https://raw.githubusercontent.com/Atipico1/freescraperapi/main/docs/assets/dashboard-activity.png" alt="Dashboard: the request log with the provider that answered each social request" width="100%">
+
 ## Providers
 
-26 for extract, 25 for search, 12 for social data. **✓** means the adapter was called with a real key on 5 December 2026; the others are tested against the official docs and recorded responses.
+43 providers: 12 for social data, 26 for page extraction, 25 for search. 31 were called with a real key on 5 December 2026.
 
-<details>
-<summary><b>All 43</b></summary>
+| Kind | Providers (✅ called live with a real key) |
+| --- | --- |
+| Social | ✅ Bluesky (no key), ✅ Supadata, ✅ Scrape.ly, ✅ ToolzerHub, ✅ SociaVault, ✅ TikHub, API Direct, Apify, EnsembleData, SocialData.tools, YouTube Data API |
+| Extract and search | ✅ Tavily, ✅ Firecrawl, ✅ Exa, ✅ Keenable, ✅ Linkup, ✅ Parallel, ✅ Decodo, ✅ Nimble, ✅ Jina Reader (no key), ✅ Browserbase, ✅ Zyte and more |
 
-| Provider | id | Tasks | Free tier | Key | Verified |
-| --- | --- | --- | --- | --- | :---: |
-| API Direct | `api_direct` | social (instagram, threads, tiktok, x) | 50 requests/month per endpoint | yes |  |
-| Apify | `apify` | social (instagram, tiktok, x, youtube) | $5/month | yes |  |
-| Bluesky public AppView | `bluesky` | social (bluesky) | unlimited · 300/min | not needed | ✓ |
-| Brave Search API | `brave` | search | 1,000 requests/month | yes |  |
-| Bright Data | `brightdata` | extract, search | 5,000 requests/month | yes | ✓ |
-| Browserbase | `browserbase` | extract, search | 1,000 requests/month · 300/min | yes | ✓ |
-| cloro | `cloro` | search | 500 credits/month | yes | ✓ |
-| Cloudflare Browser Rendering | `cloudflare` | extract | 600 s/day · 6/min | yes | ✓ |
-| DataForSEO | `dataforseo` | search | $1 signup credit | yes |  |
-| Decodo Web Data API | `decodo` | extract, search | 10,000 requests/month | yes | ✓ |
-| EnsembleData | `ensembledata` | social (tiktok, x) | 50 units/day | yes |  |
-| Exa | `exa` | extract, search | $10/month | yes | ✓ |
-| Firecrawl | `firecrawl` | extract, search | 1,000 credits/month · 10/min | yes | ✓ |
-| Geonode Scraper API | `geonode` | extract, search | 1,500 requests/month | yes | ✓ |
-| HasData | `hasdata` | extract, search | 1,000 credits/month | yes |  |
-| Hyperbrowser | `hyperbrowser` | extract | 5,000 signup credit | yes | ✓ |
-| Jina Reader | `jina` | extract | unlimited · 20/min | not needed | ✓ |
-| Keenable | `keenable` | extract, search | 100,000 requests/month · 600/min | yes | ✓ |
-| Linkup | `linkup` | extract, search | $20/month | yes | ✓ |
-| Monocrawl | `monocrawl` | extract, search, social (instagram, threads, tiktok, x, youtube) | 150 signup credit | service shut down |  |
-| Nimble | `nimble` | extract, search | 5,000 requests/month | yes | ✓ |
-| Oxylabs Web Scraper API | `oxylabs` | extract, search | none by default (trial on request) · 600/min | yes |  |
-| Parallel | `parallel` | extract, search | $5/month · 600/min | yes | ✓ |
-| Scrape.ly | `scrapely` | social (instagram, tiktok, x, youtube) | $5/month | yes | ✓ |
-| ScraperAPI | `scraperapi` | extract, search | 1,000 credits/month | yes | ✓ |
-| Scrapfly | `scrapfly` | extract | 1,000 credits/month | yes | ✓ |
-| ScrapingAnt | `scrapingant` | extract | 10,000 credits/month | yes | ✓ |
-| ScrapingBee | `scrapingbee` | extract, search | 1,000 signup credit | yes |  |
-| Scrapingdog | `scrapingdog` | extract, search | 100 signup credit | yes | ✓ |
-| SearchApi.io | `searchapi` | search | 100 signup credit | yes | ✓ |
-| SerpApi | `serpapi` | search | 250 requests/month · 50/hour | yes |  |
-| Serper | `serper` | search | 2,500 signup credit | yes | ✓ |
-| SocialData.tools | `socialdata` | social (x) | unlimited · 120/min | yes |  |
-| SociaVault | `sociavault` | social (instagram, tiktok, youtube) | 50 signup credit | yes | ✓ |
-| Steel | `steel` | extract | $30 signup credit · 20/min | yes | ✓ |
-| Supadata | `supadata` | social (facebook, instagram, tiktok, x, youtube) | 100 credits/month · 60/min | yes | ✓ |
-| Tavily | `tavily` | extract, search | 1,000 credits/month · 100/min | yes | ✓ |
-| TikHub | `tikhub` | social (instagram, tiktok, x) | $0.05 signup credit · 600/min | yes | ✓ |
-| ToolzerHub | `toolzerhub` | social (instagram) | 100 credits/month · 180/min | yes | ✓ |
-| WebScraping.AI | `webscraping_ai` | extract, search | 2,000 credits/month | yes | ✓ |
-| YouTube Data API v3 | `youtube` | social (youtube) | 10,000 units/day | yes |  |
-| ZenRows | `zenrows` | extract | 5,000 credits/month | yes | ✓ |
-| Zyte API | `zyte` | extract, search | $5 signup credit · 3,000/min | yes | ✓ |
-
-</details>
+**The full list is in [docs/PROVIDERS.md](https://github.com/Atipico1/freescraperapi/blob/main/docs/PROVIDERS.md)** with each provider's platforms and features, free tier, whether signup needed a card, a signup link and its verification status ([한국어](https://github.com/Atipico1/freescraperapi/blob/main/docs/PROVIDERS.ko.md)). It is generated from the code.
 
 | Provider | Extra setting |
 | --- | --- |
@@ -257,7 +259,7 @@ uv sync && uv run pytest        # no keys or network needed
 
 One provider is one file in `src/freescraperapi/providers/`: fill in `spec`, implement `estimate`, `call` and optionally `fetch_quota`, and the registry finds it. If you verify an adapter with a real key, add a test shaped like the response, with keys and personal data removed. Never paste a key into an issue or a commit. Features for farming several accounts are not accepted.
 
-The landing page is built with `uv run python site/build.py`, the demo GIF with `python3 docs/assets/src/demo.py`.
+The landing page is built with `uv run python site/build.py`, the provider docs with `uv run python site/providers_doc.py`, the demo GIF with `python3 docs/assets/src/demo.py`.
 
 Design notes (Korean): [DESIGN.md](https://github.com/Atipico1/freescraperapi/blob/main/docs/DESIGN.md).
 

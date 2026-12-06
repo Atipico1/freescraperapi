@@ -1,29 +1,54 @@
 <div align="center">
 
-<img src="docs/assets/banner.png" alt="FreeScraperAPI: 무료 한도를 원장으로 지키는 스크래핑·검색·소셜 API 라우터" width="100%">
+<img src="docs/assets/banner.png" alt="FreeScraperAPI: 내 API 키들의 무료 한도로 돌리는 소셜 미디어 스크래퍼" width="100%">
 
-<h3>스크래핑·검색·소셜 API 43곳의 무료 한도를 하나로 묶는 로컬 라우터</h3>
+<h3>인스타그램·틱톡·유튜브·X·Bluesky를 내 API 키들의 무료 한도로 수집합니다.</h3>
 
-가진 API 키들을 넣어 두면, 요청마다 작업에 맞는 공급자를 고르고, 막히면 다음 공급자로 넘기고,<br>
-공급자별 무료 한도를 원장으로 관리해 넘기지 않습니다. CLI, HTTP API, MCP 서버, Python SDK가 같은 코어를 씁니다.
+프로필, 게시물, 댓글, 영상 자막을 명령어 하나, API 하나, 또는 AI 에이전트로 가져옵니다.<br>
+가진 키를 넣어 두면 요청마다 알맞은 공급자를 고르고, 막히면 다음 곳으로 넘기고,<br>
+공급자별 무료 한도를 원장으로 관리해 넘기지 않습니다. 웹 페이지 추출과 웹 검색은 덤으로 따라옵니다.
 
 ![Python](https://img.shields.io/badge/python-3.12%2B-1b6c80?logo=python&logoColor=white)
 ![Providers](https://img.shields.io/badge/providers-43-1b6c80)
-![Tasks](https://img.shields.io/badge/tasks-extract%20·%20search%20·%20social-1b6c80)
+![Verified live](https://img.shields.io/badge/verified%20live-31-1e7b4f)
+![Free value](https://img.shields.io/badge/free%20value-~%2449%2Fmonth-1e7b4f)
 ![MCP](https://img.shields.io/badge/MCP-server-1b6c80)
 ![License](https://img.shields.io/badge/license-MIT-1b6c80)
-![Tests](https://img.shields.io/badge/tests-271%20passed-1e7b4f)
 
 [English](https://github.com/Atipico1/freescraperapi/blob/main/README.md) · **한국어**
 
-[빠른 시작](#빠른-시작) · [대시보드](#대시보드) · [동작 방식](#동작-방식) · [공급자](#지원-공급자) · [CLI](#cli) · [HTTP API](#http-api) · [MCP](#mcp) · [SDK](#python-sdk)
+[무엇을 하나](#무엇을-하나) · [빠른 시작](#빠른-시작) · [값어치](#값어치) · [지원 공급자](#지원-공급자) · [대시보드](#대시보드) · [동작 방식](#동작-방식) · [CLI](#cli) · [HTTP API](#http-api) · [MCP](#mcp) · [SDK](#python-sdk)
 
 </div>
 
-<br>
+## 무엇을 하나
 
+공개 소셜 데이터가 필요할 때가 있습니다. 크리에이터의 프로필과 팔로워 수, 최근 게시물, 영상 아래 댓글, 유튜브 영상의 자막. 플랫폼마다 스크래퍼 API가 여러 개 있고, 저마다 무료 한도가 작고, 요청 형식과 리셋 기준이 다릅니다.
 
-<img src="docs/assets/dashboard-overview.png" alt="대시보드 잔량 개요: 공급자별 무료 잔량 원장과 리셋 시점" width="100%">
+FreeScraperAPI는 이걸 요청 하나로 묶습니다.
+
+```bash
+fsa social instagram profile natgeo           # 프로필, 팔로워, 소개 (소셜 키 필요)
+fsa social tiktok posts khaby.lame --limit 10
+fsa social youtube transcript https://youtu.be/jNQXAC9IVRw
+fsa social x posts github
+fsa social bluesky posts bsky.app            # 키 없이도 됩니다
+```
+
+| 플랫폼 | 가져올 수 있는 것 |
+| --- | --- |
+| 인스타그램 | 프로필, 게시물, 게시물 하나, 댓글, 검색 |
+| 틱톡 | 프로필, 게시물, 게시물 하나, 댓글, 검색 |
+| 유튜브 | 채널·영상 정보, 댓글, 검색, **자막** |
+| X | 프로필, 게시물, 게시물 하나, 댓글, 검색 |
+| Bluesky | 프로필, 게시물, 게시물 하나, 댓글 (키 필요 없음) |
+| 페이스북, 스레드 | 자막과 게시물 하나, 스레드는 프로필과 게시물도 |
+
+프로젝트에 소셜 데이터가 필요하지만 스크래핑 구독료까지 내고 싶지는 않은 개발자, 분석가, 에이전트 개발자를 위한 도구입니다. 키는 직접 가져옵니다. 도구는 무료 한도가 가장 많이 남고 그 플랫폼에서 성적이 좋은 공급자를 고르고, 한도에 걸리거나 빈 결과가 오면 다음 공급자로 넘기며, 허락하지 않는 한 실제 돈은 쓰지 않습니다. 어느 공급자가 무엇을 지원하는지는 [docs/PROVIDERS.ko.md](docs/PROVIDERS.ko.md)에 있습니다.
+
+웹 페이지를 마크다운으로 추출(26곳)하거나 웹 검색(25곳)을 하는 것도 같은 라우터, 같은 키, 같은 원장으로 됩니다.
+
+<img src="docs/assets/dashboard-route.png" alt="대시보드: 인스타그램 프로필 요청에 공급자를 순위 매기고 탈락 이유를 보여 줌" width="100%">
 
 ## 왜 만들었나
 
@@ -41,9 +66,9 @@
 
 ```bash
 # 설치 없이, 키 없이 써 보기
-uvx freescraperapi social bluesky posts bsky.app --limit 3
+uvx freescraperapi social bluesky profile bsky.app
 
-# 설치하고 무료 키 몇 개 넣기 (검색은 키가 하나 이상 필요합니다)
+# 설치하고 무료 키 몇 개 넣기 (인스타·틱톡·유튜브·X와 검색은 키가 하나 이상 필요합니다)
 uv tool install freescraperapi        # 또는: pipx install freescraperapi
 fsa init
 
@@ -59,11 +84,24 @@ Cursor 같은 다른 MCP 클라이언트는 설정 파일(Cursor는 `~/.cursor/m
 { "mcpServers": { "freescraperapi": { "command": "uvx", "args": ["freescraperapi", "mcp"] } } }
 ```
 
-<img src="docs/assets/demo.gif" alt="터미널 데모: 키 없는 추출, 검색 라우팅, 순위 미리 보기, MCP 연결 한 줄" width="100%">
+<img src="docs/assets/demo.gif" alt="터미널 데모: 키 없는 Bluesky 프로필, 인스타 프로필과 유튜브 자막 라우팅, 순위 미리 보기, MCP 연결 한 줄" width="100%">
+
+## 값어치
+
+**키를 넣으면 매달 약 $49어치를 무료로 씁니다.** 공급자별 월 무료 한도를 그 공급자의 종량제 가격으로 환산해 더한 값이고, 실제 키로 호출해 확인했으며 기본 무료 모드에서 쓰이는 곳만 셌습니다. 같은 호출을 돈 주고 샀을 때의 가격이지 아낀 현금이 아닙니다.
+
+| 기준 | 월 |
+| --- | ---: |
+| 실제 호출로 확인 + 기본 라우팅 | **약 $49** |
+| 확인된 소셜 공급자(Scrape.ly, ToolzerHub, Supadata) + 무제한 Bluesky | 약 $6 |
+| 아직 확인 못 한 소셜 공급자(API Direct, Apify) | 최대 $41 추가 |
+| Keenable 월 100,000건을 정가로 더하면 | 최대 $400 추가 |
+
+무료 소셜 한도는 작습니다. 이 도구가 더하는 건 그 한도들을 모두 넘지 않게 관리하고, 한 곳이 막히면 다른 곳이 받쳐 준다는 점입니다. 가격은 2026년 12월 각 공급자의 공개 요금 페이지 기준이고 바뀝니다. 공급자별 표, 쓴 단가, 추정인 부분은 [docs/FREE_TIER_VALUE.ko.md](docs/FREE_TIER_VALUE.ko.md)에 있습니다.
 
 ## 대시보드
 
-`fsa serve`를 띄우면 `/`에 대시보드가 열립니다. 별도 빌드 없이 서버에 들어 있는 HTML 한 장입니다.
+`fsa serve`를 띄우면 `/`에 대시보드가 열립니다. 별도 빌드 없이 서버에 들어 있는 HTML 한 장입니다. 화면은 영어가 기본이고, 왼쪽 아래 언어 링크로 한국어로 바꿉니다(`?lang=ko`로도 됩니다). 스크린샷은 데모 데이터입니다.
 
 <table>
 <tr>
@@ -111,59 +149,14 @@ FSA_SERVER_TOKEN=$(openssl rand -hex 16) uv run fsa serve --host 0.0.0.0
 
 ## 지원 공급자
 
-추출 26곳, 검색 25곳, 소셜 12곳(한 공급자가 여러 작업을 지원). **실제 확인** 표시는 실제 키로 호출해 본 곳이고, 나머지는 공식 문서와 녹화한 응답으로 테스트했습니다. 키를 넣고 한 번씩 부르면서 확인을 늘려 갈 예정입니다.
+43곳: 소셜 12곳, 페이지 추출 26곳, 검색 25곳(한 공급자가 여러 작업을 지원). 31곳은 2026년 12월 5일 실제 키로 호출해 확인했습니다.
 
-<details>
-<summary><b>43곳 전체 보기</b></summary>
+| 종류 | 공급자 (✅ 실제 키로 호출해 확인) |
+| --- | --- |
+| 소셜 | ✅ Bluesky(키 없음), ✅ Supadata, ✅ Scrape.ly, ✅ ToolzerHub, ✅ SociaVault, ✅ TikHub, API Direct, Apify, EnsembleData, SocialData.tools, YouTube Data API |
+| 추출·검색 | ✅ Tavily, ✅ Firecrawl, ✅ Exa, ✅ Keenable, ✅ Linkup, ✅ Parallel, ✅ Decodo, ✅ Nimble, ✅ Jina Reader(키 없음), ✅ Browserbase, ✅ Zyte 외 |
 
-| 공급자 | id | 작업 | 무료 한도 | 키 | 실제 확인 |
-| --- | --- | --- | --- | --- | :---: |
-| API Direct | `api_direct` | 소셜 (instagram, threads, tiktok, x) | 엔드포인트별 월 50회 | 필요 |  |
-| Apify | `apify` | 소셜 (instagram, tiktok, x, youtube) | 월 $5 | 필요 |  |
-| Bluesky public AppView | `bluesky` | 소셜 (bluesky) | 한도 없음 · 분당 300회 | 없음 | ✓ |
-| Brave Search API | `brave` | 검색 | 월 1,000회 | 필요 |  |
-| Bright Data | `brightdata` | 추출, 검색 | 월 5,000회 | 필요 | ✓ |
-| Browserbase | `browserbase` | 추출, 검색 | 월 1,000회 · 분당 300회 | 필요 | ✓ |
-| cloro | `cloro` | 검색 | 월 500 크레딧 | 필요 | ✓ |
-| Cloudflare Browser Rendering | `cloudflare` | 추출 | 일 600초 · 분당 6회 | 필요 | ✓ |
-| DataForSEO | `dataforseo` | 검색 | 가입 크레딧 $1 | 필요 |  |
-| Decodo Web Data API | `decodo` | 추출, 검색 | 월 10,000회 | 필요 | ✓ |
-| EnsembleData | `ensembledata` | 소셜 (tiktok, x) | 일 50 유닛 | 필요 |  |
-| Exa | `exa` | 추출, 검색 | 월 $10 | 필요 | ✓ |
-| Firecrawl | `firecrawl` | 추출, 검색 | 월 1,000 크레딧 · 분당 10회 | 필요 | ✓ |
-| Geonode Scraper API | `geonode` | 추출, 검색 | 월 1,500회 | 필요 | ✓ |
-| HasData | `hasdata` | 추출, 검색 | 월 1,000 크레딧 | 필요 |  |
-| Hyperbrowser | `hyperbrowser` | 추출 | 가입 크레딧 5,000 | 필요 | ✓ |
-| Jina Reader | `jina` | 추출 | 한도 없음 · 분당 20회 | 없음 | ✓ |
-| Keenable | `keenable` | 추출, 검색 | 월 100,000회 · 분당 600회 | 필요 | ✓ |
-| Linkup | `linkup` | 추출, 검색 | 월 $20 | 필요 | ✓ |
-| Monocrawl | `monocrawl` | 추출, 검색, 소셜 (instagram, threads, tiktok, x, youtube) | 가입 크레딧 150 | 서비스 중단 |  |
-| Nimble | `nimble` | 추출, 검색 | 월 5,000회 | 필요 | ✓ |
-| Oxylabs Web Scraper API | `oxylabs` | 추출, 검색 | 자동 무료분 없음(체험은 문의) · 분당 600회 | 필요 |  |
-| Parallel | `parallel` | 추출, 검색 | 월 $5 · 분당 600회 | 필요 | ✓ |
-| Scrape.ly | `scrapely` | 소셜 (instagram, tiktok, x, youtube) | 월 $5 | 필요 | ✓ |
-| ScraperAPI | `scraperapi` | 추출, 검색 | 월 1,000 크레딧 | 필요 | ✓ |
-| Scrapfly | `scrapfly` | 추출 | 월 1,000 크레딧 | 필요 | ✓ |
-| ScrapingAnt | `scrapingant` | 추출 | 월 10,000 크레딧 | 필요 | ✓ |
-| ScrapingBee | `scrapingbee` | 추출, 검색 | 가입 크레딧 1,000 | 필요 |  |
-| Scrapingdog | `scrapingdog` | 추출, 검색 | 가입 크레딧 100 | 필요 | ✓ |
-| SearchApi.io | `searchapi` | 검색 | 가입 크레딧 100회 | 필요 | ✓ |
-| SerpApi | `serpapi` | 검색 | 월 250회 · 시간당 50회 | 필요 |  |
-| Serper | `serper` | 검색 | 가입 크레딧 2,500 | 필요 | ✓ |
-| SocialData.tools | `socialdata` | 소셜 (x) | 한도 없음 · 분당 120회 | 필요 |  |
-| SociaVault | `sociavault` | 소셜 (instagram, tiktok, youtube) | 가입 크레딧 50 | 필요 | ✓ |
-| Steel | `steel` | 추출 | 가입 크레딧 $30 · 분당 20회 | 필요 | ✓ |
-| Supadata | `supadata` | 소셜 (facebook, instagram, tiktok, x, youtube) | 월 100 크레딧 · 분당 60회 | 필요 | ✓ |
-| Tavily | `tavily` | 추출, 검색 | 월 1,000 크레딧 · 분당 100회 | 필요 | ✓ |
-| TikHub | `tikhub` | 소셜 (instagram, tiktok, x) | 가입 크레딧 $0.05 · 분당 600회 | 필요 | ✓ |
-| ToolzerHub | `toolzerhub` | 소셜 (instagram) | 월 100 크레딧 · 분당 180회 | 필요 | ✓ |
-| WebScraping.AI | `webscraping_ai` | 추출, 검색 | 월 2,000 | 필요 | ✓ |
-| YouTube Data API v3 | `youtube` | 소셜 (youtube) | 일 10,000 유닛 | 필요 |  |
-| ZenRows | `zenrows` | 추출 | 월 5,000 크레딧 | 필요 | ✓ |
-| Zyte API | `zyte` | 추출, 검색 | 가입 크레딧 $5 · 분당 3,000회 | 필요 | ✓ |
-</details>
-
-키 말고 설정이 더 필요한 곳:
+**전체 목록은 [docs/PROVIDERS.ko.md](docs/PROVIDERS.ko.md)에 있습니다.** 공급자마다 지원 플랫폼·기능, 무료 한도, 가입 때 카드가 필요한지, 가입 링크, 검증 상태가 들어 있고 코드에서 만들어집니다([English](docs/PROVIDERS.md)).
 
 | 공급자 | 추가 설정 |
 | --- | --- |

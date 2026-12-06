@@ -15,31 +15,33 @@ FONT = "/System/Library/Fonts/Menlo.ttc"
 FPS = 15
 
 SCENES = [
-    ("fsa extract https://peps.python.org/pep-0020/", [
-        ("# works with no API key", MUTED),
-        ('"title": "PEP 20 – The Zen of Python | peps.python.org"', FG),
-        ('"content": "... Beautiful is better than ugly.', FG),
-        ("              Explicit is better than implicit.", FG),
-        ('              Simple is better than complex. ..."', FG),
+    ("uvx freescraperapi social bluesky profile bsky.app", [
+        ("# no API key needed for Bluesky", MUTED),
+        ('"author": "bsky.app"', FG),
+        ('"followers": 36040357, "posts": 930', FG),
     ]),
-    ('fsa search "model context protocol" --limit 3 --full', [
-        ('"provider": "tavily"', TEAL),
-        ("Model Context Protocol", FG),
-        ("  https://en.wikipedia.org/wiki/Model_Context_Protocol", MUTED),
-        ("What is Model Context Protocol (MCP)? A guide | Google Cloud", FG),
-        ("  https://cloud.google.com/discover/what-is-model-context-protocol", MUTED),
+    ("fsa social instagram profile natgeo --full", [
+        ('"author": "natgeo"  "full_name": "National Geographic"', FG),
+        ('"followers": 267115911', FG),
+        ('"provider": "toolzerhub"', TEAL),
+        ('"usage": 1 credit, free tier', MUTED),
     ]),
-    ('fsa search "llm routers" --dry-run', [
+    ("fsa social youtube transcript https://youtu.be/jNQXAC9IVRw", [
+        ('"All right, so here we are, in front of the elephants"', FG),
+        ('"the cool thing about these guys is that they have really..."', FG),
+        ('"really really long trunks"', FG),
+        ("# answered by supadata, 1 of 100 monthly credits", MUTED),
+    ]),
+    ("fsa social instagram profile natgeo --dry-run", [
         ("provider     eligible  score   reason", MUTED),
-        ("tavily       True      0.6009", TEAL),
-        ("keenable     True      0.5932", TEAL),
-        ("brave        False             no API key", FG),
-        ("brightdata   False             overage unknown: needs spend allow_paid", AMBER),
-        ("serper       False             credits is signup_credit, policy free_only", AMBER),
+        ("toolzerhub   True      0.7346", TEAL),
+        ("scrapely     True      0.5710", TEAL),
+        ("supadata     False             instagram/profile not offered", FG),
+        ("sociavault   False             credits is signup_credit, policy free_only", AMBER),
     ]),
-    ("claude mcp add --scope user freescraperapi -- \\\n    uvx --from git+https://github.com/Atipico1/freescraperapi fsa mcp", [
-        ("# your agent now has web_extract, web_search,", MUTED),
-        ("# social_fetch and provider_quota", MUTED),
+    ("claude mcp add --scope user freescraperapi -- uvx freescraperapi mcp", [
+        ("# your agent now has social_fetch, web_search,", MUTED),
+        ("# web_extract and provider_quota", MUTED),
     ]),
 ]
 

@@ -18,13 +18,8 @@ PACKAGE = "freescraperapi"
 
 
 def readme_free_tiers() -> dict[str, str]:
-    """The free tier wording is kept in one place, the README table."""
-    rows = {}
-    for line in (ROOT / "README.md").read_text().splitlines():
-        cells = [c.strip() for c in line.strip("|").split("|")]
-        if len(cells) == 6 and cells[1].startswith("`"):
-            rows[cells[1].strip("`")] = cells[3]
-    return rows
+    """The free tier wording is kept in one place, site/free_tiers.json (also used by providers_doc.py)."""
+    return json.loads((ROOT / "site" / "free_tiers.json").read_text())
 
 
 def main() -> None:
@@ -32,9 +27,9 @@ def main() -> None:
     free = readme_free_tiers()
     missing = set(providers) - set(free)
     if missing:
-        raise SystemExit(f"README table lacks {sorted(missing)}")
+        raise SystemExit(f"site/free_tiers.json lacks {sorted(missing)}")
     data, rows = [], []
-    for pid, p in sorted(providers.items(), key=lambda kv: (not kv[1].spec.verified, kv[1].spec.name.lower())):
+    for pid, p in sorted(providers.items(), key=lambda kv: ("social" not in kv[1].spec.tasks, not kv[1].spec.verified, kv[1].spec.name.lower())):
         s = p.spec
         tasks = [t for t in ("extract", "search", "social") if t in s.tasks]
         usable = not s.retired and s.overage != "unknown" and any(lim.spend == "free" for lim in s.limits)
