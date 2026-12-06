@@ -2,24 +2,18 @@
 <html lang="en"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  html, body { margin: 0; width: 1280px; height: 460px; overflow: hidden; background: #071a1f; }
-  .art { position: absolute; inset: 0; background: url(banner-art.jpg) left 0 top -190px / 1280px auto no-repeat; }
-  .copy { position: absolute; left: 580px; top: 52px; width: 620px; color: #eaf6f6; font-family: "IBM Plex Sans", "IBM Plex Sans KR", sans-serif; }
-  h1 { margin: 0; font-size: 64px; line-height: 1; font-weight: 600; letter-spacing: -0.03em; }
-  p { margin: 18px 0 0; font-size: 21px; line-height: 1.45; color: #b9d6d8; }
-  .facts { position: absolute; left: 580px; top: 296px; width: 620px; display: flex; gap: 48px; font-family: "IBM Plex Sans", "IBM Plex Sans KR", sans-serif; color: #eaf6f6; }
-  .facts b { display: block; font-size: 34px; font-weight: 500; letter-spacing: -0.02em; color: #5fe0d0; }
-  .facts span { font-size: 14px; color: #9cbfc2; }
+  html, body { margin: 0; width: 1280px; height: 460px; overflow: hidden; background: #000; }
+  .art { position: absolute; left: 0; top: 0; width: 640px; height: 460px; background: url(banner-art.png) left top / 640px 460px no-repeat; }
+  .line { position: absolute; left: 610px; right: 0; top: 230px; height: 1px; background: #fff; opacity: .85; }
+  .copy { position: absolute; left: 700px; top: 52px; width: 520px; color: #fff; font-family: "IBM Plex Sans", "IBM Plex Sans KR", sans-serif; }
+  h1 { margin: 0; font-size: 58px; line-height: 1; font-weight: 600; letter-spacing: -0.035em; }
+  p { margin: 18px 0 0; font-size: 19px; line-height: 1.5; color: #a3a3a3; }
+  .facts { position: absolute; left: 700px; top: 282px; width: 520px; display: flex; gap: 44px; font-family: "IBM Plex Sans", "IBM Plex Sans KR", sans-serif; color: #fff; }
+  .facts b { display: block; font-size: 30px; font-weight: 500; letter-spacing: -0.02em; }
+  .facts span { font-size: 13px; color: #8a8a8a; }
 </style></head>
 <body>
-  <div class="art"></div>
-  <div class="copy">
-    <h1>FreeScraperAPI</h1>
-    <p>Social media data for Instagram, TikTok, YouTube, X and Bluesky, pulled through the free tiers of your own API keys</p>
-  </div>
-  <div class="facts">
-    <div><b>12</b><span>social providers</span></div>
-    <div><b>~$49</b><span>free every month</span></div>
-    <div><b>4</b><span>CLI · HTTP · MCP · SDK</span></div>
-  </div>
+  <div class="art"></div><div class="line"></div>
+  <div class="copy"><h1>FreeScraperAPI</h1><p>Social media data for Instagram, TikTok, YouTube, X and Bluesky, pulled through the free tiers of your own API keys</p></div>
+  <div class="facts"><div><b>12</b><span>social providers</span></div><div><b>~$49</b><span>free every month</span></div><div><b>4</b><span>CLI · HTTP · MCP · SDK</span></div></div>
 </body></html>
